@@ -406,19 +406,22 @@ def build():
             triggers.append([parent, trigger[1], trigger[2]])
 
     controlm = {}
-    for folder in ElementTree.parse(SRC_ROOT / "scheduler/CardDemo.controlm").iter("FOLDER"):
-        produces, consumes = defaultdict(list), defaultdict(list)
+    produces, consumes = defaultdict(list), defaultdict(list)
+    for folder in ElementTree.parse(SRC_ROOT / "scheduler/CardDemo.controlm").iter():
+        if folder.tag not in ("FOLDER", "SMART_FOLDER"):
+            continue
+        folder_name = folder.get("FOLDER_NAME") or folder.get("JOBNAME")
+        controlm[folder_name] = []
         for job in folder.findall("JOB"):
             name = job.get("MEMNAME") or job.get("JOBNAME")
             for condition in job.findall("OUTCOND"):
                 if condition.get("SIGN") == "+":
-                    produces[condition.get("NAME")].append(name)
+                    produces[condition.get("NAME"), condition.get("ODATE")].append(name)
             for condition in job.findall("INCOND"):
-                consumes[condition.get("NAME")].append(name)
-        controlm[folder.get("FOLDER_NAME")] = [
-            [origin, dest] for condition, origins in produces.items()
-            for origin in origins for dest in consumes[condition]
-        ]
+                consumes[condition.get("NAME"), condition.get("ODATE")].append((folder_name, name))
+    for condition, origins in produces.items():
+        for folder_name, dest in consumes[condition]:
+            controlm[folder_name].extend([origin, dest] for origin in origins)
 
     tree = {}
     for path in sorted(SRC_ROOT.parent.rglob("*")):
