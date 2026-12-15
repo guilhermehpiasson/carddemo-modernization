@@ -52,6 +52,12 @@ class SiteCatalogTest(unittest.TestCase):
                   if (direction, op, kind) == ("Saída", "COBOL WRITE", "DD")}
         self.assertEqual(writes, {"CUSTOUT", "ACCTOUT", "XREFOUT", "TRNXOUT", "CARDOUT", "ERROUT"})
 
+    def test_fraud_link_commarea_is_bidirectional(self):
+        program = self.entities[self.entities["transacao/CPVD"]["program"]]
+        directions = [direction for _, direction, op, name, kind in program["accesses"]
+                      if (op, name, kind) == ("CICS LINK", "WS-FRAUD-DATA", "COMMAREA")]
+        self.assertEqual(directions, ["Saída", "Entrada"])
+
     def test_schedulings_are_kept_separate(self):
         self.assertIn(["POSTTRAN", "WAITSTEP", "030"], self.data["ca7"])
         self.assertIn(["CLOSEFIL", "TRANBKP"], self.data["controlm"]["DAILY-TransactionBackup"])

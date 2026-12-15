@@ -161,7 +161,9 @@ def cobol_evidence(lines, program, copy_records):
                 elif kind == "QUEUE":
                     accesses.append([n, "Saída" if op.startswith("WRITE") else "Entrada" if op.startswith("READ") else "Controle", f"CICS {op}", value, "fila"])
                 elif kind == "COMMAREA":
-                    accesses.append([n, "Saída" if op in ("RETURN", "XCTL", "LINK") else "Controle", f"CICS {op}", value, "COMMAREA"])
+                    directions = ("Saída", "Entrada") if op == "LINK" else ("Saída",) if op in ("RETURN", "XCTL") else ("Controle",)
+                    for direction in directions:
+                        accesses.append([n, direction, f"CICS {op}", value, "COMMAREA"])
             if op == "SEND" and words[1:2] == ["TEXT"]:
                 accesses.append([n, "Saída", "CICS SEND TEXT", "Terminal 3270", "terminal"])
         elif domain == "SQL" and op in ("SELECT", "FETCH", "DECLARE", "INSERT", "UPDATE", "DELETE"):

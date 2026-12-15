@@ -260,7 +260,7 @@ function programDetail(key, e) {
       });
       return [esc(direction), code(op), found ? entityLink(found[0], value) : code(value), esc(type), lineBadge(e.source, line)];
     }), false, "program-io")}
-    <p class="caption">Os valores de constantes locais são resolvidos quando identificáveis. Variáveis de execução e chamadas dinâmicas podem exigir inspeção do fonte.</p>
+    <p class="caption">Os valores de constantes locais são resolvidos quando identificáveis. No <code>CICS LINK</code>, a COMMAREA é compartilhada: o programa chama com dados e pode ler o resultado ao retornar. Variáveis de execução e chamadas dinâmicas podem exigir inspeção do fonte.</p>
     ${trends.length ? table(["Subsistema", "Operação catalogada", "Ocorrências"], trends, false, "middleware") : ""}
     ${related(key)}
     <h2 id="divisao-dados">Divisão de dados</h2>
