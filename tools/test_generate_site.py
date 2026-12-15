@@ -1,10 +1,12 @@
 """Verifica cobertura e rastreabilidade do catálogo usado pelo site."""
 
+import csv
 import json
 import unittest
 from collections import Counter
 from unittest.mock import patch
 
+from export_backlog import BACKLOG_DIR, CSV_NAME, COLUMNS, items, validate_backlog
 from generate_site import DOCS, SITE, TEMPLATES, build, catalog
 
 
@@ -108,6 +110,47 @@ class SiteCatalogTest(unittest.TestCase):
         payload = (SITE / "data.js").read_text(encoding="utf-8").strip()
         self.assertEqual(json.loads(payload.removeprefix("window.CARDDEMO = ").removesuffix(";")), self.data)
         self.assertTrue(all((DOCS / filename).is_file() for filename in self.data["docs"].values()))
+
+    def test_backlog_artifacts_and_csv_preserve_item_hierarchy(self):
+        artifact_names = Counter(e["name"] for e in self.entities.values())
+        qualified_names = {f"{e['kind']}:{e['name']}" for e in self.entities.values()}
+        self.assertEqual((SITE / CSV_NAME).read_bytes(), (BACKLOG_DIR / CSV_NAME).read_bytes())
+        with (SITE / CSV_NAME).open(encoding="utf-8-sig", newline="") as file:
+            reader = csv.DictReader(file)
+            self.assertEqual(tuple(reader.fieldnames), COLUMNS)
+            rows = list(reader)
+        expected_items = list(items(self.data["backlog"]))
+        self.assertEqual(len(rows), len(expected_items))
+        for row, (kind, parent, item) in zip(rows, expected_items):
+            with self.subTest(item=item["id"]):
+                self.assertEqual(row["ID"], item["id"])
+                self.assertEqual(row["Work Item Type"], "Sub-task" if kind == "Task" else kind)
+                self.assertEqual(row["Parent"], parent["id"] if parent else "")
+                self.assertEqual(row["Acceptance Criteria"].splitlines(), item.get("acceptance_criteria", []))
+                for reference in item["legacy_artifacts"]:
+                    if ":" in reference:
+                        self.assertIn(reference, qualified_names)
+                    else:
+                        self.assertEqual(artifact_names[reference], 1, reference)
+
+    def test_backlog_rejects_an_epic_estimate_that_differs_from_story_points(self):
+        schema = json.loads((BACKLOG_DIR / "backlog.schema.json").read_text(encoding="utf-8"))
+        backlog = json.loads((BACKLOG_DIR / "backlog.json").read_text(encoding="utf-8"))
+        backlog["epics"][0]["stories"][0]["estimate"] += 1
+        with self.assertRaisesRegex(ValueError, "EP-01: estimativa deve ser a soma"):
+            validate_backlog(backlog, schema)
+
+    def test_backlog_rejects_missing_criteria_and_circular_dependencies(self):
+        schema = json.loads((BACKLOG_DIR / "backlog.schema.json").read_text(encoding="utf-8"))
+        backlog = json.loads((BACKLOG_DIR / "backlog.json").read_text(encoding="utf-8"))
+        story = backlog["epics"][0]["stories"][0]
+        criteria = story.pop("acceptance_criteria")
+        with self.assertRaisesRegex(ValueError, "acceptance_criteria"):
+            validate_backlog(backlog, schema)
+        story["acceptance_criteria"] = criteria
+        story["dependencies"].append(story["id"])
+        with self.assertRaisesRegex(ValueError, "Dependência circular"):
+            validate_backlog(backlog, schema)
 
 
 if __name__ == "__main__":

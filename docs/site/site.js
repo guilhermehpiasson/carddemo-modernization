@@ -390,20 +390,71 @@ function solutionPage() {
     </ul><h2 id="decisoes">Decisões a validar</h2><p>Dimensionamento das instâncias, limites de IP/capacidade, configuração do broker e estratégia de corte precisam ser validados. A adoção de ECS sobre EC2 altera a capacidade e operação do cluster, não o contrato dos serviços descritos no ${doc("08", "blueprint")}.</p>`;
 }
 
+function backlogItem(item, kind) {
+  const type = {epic: "Épico", story: "História", task: "Subtarefa"}[kind];
+  const refs = item.legacy_artifacts.map(reference => {
+    const qualified = reference.includes(":");
+    const [prefix, name = prefix] = reference.split(":");
+    const kinds = qualified ? [prefix] : Object.keys(TYPES);
+    const keys = kinds.map(kind => getKey(kind, name)).filter(Boolean);
+    return entityLink(keys.length === 1 ? keys[0] : null, qualified ? name + " (" + TYPES[prefix] + ")" : name);
+  }).join(", ");
+  const criteria = item.acceptance_criteria
+    ? `<p><strong>Critérios de aceite</strong></p><ul>${item.acceptance_criteria.map(value => `<li>${esc(value)}</li>`).join("")}</ul>` : "";
+  const children = (item.stories ?? item.subtasks ?? []).map(child =>
+    backlogItem(child, kind === "epic" ? "story" : "task")).join("");
+  return `<details data-backlog-kind="${kind}" data-backlog-artifacts="${esc(item.legacy_artifacts.join(" "))}" id="${esc(item.id)}">
+    <summary>${type} · ${esc(item.id)} · ${esc(item.title)}</summary>
+    <div class="backlog-fields">
+      <p>${esc(item.description)}</p>
+      <p>${badge("Prioridade", esc(item.priority))} ${badge("Estimativa", `${count(item.estimate)} ${kind === "task" ? "h" : "pts"}`)}</p>
+      <p><strong>Componente:</strong> ${esc(item.target)} · <strong>Tecnologias:</strong> ${esc(item.tech.join(", "))}</p>
+      <p><strong>Dependências:</strong> ${esc(item.dependencies.join(", ") || "—")} · <strong>Rótulos:</strong> ${esc(item.labels.join(", "))}</p>
+      <p><strong>Legado:</strong> ${refs || "—"}</p>${criteria}
+    </div>${children}</details>`;
+}
+
 function epicsPage() {
-  const stories = [
-    "Como equipe de migração, quero carregar os dados no Aurora e reconciliar os totais antes de liberar as aplicações.",
-    "Como usuário, quero autenticar e consultar os mesmos dados que vejo nas telas CICS.",
-    "Como operador, quero alterar contas e cartões, incluir transações e pagar faturas sem perder consistência nos saldos.",
-    "Como operador de batch, quero executar e retomar o processamento noturno preservando juros, saldos e extratos.",
-    "Como operador de autorização, quero processar pedidos do POS e registrar fraude preservando a consistência da base.",
-  ];
-  return intro("Épicos e histórias", "Roadmap proposto", "Histórias de usuário derivadas das ondas do blueprint. São insumos para o planejamento, não funcionalidades implementadas.") +
-    data.waves.map(([title, scope, output, acceptance], i) =>
-      `<h2 id="onda-${i}">${esc(title)}</h2><div class="callout"><strong>História de usuário</strong><p>${esc(stories[i])}</p></div>
-      <h3>Escopo</h3><p>${esc(scope)}</p><h3>Entregável</h3><p>${esc(output)}</p>
-      <h3>Critério de aceitação</h3><p>${esc(acceptance)}</p>`).join("") +
-    `<p class="caption">Fonte: ${doc("08", "roadmap de modernização por ondas")}.</p>`;
+  const {epics, waves} = data.backlog;
+  return intro("Épicos e histórias", "Backlog proposto", "Épicos, histórias e subtarefas para modernizar o CardDemo em Amazon ECS com Java e Python quando aplicável. São insumos para planejamento, não funcionalidades implementadas.") +
+    `<p><a href="backlog.csv" download>Baixar backlog em CSV</a> · <a href="../backlog/backlog.json">Consultar JSON</a> · ${doc("08", "Blueprint de modernização")}</p>
+    <div class="table-filter" id="backlog-filter">
+      <label>Busca <input type="search" id="backlog-query" placeholder="ID, título, tecnologia ou artefato"></label>
+      <label>Onda <select id="backlog-wave"><option value="">Todas</option>${waves.map(({id}) => `<option value="${id}">Onda ${id}</option>`).join("")}</select></label>
+      <label>Tipo <select id="backlog-kind"><option value="">Todos</option><option value="epic">Épico</option><option value="story">História</option><option value="task">Subtarefa</option></select></label>
+    </div>
+    <p class="counter" id="backlog-count" role="status">${count(epics.length)} épicos</p>` +
+    waves.map(({id, title}) => {
+      const [, scope, output, acceptance] = data.waves.find(row => row[0].startsWith(`Onda ${id} —`)) ?? [];
+      return `<section data-backlog-wave="${id}"><h2 id="onda-${id}">Onda ${id} — ${esc(title)}</h2>
+        ${scope ? `<p><strong>Escopo:</strong> ${esc(scope)}</p><p><strong>Entregável da onda:</strong> ${esc(output)}</p>
+        <p><strong>Critério de saída da onda:</strong> ${esc(acceptance)}</p>` : ""}
+        ${epics.filter(epic => epic.wave === id).map(epic => backlogItem(epic, "epic")).join("")}</section>`;
+    }).join("");
+}
+
+function filterBacklog() {
+  const query = normalize(document.getElementById("backlog-query").value);
+  const wave = document.getElementById("backlog-wave").value;
+  const kind = document.getElementById("backlog-kind").value;
+  let visible = 0;
+  for (const group of main.querySelectorAll("[data-backlog-wave]")) {
+    const inWave = !wave || group.dataset.backlogWave === wave;
+    const before = visible;
+    for (const item of [...group.querySelectorAll("[data-backlog-kind]")].reverse()) {
+      const own = inWave && (!kind || item.dataset.backlogKind === kind) &&
+        (!query || normalize(item.dataset.backlogArtifacts).includes(query) ||
+          [...item.children].slice(0, 2).some(element => normalize(element.textContent).includes(query)));
+      const descendant = [...item.children].some(element => element.matches("details:not([hidden])"));
+      item.hidden = !own && !descendant;
+      if (query || kind) item.open = descendant;
+      if (own) visible++;
+    }
+    group.hidden = visible === before;
+  }
+  document.getElementById("backlog-count").textContent = visible === 1 ? "1 item encontrado" :
+    visible ? `${count(visible)} itens encontrados` : "Nenhum item encontrado.";
+  setToc("epicos");
 }
 
 function legendPage() {
@@ -447,7 +498,7 @@ function nav(active, key) {
 }
 
 function setToc(path, section) {
-  const headings = [...main.querySelectorAll("h2[id]")];
+  const headings = [...main.querySelectorAll("h2[id]")].filter(h => !h.closest("[hidden]"));
   toc.innerHTML = '<p class="toc-title">Nesta página</p>' + headings.map((h, i) =>
     `<a href="#${path}!${h.id}"${(section ? section === h.id : i === 0) ? ' aria-current="location"' : ""}>${esc(h.textContent)}</a>`
   ).join("");
@@ -492,7 +543,12 @@ function render() {
   if (section) document.getElementById(section)?.scrollIntoView();
 }
 
+main.addEventListener("change", event => {
+  if (event.target.matches("#backlog-filter select")) filterBacklog();
+});
+
 main.addEventListener("input", event => {
+  if (event.target.id === "backlog-query") filterBacklog();
   const id = event.target.dataset.filter;
   if (!id) return;
   const query = normalize(event.target.value);
