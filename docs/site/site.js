@@ -395,7 +395,7 @@ function backlogItem(item, kind) {
   const refs = item.legacy_artifacts.map(reference => {
     const qualified = reference.includes(":");
     const [prefix, name = prefix] = reference.split(":");
-    const kinds = qualified ? [prefix] : ["programa", "transacao", "jcl", "dataset", "db2", "ims"];
+    const kinds = qualified ? [prefix] : Object.keys(TYPES);
     const keys = kinds.map(kind => getKey(kind, name)).filter(Boolean);
     return entityLink(keys.length === 1 ? keys[0] : null, qualified ? name + " (" + TYPES[prefix] + ")" : name);
   }).join(", ");
