@@ -339,9 +339,11 @@ def build():
             lines = source(path)
             key = add(kind, name, path, definition=item, target=list(job_targets[name]))
             lookup[name] = key
-            for step in item["steps"]:
+            exec_lines = [n for n, line in enumerate(lines, 1) if re.match(r"^//[A-Z0-9@#$]*\s+EXEC\s+", line, re.I)]
+            ends = exec_lines[1:] + [len(lines) + 1]
+            for step, start, end in zip(item["steps"], exec_lines, ends, strict=True):
                 step.pop("sysin_preview", None)
-                step["line"] = line_of(lines, rf"^//{re.escape(step['step'])}\s+EXEC\b")
+                step["line"] = start
                 for dd in step["dds"]:
                     dsn = dd["dsn"]
                     if dsn:
@@ -351,10 +353,8 @@ def build():
                         edge(key, dd["dataset"], f"DD {dd['dd']}")
                 if step["pgm"] in programs:
                     edge(key, programs[step["pgm"]], "EXEC PGM")
-                for n in range((step["line"] or 1) - 1, len(lines)):
+                for n in range(start - 1, end - 1):
                     line = lines[n].upper()
-                    if n >= (step["line"] or 1) and re.match(r"^//\w+\s+EXEC\b", line):
-                        break
                     found = re.search(r"\b(?:PARM\s*=\s*'\s*(?:DLI|BMP),|RUN\s+PROGRAM\()([\w-]+)", line)
                     if found and found[1] in programs:
                         step["invokes"] = [programs[found[1]], n + 1]

@@ -296,16 +296,17 @@ function detailPage(key, e) {
     ${table(["Mapa", "Dimensão", "Linha"], d.maps.map(m => [code(m.name), esc(m.size), lineBadge(e.source, m.line)]), false, "map-screens")}
     <p><strong>Campos não protegidos:</strong> ${d.editable_fields.map(code).join(" ") || "Nenhum identificado"}</p>`;
   if (e.kind === "jcl" || e.kind === "proc") {
+    const stepAnchor = index => "passo-" + (index + 1);
     function stepTarget(s) {
       return s.pgm ? entityLink(getKey("programa", s.pgm) || getKey("assembler", s.pgm), s.pgm) : named("proc", s.proc || "PROC");
     }
     return page + `<p>${e.kind === "jcl" ? "Job" : "Procedimento reutilizável"} com ${count(d.steps_count)} passos catalogados. A ordem abaixo é a ordem declarada; condições JCL podem pular passos.</p>
-      ${flow(d.steps.map(s => [`${s.step} · ${s.pgm || s.proc}`, "#ficha/" + encodeURIComponent(key) + "!" + s.step.toLowerCase()]))}
+      ${flow(d.steps.map((s, i) => [`${s.step} · ${s.pgm || s.proc}`, route(key) + "!" + stepAnchor(i)]))}
       <h2 id="passos">Passos e DDs</h2>
-      ${d.steps.map(s => `<h3 id="${esc(s.step.toLowerCase())}">${esc(s.step)} · ${stepTarget(s)} ${lineBadge(e.source, s.line)}</h3>
+      ${d.steps.map((s, i) => `<h3 id="${stepAnchor(i)}">${esc(s.step)} · ${stepTarget(s)} ${lineBadge(e.source, s.line)}</h3>
         ${s.invokes ? `<p>Programa acionado pelo utilitário: ${entityLink(s.invokes[0])} ${lineBadge(e.source, s.invokes[1])}.</p>` : ""}
         ${table(["DD", "Dataset", "DISP", "Acesso COBOL"], s.dds.map(dd =>
-          [code(dd.dd), dd.dataset ? entityLink(dd.dataset) : code(dd.dsn), code(dd.disp), esc(dd.directions?.join(" / ") || "—")]), false, "dd-" + s.step)}`).join("")}
+          [code(dd.dd), dd.dataset ? entityLink(dd.dataset) : code(dd.dsn), code(dd.disp), esc(dd.directions?.join(" / ") || "—")]), false, "dd-" + stepAnchor(i))}`).join("")}
       ${related(key)}
       <h2 id="destino">Equivalência proposta</h2><p><strong>${esc(e.target[0])}</strong> · ${esc(e.target[1])}</p>`;
   }

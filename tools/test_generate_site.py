@@ -69,6 +69,12 @@ class SiteCatalogTest(unittest.TestCase):
         self.assertEqual(report["proc"], "proc/proc/TRANREPT.prc")
         self.assertIn(("programa/CORPT00C", report["proc"], "Submete TRNRPT00 via TDQ JOBS"), self.edges)
 
+    def test_repeated_jcl_step_names_have_distinct_source_lines(self):
+        steps = self.entities["jcl/jcl/TRANREPT.jcl"]["definition"]["steps"]
+        reproc, sort = [s for s in steps if s["step"] == "STEP05R"]
+        self.assertEqual((reproc["proc"], reproc["line"]), ("REPROC", 23))
+        self.assertEqual((sort["pgm"], sort["line"]), ("SORT", 37))
+
     def test_committed_site_matches_current_sources(self):
         for name in ("index.html", "style.css", "site.js", "graph.js"):
             self.assertEqual((SITE / name).read_bytes(), (TEMPLATES / name).read_bytes())
