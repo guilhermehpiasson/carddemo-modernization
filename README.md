@@ -27,7 +27,10 @@ Abra [Épicos e histórias no site offline](./docs/site/index.html#epicos) para 
 
 Edite o [JSON do backlog](./docs/backlog/backlog.json), fonte de verdade estruturada conforme o [esquema](./docs/backlog/backlog.schema.json). Prioridades P0, P1 e P2 representam, respectivamente, itens críticos, importantes e complementares. As estimativas são iniciais: pontos para histórias (somados nos épicos), horas para subtarefas.
 
-Na raiz, execute `python3 tools/export_backlog.py` para validar e atualizar o [CSV](./docs/backlog/backlog.csv), e `python3 tools/generate_site.py` para atualizar o site e seu download offline. O CSV contém uma linha por item e IDs estáveis de item e pai. No Jira, mapeie `ID`, `Parent`, `Title` e `Work Item Type` para os campos de ID externo, pai, resumo e tipo; no Azure DevOps, adapte os tipos ao processo e use as colunas de ID/pai como referência para vincular os itens após a importação (os IDs do backlog não são IDs internos do Azure DevOps).
+Na raiz, execute `python3 tools/export_backlog.py` para validar e atualizar o [CSV](./docs/backlog/backlog.csv), e `python3 tools/generate_site.py` para atualizar o site e seu download offline. O CSV contém uma linha por item e IDs estáveis de item e pai.
+
+- **Jira:** mapeie `ID`, `Parent`, `Title` e `Work Item Type` para os campos de ID externo, pai, resumo e tipo. Mapeie `User Story` para o tipo de história e `Sub-task` para um tipo de subtarefa habilitado no projeto.
+- **Azure DevOps:** converta `Sub-task` em `Task` e adapte os demais tipos ao processo do projeto. Use as colunas de ID/pai como referência para vincular os itens após a importação; os IDs do backlog não são IDs internos do Azure DevOps.
 
 ## Estrutura do Repositório
 

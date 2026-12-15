@@ -115,7 +115,8 @@ def write_csv(backlog, destination):
         writer.writerow(COLUMNS)
         for kind, parent, item in items(backlog):
             writer.writerow((
-                item["id"], kind, item["title"], item["description"], parent["id"] if parent else "",
+                item["id"], "Sub-task" if kind == "Task" else kind, item["title"], item["description"],
+                parent["id"] if parent else "",
                 item["wave"], item["priority"], item["estimate"] if kind != "Task" else "",
                 item["estimate"] if kind == "Task" else "", "; ".join(item["dependencies"]),
                 "; ".join(item["legacy_artifacts"]), item["target"], "; ".join(item["tech"]),

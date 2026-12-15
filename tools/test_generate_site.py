@@ -124,7 +124,7 @@ class SiteCatalogTest(unittest.TestCase):
         for row, (kind, parent, item) in zip(rows, expected_items):
             with self.subTest(item=item["id"]):
                 self.assertEqual(row["ID"], item["id"])
-                self.assertEqual(row["Work Item Type"], kind)
+                self.assertEqual(row["Work Item Type"], "Sub-task" if kind == "Task" else kind)
                 self.assertEqual(row["Parent"], parent["id"] if parent else "")
                 self.assertEqual(row["Acceptance Criteria"].splitlines(), item.get("acceptance_criteria", []))
                 for reference in item["legacy_artifacts"]:
