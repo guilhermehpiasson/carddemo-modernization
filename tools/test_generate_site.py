@@ -112,7 +112,8 @@ class SiteCatalogTest(unittest.TestCase):
         self.assertTrue(all((DOCS / filename).is_file() for filename in self.data["docs"].values()))
 
     def test_backlog_artifacts_and_csv_preserve_item_hierarchy(self):
-        artifact_names = {e["name"] for e in self.entities.values()}
+        artifact_names = Counter(e["name"] for e in self.entities.values())
+        qualified_names = {f"{e['kind']}:{e['name']}" for e in self.entities.values()}
         self.assertEqual((SITE / CSV_NAME).read_bytes(), (BACKLOG_DIR / CSV_NAME).read_bytes())
         with (SITE / CSV_NAME).open(encoding="utf-8-sig", newline="") as file:
             reader = csv.DictReader(file)
@@ -126,7 +127,11 @@ class SiteCatalogTest(unittest.TestCase):
                 self.assertEqual(row["Work Item Type"], kind)
                 self.assertEqual(row["Parent"], parent["id"] if parent else "")
                 self.assertEqual(row["Acceptance Criteria"].splitlines(), item.get("acceptance_criteria", []))
-                self.assertLessEqual(set(item["legacy_artifacts"]), artifact_names)
+                for reference in item["legacy_artifacts"]:
+                    if ":" in reference:
+                        self.assertIn(reference, qualified_names)
+                    else:
+                        self.assertEqual(artifact_names[reference], 1, reference)
 
     def test_backlog_rejects_missing_criteria_and_circular_dependencies(self):
         schema = json.loads((BACKLOG_DIR / "backlog.schema.json").read_text(encoding="utf-8"))

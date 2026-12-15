@@ -392,9 +392,12 @@ function solutionPage() {
 
 function backlogItem(item, kind) {
   const type = {epic: "Épico", story: "História", task: "Subtarefa"}[kind];
-  const refs = item.legacy_artifacts.map(name => {
-    const key = ["programa", "transacao", "jcl", "dataset", "db2", "ims"].map(kind => getKey(kind, name)).find(Boolean);
-    return entityLink(key, name);
+  const refs = item.legacy_artifacts.map(reference => {
+    const qualified = reference.includes(":");
+    const [prefix, name = prefix] = reference.split(":");
+    const kinds = qualified ? [prefix] : ["programa", "transacao", "jcl", "dataset", "db2", "ims"];
+    const keys = kinds.map(kind => getKey(kind, name)).filter(Boolean);
+    return entityLink(keys.length === 1 ? keys[0] : null, qualified ? name + " (" + TYPES[prefix] + ")" : name);
   }).join(", ");
   const criteria = item.acceptance_criteria
     ? `<p><strong>Critérios de aceite</strong></p><ul>${item.acceptance_criteria.map(value => `<li>${esc(value)}</li>`).join("")}</ul>` : "";
