@@ -1,0 +1,512 @@
+[
+  {
+    "file": "app-transaction-type-db2/csd/CRDDEMOD.csd",
+    "module": "app-transaction-type-db2",
+    "resources": {
+      "MAPSET": [
+        {
+          "name": "COTRTLI",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COTRTUP",
+          "group": "CARDDEMO"
+        }
+      ],
+      "PROGRAM": [
+        {
+          "name": "COTRTLIC",
+          "group": "CARDDEMO",
+          "transid": "CTLI"
+        },
+        {
+          "name": "COTRTUPC",
+          "group": "CARDDEMO",
+          "transid": "CTTU"
+        }
+      ],
+      "TRANSACTION": [
+        {
+          "name": "CTLI",
+          "group": "CARDDEMO",
+          "program": "COTRTLIC"
+        },
+        {
+          "name": "CTTU",
+          "group": "CARDDEMO",
+          "program": "COTRTUPC"
+        }
+      ],
+      "DB2ENTRY": [
+        {
+          "name": "CARDDEMO",
+          "group": "CARDDEMO",
+          "plan": "CARDDEMO",
+          "threadlimit": "1"
+        }
+      ],
+      "DB2TRAN": [
+        {
+          "name": "CTLITRAN",
+          "group": "CARDDEMO",
+          "transid": "CTLI"
+        },
+        {
+          "name": "CTTUTRAN",
+          "group": "CARDDEMO",
+          "transid": "CTTU"
+        }
+      ]
+    }
+  },
+  {
+    "file": "app-vsam-mq/csd/CRDDEMOM.csd",
+    "module": "app-vsam-mq",
+    "resources": {
+      "PROGRAM": [
+        {
+          "name": "COACCT01",
+          "group": "CARDDEMO",
+          "transid": "CDRA"
+        },
+        {
+          "name": "CODATE01",
+          "group": "CARDDEMO",
+          "transid": "CDRD"
+        }
+      ],
+      "TRANSACTION": [
+        {
+          "name": "CDRA",
+          "group": "CARDDEMO",
+          "program": "COACCT01"
+        },
+        {
+          "name": "CDRD",
+          "group": "CARDDEMO",
+          "program": "CODATE01"
+        }
+      ],
+      "LIBRARY": [
+        {
+          "name": "CARDDLIB",
+          "group": "CARDDEMO"
+        }
+      ]
+    }
+  },
+  {
+    "file": "app-authorization-ims-db2-mq/csd/CRDDEMO2.csd",
+    "module": "app-authorization-ims-db2-mq",
+    "resources": {
+      "MAPSET": [
+        {
+          "name": "COPAU00",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COPAU01",
+          "group": "CARDDEMO"
+        }
+      ],
+      "PROGRAM": [
+        {
+          "name": "COPAUA0C",
+          "group": "CARDDEMO",
+          "transid": "CP00"
+        },
+        {
+          "name": "COPAUS0C",
+          "group": "CARDDEMO",
+          "transid": "CPVS"
+        },
+        {
+          "name": "COPAUS1C",
+          "group": "CARDDEMO",
+          "transid": "CPVD"
+        },
+        {
+          "name": "COPAUS2C",
+          "group": "CARDDEMO",
+          "transid": "CPVD"
+        }
+      ],
+      "TRANSACTION": [
+        {
+          "name": "CPVD",
+          "group": "CARDDEMO",
+          "program": "COPAUS1C"
+        },
+        {
+          "name": "CPVS",
+          "group": "CARDDEMO",
+          "program": "COPAUS0C"
+        },
+        {
+          "name": "CP00",
+          "group": "CARDDEMO",
+          "program": "COPAUA0C"
+        }
+      ],
+      "DB2ENTRY": [
+        {
+          "name": "AWS01PLN",
+          "group": "CARDDEMO",
+          "plan": "AWS01PLN",
+          "threadlimit": "1"
+        }
+      ],
+      "DB2TRAN": [
+        {
+          "name": "CPVDTRAN",
+          "group": "CARDDEMO",
+          "transid": "CPVD"
+        }
+      ]
+    }
+  },
+  {
+    "file": "csd/CARDDEMO.CSD",
+    "module": "core",
+    "resources": {
+      "FILE": [
+        {
+          "name": "ACCTDAT",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        },
+        {
+          "name": "CARDAIX",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        },
+        {
+          "name": "CARDDAT",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        },
+        {
+          "name": "CCXREF",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        },
+        {
+          "name": "CUSTDAT",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        },
+        {
+          "name": "CXACAIX",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        },
+        {
+          "name": "TRANSACT",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        },
+        {
+          "name": "USRSEC",
+          "group": "CARDDEMO",
+          "dsname": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+          "add": "YES",
+          "browse": "YES",
+          "delete": "YES",
+          "read": "YES",
+          "update": "YES"
+        }
+      ],
+      "MAPSET": [
+        {
+          "name": "COACTUP",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COACTVW",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COADM01",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COBIL00",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COCRDLI",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COCRDSL",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COCRDUP",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COMEN01",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "CORPT00",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COSGN00",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COTRN00",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COTRN01",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COTRN02",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR00",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR01",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR02",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR03",
+          "group": "CARDDEMO"
+        }
+      ],
+      "PROGRAM": [
+        {
+          "name": "COACTUPC",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COACTVWC",
+          "group": "CARDDEMO",
+          "transid": "CAVW"
+        },
+        {
+          "name": "COADM01C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COBIL00C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COCRDLIC",
+          "group": "CARDDEMO",
+          "transid": "CC00"
+        },
+        {
+          "name": "COCRDSEC",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COCRDSLC",
+          "group": "CARDDEMO",
+          "transid": "CCDL"
+        },
+        {
+          "name": "COCRDUPC",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COMEN01C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "CORPT00C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COSGN00C",
+          "group": "CARDDEMO",
+          "transid": "CC00"
+        },
+        {
+          "name": "COTRN00C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COTRN01C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COTRN02C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR00C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR01C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR02C",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COUSR03C",
+          "group": "CARDDEMO"
+        }
+      ],
+      "TRANSACTION": [
+        {
+          "name": "CAUP",
+          "group": "CARDDEMO",
+          "program": "COACTUPC"
+        },
+        {
+          "name": "CAVW",
+          "group": "CARDDEMO",
+          "program": "COACTVWC"
+        },
+        {
+          "name": "CA00",
+          "group": "CARDDEMO",
+          "program": "COADM01C"
+        },
+        {
+          "name": "CB00",
+          "group": "CARDDEMO",
+          "program": "COBIL00C"
+        },
+        {
+          "name": "CCDL",
+          "group": "CARDDEMO",
+          "program": "COCRDSLC"
+        },
+        {
+          "name": "CCLI",
+          "group": "CARDDEMO",
+          "program": "COCRDLIC"
+        },
+        {
+          "name": "CCUP",
+          "group": "CARDDEMO",
+          "program": "COCRDUPC"
+        },
+        {
+          "name": "CC00",
+          "group": "CARDDEMO",
+          "program": "COSGN00C"
+        },
+        {
+          "name": "CDV1",
+          "group": "CARDDEMO",
+          "program": "COCRDSEC"
+        },
+        {
+          "name": "CM00",
+          "group": "CARDDEMO",
+          "program": "COMEN01C"
+        },
+        {
+          "name": "CR00",
+          "group": "CARDDEMO",
+          "program": "CORPT00C"
+        },
+        {
+          "name": "CT00",
+          "group": "CARDDEMO",
+          "program": "COTRN00C"
+        },
+        {
+          "name": "CT01",
+          "group": "CARDDEMO",
+          "program": "COTRN01C"
+        },
+        {
+          "name": "CT02",
+          "group": "CARDDEMO",
+          "program": "COTRN02C"
+        },
+        {
+          "name": "CU00",
+          "group": "CARDDEMO",
+          "program": "COUSR00C"
+        },
+        {
+          "name": "CU01",
+          "group": "CARDDEMO",
+          "program": "COUSR01C"
+        },
+        {
+          "name": "CU02",
+          "group": "CARDDEMO",
+          "program": "COUSR02C"
+        },
+        {
+          "name": "CU03",
+          "group": "CARDDEMO",
+          "program": "COUSR03C"
+        }
+      ],
+      "LIBRARY": [
+        {
+          "name": "CARDDLIB",
+          "group": "CARDDEMO"
+        },
+        {
+          "name": "COM2DOLL",
+          "group": "CARDDEMO"
+        }
+      ],
+      "TDQUEUE": [
+        {
+          "name": "JOBS",
+          "group": "CARDDEMO"
+        }
+      ]
+    }
+  }
+]

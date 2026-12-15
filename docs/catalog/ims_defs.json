@@ -1,0 +1,152 @@
+[
+  {
+    "kind": "DBD",
+    "file": "app-authorization-ims-db2-mq/ims/DBPAUTP0.dbd",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "DBPAUTP0",
+    "access": "(HIDAM",
+    "segments": [
+      {
+        "name": "PAUTSUM0",
+        "parent": "0",
+        "bytes": 100
+      }
+    ],
+    "fields": []
+  },
+  {
+    "kind": "DBD",
+    "file": "app-authorization-ims-db2-mq/ims/DBPAUTX0.dbd",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "DBPAUTX0",
+    "access": "(INDEX",
+    "segments": [
+      {
+        "name": "PAUTINDX",
+        "parent": "0",
+        "bytes": 6
+      }
+    ],
+    "fields": []
+  },
+  {
+    "kind": "PSB",
+    "file": "app-authorization-ims-db2-mq/ims/DLIGSAMP.PSB",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "DLIGSAMP",
+    "pcbs": [
+      {
+        "type": "DB",
+        "dbd": "DBPAUTP0",
+        "procopt": "GOTP"
+      },
+      {
+        "type": "GSAM",
+        "dbd": "PASFLDBD",
+        "procopt": "LS"
+      },
+      {
+        "type": "GSAM",
+        "dbd": "PADFLDBD",
+        "procopt": "LS"
+      }
+    ],
+    "sensegs": [
+      {
+        "name": "PAUTSUM0",
+        "parent": "0"
+      },
+      {
+        "name": "PAUTDTL1",
+        "parent": "PAUTSUM0"
+      }
+    ]
+  },
+  {
+    "kind": "DBD",
+    "file": "app-authorization-ims-db2-mq/ims/PADFLDBD.DBD",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "PADFLDBD",
+    "access": "(GSAM",
+    "segments": [],
+    "fields": []
+  },
+  {
+    "kind": "DBD",
+    "file": "app-authorization-ims-db2-mq/ims/PASFLDBD.DBD",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "PASFLDBD",
+    "access": "(GSAM",
+    "segments": [],
+    "fields": []
+  },
+  {
+    "kind": "PSB",
+    "file": "app-authorization-ims-db2-mq/ims/PAUTBUNL.PSB",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "PAUTBUNL",
+    "pcbs": [
+      {
+        "type": "DB",
+        "dbd": "DBPAUTP0",
+        "procopt": "GOTP"
+      }
+    ],
+    "sensegs": [
+      {
+        "name": "PAUTSUM0",
+        "parent": "0"
+      },
+      {
+        "name": "PAUTDTL1",
+        "parent": "PAUTSUM0"
+      }
+    ]
+  },
+  {
+    "kind": "PSB",
+    "file": "app-authorization-ims-db2-mq/ims/PSBPAUTB.psb",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "PSBPAUTB",
+    "pcbs": [
+      {
+        "type": "DB",
+        "dbd": "DBPAUTP0",
+        "procopt": "AP"
+      }
+    ],
+    "sensegs": [
+      {
+        "name": "PAUTSUM0",
+        "parent": "0"
+      },
+      {
+        "name": "PAUTDTL1",
+        "parent": "PAUTSUM0"
+      }
+    ]
+  },
+  {
+    "kind": "PSB",
+    "file": "app-authorization-ims-db2-mq/ims/PSBPAUTL.psb",
+    "module": "app-authorization-ims-db2-mq",
+    "name": "PSBPAUTL",
+    "pcbs": [
+      {
+        "type": "DB",
+        "dbd": "DBPAUTP0",
+        "procopt": "L"
+      }
+    ],
+    "sensegs": [
+      {
+        "name": "PAUTSUM0",
+        "parent": "0"
+      },
+      {
+        "name": "PAUTDTL1",
+        "parent": "PAUTSUM0"
+      }
+    ]
+  }
+]

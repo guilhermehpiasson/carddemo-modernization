@@ -1,0 +1,77 @@
+[
+  {
+    "file": "app-transaction-type-db2/ddl/TRNTYCAT.ddl",
+    "module": "app-transaction-type-db2",
+    "tables": [
+      {
+        "table": "CARDDEMO.TRANSACTION_TYPE_CATEGORY",
+        "columns_raw": [
+          "TRC_TYPE_CODE                  CHAR(2"
+        ]
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "file": "app-transaction-type-db2/ddl/TRNTYPE.ddl",
+    "module": "app-transaction-type-db2",
+    "tables": [
+      {
+        "table": "CARDDEMO.TRANSACTION_TYPE",
+        "columns_raw": [
+          "TR_TYPE                        CHAR(2"
+        ]
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "file": "app-transaction-type-db2/ddl/XTRNTYCAT.ddl",
+    "module": "app-transaction-type-db2",
+    "tables": [],
+    "indexes": [
+      {
+        "unique": true,
+        "index": "CARDDEMO.X_TRAN_TYPE_CATG",
+        "table": "CARDDEMO.TRANSACTION_TYPE_CATEGORY"
+      }
+    ]
+  },
+  {
+    "file": "app-transaction-type-db2/ddl/XTRNTYPE.ddl",
+    "module": "app-transaction-type-db2",
+    "tables": [],
+    "indexes": [
+      {
+        "unique": true,
+        "index": "CARDDEMO.XTRAN_TYPE",
+        "table": "CARDDEMO.TRANSACTION_TYPE"
+      }
+    ]
+  },
+  {
+    "file": "app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl",
+    "module": "app-authorization-ims-db2-mq",
+    "tables": [
+      {
+        "table": "CARDDEMO.AUTHFRDS",
+        "columns_raw": [
+          "CARD_NUM              CHAR(16"
+        ]
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "file": "app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl",
+    "module": "app-authorization-ims-db2-mq",
+    "tables": [],
+    "indexes": [
+      {
+        "unique": true,
+        "index": "CARDDEMO.XAUTHFRD",
+        "table": "CARDDEMO.AUTHFRDS"
+      }
+    ]
+  }
+]

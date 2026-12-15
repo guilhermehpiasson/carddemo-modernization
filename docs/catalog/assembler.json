@@ -1,0 +1,24 @@
+[
+  {
+    "file": "asm/COBDATFT.asm",
+    "module": "core",
+    "total_lines": 84,
+    "csects": [
+      "COBDATFT"
+    ],
+    "system_macros": [
+      "LOAD",
+      "SAVE"
+    ]
+  },
+  {
+    "file": "asm/MVSWAIT.asm",
+    "module": "core",
+    "total_lines": 30,
+    "csects": [],
+    "system_macros": [
+      "LOAD",
+      "RETURN"
+    ]
+  }
+]

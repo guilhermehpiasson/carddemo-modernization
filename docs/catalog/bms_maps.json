@@ -1,0 +1,618 @@
+[
+  {
+    "file": "app-transaction-type-db2/bms/COTRTLI.bms",
+    "module": "app-transaction-type-db2",
+    "mapset": "COTRTLI",
+    "maps": [
+      {
+        "name": "CTRTLIA",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 40,
+    "editable_fields_count": 9,
+    "editable_fields": [
+      "TRTYPE",
+      "TRDESC",
+      "TRTYPD1",
+      "TRTYPD2",
+      "TRTYPD3",
+      "TRTYPD4",
+      "TRTYPD5",
+      "TRTYPD6",
+      "TRTYPD7"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "app-transaction-type-db2/bms/COTRTUP.bms",
+    "module": "app-transaction-type-db2",
+    "mapset": "COTRTUP",
+    "maps": [
+      {
+        "name": "CTRTUPA",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 15,
+    "editable_fields_count": 2,
+    "editable_fields": [
+      "TRTYPCD",
+      "TRTYDSC"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COACTUP.bms",
+    "module": "core",
+    "mapset": "COACTUP",
+    "maps": [
+      {
+        "name": "CACTUPA",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 54,
+    "editable_fields_count": 43,
+    "editable_fields": [
+      "ACCTSID",
+      "ACSTTUS",
+      "OPNYEAR",
+      "OPNMON",
+      "OPNDAY",
+      "ACRDLIM",
+      "EXPYEAR",
+      "EXPMON",
+      "EXPDAY",
+      "ACSHLIM",
+      "RISYEAR",
+      "RISMON",
+      "RISDAY",
+      "ACURBAL",
+      "ACRCYCR",
+      "AADDGRP",
+      "ACRCYDB",
+      "ACSTNUM",
+      "ACTSSN1",
+      "ACTSSN2",
+      "ACTSSN3",
+      "DOBYEAR",
+      "DOBMON",
+      "DOBDAY",
+      "ACSTFCO",
+      "ACSFNAM",
+      "ACSMNAM",
+      "ACSLNAM",
+      "ACSADL1",
+      "ACSSTTE",
+      "ACSADL2",
+      "ACSZIPC",
+      "ACSCITY",
+      "ACSCTRY",
+      "ACSPH1A",
+      "ACSPH1B",
+      "ACSPH1C",
+      "ACSGOVT",
+      "ACSPH2A",
+      "ACSPH2B",
+      "ACSPH2C",
+      "ACSEFTC",
+      "ACSPFLG"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COACTVW.bms",
+    "module": "core",
+    "mapset": "COACTVW",
+    "maps": [
+      {
+        "name": "CACTVWA",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 37,
+    "editable_fields_count": 1,
+    "editable_fields": [
+      "ACCTSID"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COADM01.bms",
+    "module": "core",
+    "mapset": "COADM01",
+    "maps": [
+      {
+        "name": "COADM1A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 20,
+    "editable_fields_count": 1,
+    "editable_fields": [
+      "OPTION"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COBIL00.bms",
+    "module": "core",
+    "mapset": "COBIL00",
+    "maps": [
+      {
+        "name": "COBIL0A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 10,
+    "editable_fields_count": 2,
+    "editable_fields": [
+      "ACTIDIN",
+      "CONFIRM"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COCRDLI.bms",
+    "module": "core",
+    "mapset": "COCRDLI",
+    "maps": [
+      {
+        "name": "CCRDLIA",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 45,
+    "editable_fields_count": 2,
+    "editable_fields": [
+      "ACCTSID",
+      "CARDSID"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COCRDSL.bms",
+    "module": "core",
+    "mapset": "COCRDSL",
+    "maps": [
+      {
+        "name": "CCRDSLA",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 15,
+    "editable_fields_count": 2,
+    "editable_fields": [
+      "ACCTSID",
+      "CARDSID"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COCRDUP.bms",
+    "module": "core",
+    "mapset": "COCRDUP",
+    "maps": [
+      {
+        "name": "CCRDUPA",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 17,
+    "editable_fields_count": 5,
+    "editable_fields": [
+      "CARDSID",
+      "CRDNAME",
+      "CRDSTCD",
+      "EXPMON",
+      "EXPYEAR"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COMEN01.bms",
+    "module": "core",
+    "mapset": "COMEN01",
+    "maps": [
+      {
+        "name": "COMEN1A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 20,
+    "editable_fields_count": 1,
+    "editable_fields": [
+      "OPTION"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/CORPT00.bms",
+    "module": "core",
+    "mapset": "CORPT00",
+    "maps": [
+      {
+        "name": "CORPT0A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 17,
+    "editable_fields_count": 10,
+    "editable_fields": [
+      "MONTHLY",
+      "YEARLY",
+      "CUSTOM",
+      "SDTMM",
+      "SDTDD",
+      "SDTYYYY",
+      "EDTMM",
+      "EDTDD",
+      "EDTYYYY",
+      "CONFIRM"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COSGN00.bms",
+    "module": "core",
+    "mapset": "COSGN00",
+    "maps": [
+      {
+        "name": "COSGN0A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 11,
+    "editable_fields_count": 2,
+    "editable_fields": [
+      "USERID",
+      "PASSWD"
+    ],
+    "screen_title_hints": [
+      "Tran :",
+      "Date :",
+      "mm/dd/yy",
+      "Prog :",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COTRN00.bms",
+    "module": "core",
+    "mapset": "COTRN00",
+    "maps": [
+      {
+        "name": "COTRN0A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 59,
+    "editable_fields_count": 11,
+    "editable_fields": [
+      "TRNIDIN",
+      "SEL0001",
+      "SEL0002",
+      "SEL0003",
+      "SEL0004",
+      "SEL0005",
+      "SEL0006",
+      "SEL0007",
+      "SEL0008",
+      "SEL0009",
+      "SEL0010"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COTRN01.bms",
+    "module": "core",
+    "mapset": "COTRN01",
+    "maps": [
+      {
+        "name": "COTRN1A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 21,
+    "editable_fields_count": 1,
+    "editable_fields": [
+      "TRNIDIN"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COTRN02.bms",
+    "module": "core",
+    "mapset": "COTRN02",
+    "maps": [
+      {
+        "name": "COTRN2A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 21,
+    "editable_fields_count": 14,
+    "editable_fields": [
+      "ACTIDIN",
+      "CARDNIN",
+      "TTYPCD",
+      "TCATCD",
+      "TRNSRC",
+      "TDESC",
+      "TRNAMT",
+      "TORIGDT",
+      "TPROCDT",
+      "MID",
+      "MNAME",
+      "MCITY",
+      "MZIP",
+      "CONFIRM"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COUSR00.bms",
+    "module": "core",
+    "mapset": "COUSR00",
+    "maps": [
+      {
+        "name": "COUSR0A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 59,
+    "editable_fields_count": 11,
+    "editable_fields": [
+      "USRIDIN",
+      "SEL0001",
+      "SEL0002",
+      "SEL0003",
+      "SEL0004",
+      "SEL0005",
+      "SEL0006",
+      "SEL0007",
+      "SEL0008",
+      "SEL0009",
+      "SEL0010"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COUSR01.bms",
+    "module": "core",
+    "mapset": "COUSR01",
+    "maps": [
+      {
+        "name": "COUSR1A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 12,
+    "editable_fields_count": 5,
+    "editable_fields": [
+      "FNAME",
+      "LNAME",
+      "USERID",
+      "PASSWD",
+      "USRTYPE"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COUSR02.bms",
+    "module": "core",
+    "mapset": "COUSR02",
+    "maps": [
+      {
+        "name": "COUSR2A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 12,
+    "editable_fields_count": 5,
+    "editable_fields": [
+      "USRIDIN",
+      "FNAME",
+      "LNAME",
+      "PASSWD",
+      "USRTYPE"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "bms/COUSR03.bms",
+    "module": "core",
+    "mapset": "COUSR03",
+    "maps": [
+      {
+        "name": "COUSR3A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 11,
+    "editable_fields_count": 1,
+    "editable_fields": [
+      "USRIDIN"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "app-authorization-ims-db2-mq/bms/COPAU00.bms",
+    "module": "app-authorization-ims-db2-mq",
+    "mapset": "COPAU00",
+    "maps": [
+      {
+        "name": "COPAU0A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 62,
+    "editable_fields_count": 6,
+    "editable_fields": [
+      "ACCTID",
+      "SEL0001",
+      "SEL0002",
+      "SEL0003",
+      "SEL0004",
+      "SEL0005"
+    ],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  },
+  {
+    "file": "app-authorization-ims-db2-mq/bms/COPAU01.bms",
+    "module": "app-authorization-ims-db2-mq",
+    "mapset": "COPAU01",
+    "maps": [
+      {
+        "name": "COPAU1A",
+        "size": "24x80"
+      }
+    ],
+    "named_fields_count": 27,
+    "editable_fields_count": 0,
+    "editable_fields": [],
+    "screen_title_hints": [
+      "Tran:",
+      "Date:",
+      "mm/dd/yy",
+      "Prog:",
+      null,
+      null
+    ]
+  }
+]

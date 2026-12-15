@@ -1,0 +1,169 @@
+[
+  {
+    "job_name": "REPROC",
+    "file": "proc/REPROC.prc",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "&CNTLLIB(REPROCT)",
+      "NULLFILE"
+    ],
+    "steps": [
+      {
+        "step": "PRC001",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "FILEIN",
+            "dsn": "NULLFILE",
+            "disp": "SHR"
+          },
+          {
+            "dd": "FILEOUT",
+            "dsn": "NULLFILE",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": "&CNTLLIB(REPROCT)",
+            "disp": "SHR"
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "TRANREPT",
+    "file": "proc/TRANREPT.prc",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "CBTRN03C",
+      "SORT"
+    ],
+    "procs": [
+      "REPROC"
+    ],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.DATEPARM",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.TRANREPT(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP01R",
+        "pgm": null,
+        "proc": "REPROC",
+        "dds": [],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP05R",
+        "pgm": "SORT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SORTIN",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYMNAMES",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SORTOUT",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": [
+          "SORT FIELDS=(TRAN-CARD-NUM,A)",
+          "INCLUDE COND=(TRAN-PROC-DT,GE,PARM-START-DATE,AND,",
+          "TRAN-PROC-DT,LE,PARM-END-DATE)"
+        ]
+      },
+      {
+        "step": "STEP10R",
+        "pgm": "CBTRN03C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRANFILE",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CARDXREF",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANTYPE",
+            "dsn": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANCATG",
+            "dsn": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DATEPARM",
+            "dsn": "AWS.M2.CARDDEMO.DATEPARM",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANREPT",
+            "dsn": "AWS.M2.CARDDEMO.TRANREPT(+1)",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  }
+]

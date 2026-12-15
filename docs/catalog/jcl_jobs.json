@@ -1,0 +1,4577 @@
+[
+  {
+    "job_name": "CREADB2",
+    "file": "app-transaction-type-db2/jcl/CREADB21.jcl",
+    "module": "app-transaction-type-db2",
+    "steps_count": 5,
+    "programs": [
+      "IEFBR14",
+      "IKJEFT01"
+    ],
+    "procs": [],
+    "datasets": [
+      "&LBNM..CNTL(DB2CREAT)",
+      "&LBNM..CNTL(DB2FREE)",
+      "&LBNM..CNTL(DB2LTCAT)",
+      "&LBNM..CNTL(DB2LTTYP)",
+      "&LBNM..CNTL(DB2TEP41)",
+      "&LBNM..CNTL(DB2TIAD1)",
+      "OEM.DB2.&DB2S..RUNLIB.LOAD",
+      "OEM.DB2.DAZ1.SDSNEXIT",
+      "OEMA.DB2.VERSIONA.SDSNLOAD"
+    ],
+    "steps": [
+      {
+        "step": "FREEPLN",
+        "pgm": "IKJEFT01",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.DB2.DAZ1.SDSNEXIT",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": "&LBNM..CNTL(DB2FREE)",
+            "disp": "SHR"
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "CRCRDDB",
+        "pgm": "IKJEFT01",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.DB2.&DB2S..RUNLIB.LOAD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": "&LBNM..CNTL(DB2TIAD1)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": "&LBNM..CNTL(DB2CREAT)",
+            "disp": "SHR"
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "LDTTYPE",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [],
+        "sysin_preview": []
+      },
+      {
+        "step": "RUNTEP2",
+        "pgm": "IKJEFT01",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.DB2.&DB2S..RUNLIB.LOAD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": "&LBNM..CNTL(DB2TEP41)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": "&LBNM..CNTL(DB2LTTYP)",
+            "disp": "SHR"
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "LDTCCAT",
+        "pgm": "IKJEFT01",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.DB2.&DB2S..RUNLIB.LOAD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": "&LBNM..CNTL(DB2TEP41)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": "&LBNM..CNTL(DB2LTCAT)",
+            "disp": "SHR"
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "MNTTRDB2",
+    "file": "app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+    "module": "app-transaction-type-db2",
+    "steps_count": 1,
+    "programs": [
+      "IKJEFT01"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.DBRMLIB",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "INPFILE",
+      "OEM.DB2.DAZ1.SDSNEXIT",
+      "OEMA.DB2.VERSIONA.SDSNLOAD"
+    ],
+    "steps": [
+      {
+        "step": "STEP1",
+        "pgm": "IKJEFT01",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.DB2.DAZ1.SDSNEXIT",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DBRMLIB",
+            "dsn": "AWS.M2.CARDDEMO.DBRMLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "INPFILE",
+            "dsn": "INPFILE",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DSN SYSTEM(DAZ1)",
+          "RUN PROGRAM(COBTUPDT) PLAN(CARDDEMO)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TRANEXTR",
+    "file": "app-transaction-type-db2/jcl/TRANEXTR.jcl",
+    "module": "app-transaction-type-db2",
+    "steps_count": 5,
+    "programs": [
+      "IEBGENER",
+      "IEFBR14",
+      "IKJEFT01"
+    ],
+    "procs": [],
+    "datasets": [
+      "&HLQ..TRANCATG.PS",
+      "&HLQ..TRANCATG.PS.BKUP(+1)",
+      "&HLQ..TRANTYPE.BKUP(+1)",
+      "&HLQ..TRANTYPE.PS",
+      "OEM.DB2.DAZ1.RUNLIB.LOAD",
+      "OEMA.DB2.VERSIONA.SDSNLOAD"
+    ],
+    "steps": [
+      {
+        "step": "STEP10",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT1",
+            "dsn": "&HLQ..TRANTYPE.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": "&HLQ..TRANTYPE.BKUP(+1)",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP20",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT1",
+            "dsn": "&HLQ..TRANCATG.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": "&HLQ..TRANCATG.PS.BKUP(+1)",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP30",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "DD01",
+            "dsn": "&HLQ..TRANTYPE.PS",
+            "disp": "(MOD"
+          },
+          {
+            "dd": "DD02",
+            "dsn": "&HLQ..TRANCATG.PS",
+            "disp": "(MOD"
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP40",
+        "pgm": "IKJEFT01",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.DB2.DAZ1.RUNLIB.LOAD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPUNCH",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSREC00",
+            "dsn": "&HLQ..TRANTYPE.PS",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DSN SYSTEM(DAZ1)",
+          "RUN PROGRAM(DSNTIAUL) -",
+          "PLAN(DSNTIAUL) -",
+          "PARMS('SQL')"
+        ]
+      },
+      {
+        "step": "STEP50",
+        "pgm": "IKJEFT01",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.DB2.DAZ1.RUNLIB.LOAD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPUNCH",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSREC00",
+            "dsn": "&HLQ..TRANCATG.PS",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DSN SYSTEM(DAZ1)",
+          "RUN PROGRAM(DSNTIAUL) -",
+          "PLAN(DSNTIAUL) -",
+          "PARMS('SQL')"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "ACCTFILE",
+    "file": "jcl/ACCTFILE.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ACCTDATA.PS",
+      "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS -",
+          "CLUSTER",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(11 0) -",
+          "RECORDSIZE(300 300) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ACCTDATA",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "ACCTVSAM",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(ACCTDATA) OUTFILE(ACCTVSAM)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "CARDFILE",
+    "file": "jcl/CARDFILE.jcl",
+    "module": "core",
+    "steps_count": 8,
+    "programs": [
+      "IDCAMS",
+      "SDSF"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CARDDATA.PS",
+      "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "CLCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(CARDDAT ) CLO'",
+          "/F CICSAWSA,'CEMT SET FIL(CARDAIX ) CLO'"
+        ]
+      },
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS -",
+          "CLUSTER",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0",
+          "DELETE AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX -",
+          "ALTERNATEINDEX",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(16 0) -",
+          "RECORDSIZE(150 150) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CARDDATA",
+            "dsn": "AWS.M2.CARDDEMO.CARDDATA.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CARDVSAM",
+            "dsn": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(CARDDATA) OUTFILE(CARDVSAM)"
+        ]
+      },
+      {
+        "step": "STEP40",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE ALTERNATEINDEX (NAME(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX)-",
+          "RELATE(AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS)                    -",
+          "KEYS(11 16)                                                   -",
+          "NONUNIQUEKEY                                                  -",
+          "UPGRADE                                                       -",
+          "RECORDSIZE(150,150)                                           -",
+          "VOLUMES(AWSHJ1)                                               -",
+          "CYLINDERS(5,1))                                               -",
+          "DATA (NAME(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.DATA))           -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.INDEX))"
+        ]
+      },
+      {
+        "step": "STEP50",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE PATH                                           -",
+          "(NAME(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH)        -",
+          "PATHENTRY(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX))"
+        ]
+      },
+      {
+        "step": "STEP60",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "BLDINDEX                                                      -",
+          "INDATASET(AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS)                 -",
+          "OUTDATASET(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX)"
+        ]
+      },
+      {
+        "step": "OPCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(CARDDAT ) OPE'",
+          "/F CICSAWSA,'CEMT SET FIL(CARDAIX ) OPE'"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "CBADMCDJ",
+    "file": "jcl/CBADMCDJ.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "DFHCSDUP"
+    ],
+    "procs": [],
+    "datasets": [
+      "OEM.CICSTS.DFHCSD",
+      "OEM.CICSTS.V05R06M0.CICS.SDFHLOAD"
+    ],
+    "steps": [
+      {
+        "step": "STEP1",
+        "pgm": "DFHCSDUP",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEM.CICSTS.V05R06M0.CICS.SDFHLOAD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFHCSD",
+            "dsn": "OEM.CICSTS.DFHCSD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUTDD",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "*/********************************************************************/",
+          "*/*  CARDDEMO CICS DEFINITIONS                                       */",
+          "*/********************************************************************/",
+          "* NOTE: INSTALL GROUP(CARDDEMO) - CEDA IN G(CARDDEMO)                *",
+          "*     IF YOU ARE RERUNNING THIS, UNCOMMENT THE DELETE COMMAND. *",
+          "*",
+          "* START CARDDEMO RESOURCES:",
+          "*",
+          "* DELETE GROUP(CARDDEMO)",
+          "DEFINE LIBRARY(COM2DOLL) GROUP(CARDDEMO)",
+          "DSNAME01(&HLQ..LOADLIB)",
+          "* DEFINE TDQUEUE(CSSD) GROUP(CARDDEMO) TYPE(INTRA)",
+          "* DEFINE TDQUEUE(IRDC) GROUP(CARDDEMO) TYPE(INTRA)",
+          "DEFINE MAPSET(COSGN00M)   GROUP(CARDDEMO)",
+          "DESCRIPTION(LOGIN SCREEN)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "CBEXPORT",
+    "file": "jcl/CBEXPORT.jcl",
+    "module": "core",
+    "steps_count": 2,
+    "programs": [
+      "CBEXPORT",
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.EXPORT.DATA",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP01",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.EXPORT.DATA CLUSTER PURGE",
+          "SET MAXCC = 0",
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.EXPORT.DATA) -",
+          "INDEXED -",
+          "KEYS(4 28) -",
+          "RECORDSIZE(500 500) -",
+          "CYLINDERS(10 5) -",
+          "FREESPACE(10 10) -",
+          "SHAREOPTIONS(2 3)) -",
+          "DATA (NAME(AWS.M2.CARDDEMO.EXPORT.DATA.DATA)) -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.EXPORT.DATA.INDEX))"
+        ]
+      },
+      {
+        "step": "STEP02",
+        "pgm": "CBEXPORT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CUSTFILE",
+            "dsn": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "ACCTFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "XREFFILE",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANSACT",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CARDFILE",
+            "dsn": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "EXPFILE",
+            "dsn": "AWS.M2.CARDDEMO.EXPORT.DATA",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "CBIMPORT",
+    "file": "jcl/CBIMPORT.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "CBIMPORT"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+      "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+      "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+      "AWS.M2.CARDDEMO.EXPORT.DATA",
+      "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.TRANSACT.IMPORT"
+    ],
+    "steps": [
+      {
+        "step": "STEP01",
+        "pgm": "CBIMPORT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "EXPFILE",
+            "dsn": "AWS.M2.CARDDEMO.EXPORT.DATA",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CUSTOUT",
+            "dsn": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "ACCTOUT",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "XREFOUT",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "TRNXOUT",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "ERROUT",
+            "dsn": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "CLOSEFIL",
+    "file": "jcl/CLOSEFIL.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "SDSF"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "CLCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(TRANSACT ) CLO'",
+          "/F CICSAWSA,'CEMT SET FIL(CCXREF ) CLO'",
+          "/F CICSAWSA,'CEMT SET FIL(ACCTDAT ) CLO'",
+          "/F CICSAWSA,'CEMT SET FIL(CXACAIX ) CLO'",
+          "/F CICSAWSA,'CEMT SET FIL(USRSEC ) CLO'"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "COMBTRAN",
+    "file": "jcl/COMBTRAN.jcl",
+    "module": "core",
+    "steps_count": 2,
+    "programs": [
+      "IDCAMS",
+      "SORT"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.SYSTRAN(0)",
+      "AWS.M2.CARDDEMO.TRANSACT.BKUP(0)",
+      "AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05R",
+        "pgm": "SORT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SORTIN",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.BKUP(0)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYMNAMES",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SORTOUT",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": [
+          "SORT FIELDS=(TRAN-ID,A)"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRANSACT",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANVSAM",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(TRANSACT) OUTFILE(TRANVSAM)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "CREASTMT",
+    "file": "jcl/CREASTMT.JCL",
+    "module": "core",
+    "steps_count": 5,
+    "programs": [
+      "CBSTM03A",
+      "IDCAMS",
+      "IEFBR14",
+      "SORT"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.STATEMNT.HTML",
+      "AWS.M2.CARDDEMO.STATEMNT.PS",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.TRXFL.SEQ",
+      "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "DELDEF01",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE    AWS.M2.CARDDEMO.TRXFL.SEQ",
+          "DELETE    AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS                     -",
+          "CLUSTER",
+          "SET       MAXCC = 0",
+          "DEFINE    CLUSTER  (NAME(AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS)     -",
+          "KEYS(32 0)                                -",
+          "VOLUMES(TSU023)                           -",
+          "RECORDSIZE(350 350)                       -",
+          "SHAREOPTIONS(2 3)                         -",
+          "ERASE                                     -",
+          "INDEXED                                   -",
+          "CYL(1 5))                                 -",
+          "DATA      (NAME(AWS.M2.CARDDEMO.TRXFL.DATA)         -",
+          "CISZ(4096))                               -",
+          "INDEX     (NAME(AWS.M2.CARDDEMO.TRXFL.INDEX))"
+        ]
+      },
+      {
+        "step": "STEP010",
+        "pgm": "SORT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SORTIN",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SORTOUT",
+            "dsn": "AWS.M2.CARDDEMO.TRXFL.SEQ",
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "SORT FIELDS=(263,16,CH,A,1,16,CH,A)",
+          "OUTREC FIELDS=(1:263,16,17:1,262,279:279,50)"
+        ]
+      },
+      {
+        "step": "STEP020",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "INFILE",
+            "dsn": "AWS.M2.CARDDEMO.TRXFL.SEQ",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUTFILE",
+            "dsn": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(INFILE) OUTFILE(OUTFILE)"
+        ]
+      },
+      {
+        "step": "STEP030",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "HTMLFILE",
+            "dsn": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+            "disp": "(MOD"
+          },
+          {
+            "dd": "STMTFILE",
+            "dsn": "AWS.M2.CARDDEMO.STATEMNT.PS",
+            "disp": "(MOD"
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP040",
+        "pgm": "CBSTM03A",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRNXFILE",
+            "dsn": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "XREFFILE",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "ACCTFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CUSTFILE",
+            "dsn": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "STMTFILE",
+            "dsn": "AWS.M2.CARDDEMO.STATEMNT.PS",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "HTMLFILE",
+            "dsn": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "CUSTFILE",
+    "file": "jcl/CUSTFILE.jcl",
+    "module": "core",
+    "steps_count": 5,
+    "programs": [
+      "IDCAMS",
+      "SDSF"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CUSTDATA.PS",
+      "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "CLCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(CUSTDAT ) CLO'"
+        ]
+      },
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS -",
+          "CLUSTER",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(9 0) -",
+          "RECORDSIZE(500 500) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CUSTDATA",
+            "dsn": "AWS.M2.CARDDEMO.CUSTDATA.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CUSTVSAM",
+            "dsn": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(CUSTDATA) OUTFILE(CUSTVSAM)"
+        ]
+      },
+      {
+        "step": "OPCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(CUSTDAT ) OPE'"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "DALYREJS",
+    "file": "jcl/DALYREJS.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.DALYREJS) -",
+          "LIMIT(5) -",
+          "SCRATCH -",
+          ")"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "DEFCUST",
+    "file": "jcl/DEFCUST.jcl",
+    "module": "core",
+    "steps_count": 2,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.CCDA.CUSTDATA.CLUSTER -",
+          "CLUSTER"
+        ]
+      },
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.CUSTDATA.CLUSTER) -",
+          "CYLINDERS(1 5) -",
+          "KEYS(10 0) -",
+          "RECORDSIZE(500 500) -",
+          "SHAREOPTIONS(1 4) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.CUSTDATA.CLUSTER.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.CUSTDATA.CLUSTER.INDEX) -",
+          ")"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "DEFGDGB",
+    "file": "jcl/DEFGDGB.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.TRANSACT.BKUP) -",
+          "LIMIT(5) -",
+          "SCRATCH -",
+          ")",
+          "IF LASTCC=12 THEN SET MAXCC=0",
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.TRANSACT.DALY) -",
+          "LIMIT(5) -",
+          "SCRATCH -",
+          ")",
+          "IF LASTCC=12 THEN SET MAXCC=0",
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.TRANREPT) -",
+          "LIMIT(5) -"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "DEFGDGD",
+    "file": "jcl/DEFGDGD.jcl",
+    "module": "core",
+    "steps_count": 6,
+    "programs": [
+      "IDCAMS",
+      "IEBGENER"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.DISCGRP.BKUP(+1)",
+      "AWS.M2.CARDDEMO.DISCGRP.PS",
+      "AWS.M2.CARDDEMO.TRANCATG.PS",
+      "AWS.M2.CARDDEMO.TRANCATG.PS.BKUP(+1)",
+      "AWS.M2.CARDDEMO.TRANTYPE.BKUP(+1)",
+      "AWS.M2.CARDDEMO.TRANTYPE.PS"
+    ],
+    "steps": [
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.TRANTYPE.BKUP) -",
+          "LIMIT(5) -",
+          "SCRATCH -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP20",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT1",
+            "dsn": "AWS.M2.CARDDEMO.TRANTYPE.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": "AWS.M2.CARDDEMO.TRANTYPE.BKUP(+1)",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP30",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.TRANCATG.PS.BKUP) -",
+          "LIMIT(5) -",
+          "SCRATCH -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP40",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT1",
+            "dsn": "AWS.M2.CARDDEMO.TRANCATG.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": "AWS.M2.CARDDEMO.TRANCATG.PS.BKUP(+1)",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP50",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.DISCGRP.BKUP) -",
+          "LIMIT(5) -",
+          "SCRATCH -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP60",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT1",
+            "dsn": "AWS.M2.CARDDEMO.DISCGRP.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": "AWS.M2.CARDDEMO.DISCGRP.BKUP(+1)",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "DISCGRP",
+    "file": "jcl/DISCGRP.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.DISCGRP.PS",
+      "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS -",
+          "CLUSTER",
+          "SET    MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(16 0) -",
+          "RECORDSIZE(50 50) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "DISCGRP",
+            "dsn": "AWS.M2.CARDDEMO.DISCGRP.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DISCVSAM",
+            "dsn": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+            "disp": "OLD"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(DISCGRP) OUTFILE(DISCVSAM)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "DUSRSECJ",
+    "file": "jcl/DUSRSECJ.jcl",
+    "module": "core",
+    "steps_count": 4,
+    "programs": [
+      "IDCAMS",
+      "IEBGENER",
+      "IEFBR14"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.USRSEC.PS",
+      "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "PREDEL",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "DD01",
+            "dsn": "AWS.M2.CARDDEMO.USRSEC.PS",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP01",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSUT1",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": "AWS.M2.CARDDEMO.USRSEC.PS",
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "ADMIN001MARGARET            GOLD                PASSWORDA",
+          "ADMIN002RUSSELL             RUSSELL             PASSWORDA",
+          "ADMIN003RAYMOND             WHITMORE            PASSWORDA",
+          "ADMIN004EMMANUEL            CASGRAIN            PASSWORDA",
+          "ADMIN005GRANVILLE           LACHAPELLE          PASSWORDA",
+          "USER0001LAWRENCE            THOMAS              PASSWORDU",
+          "USER0002AJITH               KUMAR               PASSWORDU",
+          "USER0003LAURITZ             ALME                PASSWORDU",
+          "USER0004AVERARDO            MAZZI               PASSWORDU",
+          "USER0005LEE                 TING                PASSWORDU"
+        ]
+      },
+      {
+        "step": "STEP02",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE                  AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+          "SET       MAXCC = 0",
+          "DEFINE    CLUSTER (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS)    -",
+          "KEYS(8,0)                                 -",
+          "RECORDSIZE(80,80)                         -",
+          "REUSE                                     -",
+          "INDEXED                                   -",
+          "TRACKS(45,15)                             -",
+          "FREESPACE(10,15)                          -",
+          "CISZ(8192))                               -",
+          "DATA    (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS.DAT)) -",
+          "INDEX   (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS.IDX))"
+        ]
+      },
+      {
+        "step": "STEP03",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "IN",
+            "dsn": "AWS.M2.CARDDEMO.USRSEC.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUT",
+            "dsn": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(IN) OUTFILE(OUT)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "ESDSRRDS",
+    "file": "jcl/ESDSRRDS.jcl",
+    "module": "core",
+    "steps_count": 6,
+    "programs": [
+      "IDCAMS",
+      "IEBGENER",
+      "IEFBR14"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+      "AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS",
+      "AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS"
+    ],
+    "steps": [
+      {
+        "step": "PREDEL",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "DD01",
+            "dsn": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP01",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSUT1",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "ADMIN001MARGARET            GOLD                PASSWORDA",
+          "ADMIN002RUSSELL             RUSSELL             PASSWORDA",
+          "ADMIN003RAYMOND             WHITMORE            PASSWORDA",
+          "ADMIN004EMMANUEL            CASGRAIN            PASSWORDA",
+          "ADMIN005GRANVILLE           LACHAPELLE          PASSWORDA",
+          "USER0001LAWRENCE            THOMAS              PASSWORDU",
+          "USER0002AJITH               KUMAR               PASSWORDU",
+          "USER0003LAURITZ             ALME                PASSWORDU",
+          "USER0004AVERARDO            MAZZI               PASSWORDU",
+          "USER0005LEE                 TING                PASSWORDU"
+        ]
+      },
+      {
+        "step": "STEP02",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE                  AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS",
+          "SET       MAXCC = 0",
+          "DEFINE    CLUSTER (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS)    -",
+          "RECORDSIZE(80,80)                         -",
+          "REUSE                                     -",
+          "NONINDEXED                                -",
+          "TRACKS(45,15)                             -",
+          "FREESPACE(10,15)                          -",
+          "CISZ(8192))                               -",
+          "DATA    (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS.DAT))"
+        ]
+      },
+      {
+        "step": "STEP03",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "IN",
+            "dsn": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUT",
+            "dsn": "AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(IN) OUTFILE(OUT)"
+        ]
+      },
+      {
+        "step": "STEP04",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE                  AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS",
+          "SET       MAXCC = 0",
+          "DEFINE    CLUSTER (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS)    -",
+          "RECORDSIZE(80,80)                         -",
+          "REUSE                                     -",
+          "NUMBERED                                  -",
+          "TRACKS(45,15)                             -",
+          "FREESPACE(10,15)                          -",
+          "CISZ(8192))                               -",
+          "DATA    (NAME(AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS.DAT))"
+        ]
+      },
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "IN",
+            "dsn": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUT",
+            "dsn": "AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(IN) OUTFILE(OUT)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "FTPJCLS",
+    "file": "jcl/FTPJCL.JCL",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "FTP"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "STEP1",
+        "pgm": "FTP",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "172.31.21.124",
+          "carddemousr",
+          "ftpdemo1",
+          "ASCII",
+          "pwd",
+          "dir",
+          "cd /ftpfolder",
+          "PUT 'AWS.M2.CARDEMO.FTP.TEST' welcome.txt",
+          "QUIT"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "INTCALC",
+    "file": "jcl/INTCALC.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "CBACT04C"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+      "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP15",
+        "pgm": "CBACT04C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TCATBALF",
+            "dsn": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "XREFFILE",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "XREFFIL1",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+            "disp": "SHR"
+          },
+          {
+            "dd": "ACCTFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DISCGRP",
+            "dsn": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANSACT",
+            "dsn": "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "INTRDRJ1",
+    "file": "jcl/INTRDRJ1.JCL",
+    "module": "core",
+    "steps_count": 2,
+    "programs": [
+      "IDCAMS",
+      "IEBGENER"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+      "AWS.M2.CARDEMO.FTP.TEST",
+      "AWS.M2.CARDEMO.FTP.TEST.BKUP"
+    ],
+    "steps": [
+      {
+        "step": "IDCAMS",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IN",
+            "dsn": "AWS.M2.CARDEMO.FTP.TEST",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUT",
+            "dsn": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO IFILE(IN) OFILE(OUT)"
+        ]
+      },
+      {
+        "step": "STEP01",
+        "pgm": "IEBGENER",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT1",
+            "dsn": "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSUT2",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "INTRDRJ2",
+    "file": "jcl/INTRDRJ2.JCL",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+      "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR"
+    ],
+    "steps": [
+      {
+        "step": "IDCAMS",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IN",
+            "dsn": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUT",
+            "dsn": "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO IFILE(IN) OFILE(OUT)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "OPENFIL",
+    "file": "jcl/OPENFIL.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "SDSF"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "OPCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(TRANSACT ) OPE'",
+          "/F CICSAWSA,'CEMT SET FIL(CCXREF ) OPE'",
+          "/F CICSAWSA,'CEMT SET FIL(ACCTDAT ) OPE'",
+          "/F CICSAWSA,'CEMT SET FIL(CXACAIX ) OPE'",
+          "/F CICSAWSA,'CEMT SET FIL(USRSEC ) OPE'"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "POSTTRAN",
+    "file": "jcl/POSTTRAN.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "CBTRN02C"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.DALYREJS(+1)",
+      "AWS.M2.CARDDEMO.DALYTRAN.PS",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP15",
+        "pgm": "CBTRN02C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRANFILE",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DALYTRAN",
+            "dsn": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "XREFFILE",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DALYREJS",
+            "dsn": "AWS.M2.CARDDEMO.DALYREJS(+1)",
+            "disp": "(NEW"
+          },
+          {
+            "dd": "ACCTFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TCATBALF",
+            "dsn": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+            "disp": "SHR"
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "PRTCATBL",
+    "file": "jcl/PRTCATBL.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IEFBR14",
+      "SORT"
+    ],
+    "procs": [
+      "REPROC"
+    ],
+    "datasets": [
+      "AWS.M2.CARDDEMO.TCATBALF.BKUP(+1)",
+      "AWS.M2.CARDDEMO.TCATBALF.REPT",
+      "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "DELDEF",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "THEFILE",
+            "dsn": "AWS.M2.CARDDEMO.TCATBALF.REPT",
+            "disp": "(MOD"
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP05R",
+        "pgm": null,
+        "proc": "REPROC",
+        "dds": [],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP10R",
+        "pgm": "SORT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SORTIN",
+            "dsn": "AWS.M2.CARDDEMO.TCATBALF.BKUP(+1)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYMNAMES",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SORTOUT",
+            "dsn": "AWS.M2.CARDDEMO.TCATBALF.REPT",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": [
+          "SORT FIELDS=(TRANCAT-ACCT-ID,A,TRANCAT-TYPE-CD,A,TRANCAT-CD,A)",
+          "OUTREC FIELDS=(TRANCAT-ACCT-ID,X,",
+          "TRANCAT-TYPE-CD,X,",
+          "TRANCAT-CD,X,",
+          "TRAN-CAT-BAL,EDIT=(TTTTTTTTT.TT),9X)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "READACCT",
+    "file": "jcl/READACCT.jcl",
+    "module": "core",
+    "steps_count": 2,
+    "programs": [
+      "CBACT01C",
+      "IEFBR14"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+      "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+      "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+      "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.LOADLIB"
+    ],
+    "steps": [
+      {
+        "step": "PREDEL",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "DD01",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+            "disp": null
+          },
+          {
+            "dd": "DD02",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+            "disp": null
+          },
+          {
+            "dd": "DD03",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP05",
+        "pgm": "CBACT01C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "ACCTFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUTFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+            "disp": null
+          },
+          {
+            "dd": "ARRYFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+            "disp": null
+          },
+          {
+            "dd": "VBRCFILE",
+            "dsn": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "READCARD",
+    "file": "jcl/READCARD.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "CBACT02C"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.LOADLIB"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "CBACT02C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CARDFILE",
+            "dsn": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "READCUST",
+    "file": "jcl/READCUST.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "CBCUS01C"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.LOADLIB"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "CBCUS01C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CUSTFILE",
+            "dsn": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "READXREF",
+    "file": "jcl/READXREF.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "CBACT03C"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.LOADLIB"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "CBACT03C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "XREFFILE",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "REPTFILE",
+    "file": "jcl/REPTFILE.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE GENERATIONDATAGROUP -",
+          "(NAME(AWS.M2.CARDDEMO.TRANREPT) -",
+          "LIMIT(10) -",
+          ")"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TCATBALF",
+    "file": "jcl/TCATBALF.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.TCATBALF.PS",
+      "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS -",
+          "CLUSTER",
+          "SET    MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(17 0) -",
+          "RECORDSIZE(50 50) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TCATBAL",
+            "dsn": "AWS.M2.CARDDEMO.TCATBALF.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TCATBALV",
+            "dsn": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+            "disp": "OLD"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(TCATBAL) OUTFILE(TCATBALV)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TRANBKP",
+    "file": "jcl/TRANBKP.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [
+      "REPROC"
+    ],
+    "datasets": [
+      "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05R",
+        "pgm": null,
+        "proc": "REPROC",
+        "dds": [],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS -",
+          "CLUSTER",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0",
+          "DELETE AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX -",
+          "ALTERNATEINDEX",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(16 0) -",
+          "RECORDSIZE(350 350) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TRANCATG",
+    "file": "jcl/TRANCATG.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.TRANCATG.PS",
+      "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS -",
+          "CLUSTER",
+          "SET    MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(6 0) -",
+          "RECORDSIZE(60 60) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRANCATG",
+            "dsn": "AWS.M2.CARDDEMO.TRANCATG.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TCATVSAM",
+            "dsn": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+            "disp": "OLD"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(TRANCATG) OUTFILE(TCATVSAM)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TRANFILE",
+    "file": "jcl/TRANFILE.jcl",
+    "module": "core",
+    "steps_count": 8,
+    "programs": [
+      "IDCAMS",
+      "SDSF"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "CLCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(TRANSACT ) CLO'",
+          "/F CICSAWSA,'CEMT SET FIL(CXACAIX ) CLO'"
+        ]
+      },
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS -",
+          "CLUSTER",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0",
+          "DELETE AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX -",
+          "ALTERNATEINDEX",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(16 0) -",
+          "RECORDSIZE(350 350) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRANSACT",
+            "dsn": "AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANVSAM",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(TRANSACT) OUTFILE(TRANVSAM)"
+        ]
+      },
+      {
+        "step": "STEP20",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE ALTERNATEINDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX)-",
+          "RELATE(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS)                    -",
+          "KEYS(26 304)                                                  -",
+          "NONUNIQUEKEY                                                  -",
+          "UPGRADE                                                       -",
+          "RECORDSIZE(350,350)                                           -",
+          "VOLUMES(AWSHJ1)                                               -",
+          "CYLINDERS(5,1))                                               -",
+          "DATA (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.DATA))           -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.INDEX))"
+        ]
+      },
+      {
+        "step": "STEP25",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE PATH                                           -",
+          "(NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.PATH)        -",
+          "PATHENTRY(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX))"
+        ]
+      },
+      {
+        "step": "STEP30",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "BLDINDEX                                                      -",
+          "INDATASET(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS)                 -",
+          "OUTDATASET(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX)"
+        ]
+      },
+      {
+        "step": "OPCIFIL",
+        "pgm": "SDSF",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "ISFOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "CMDOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ISFIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "/F CICSAWSA,'CEMT SET FIL(TRANSACT ) OPE'",
+          "/F CICSAWSA,'CEMT SET FIL(CXACAIX ) OPE'"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TRANIDX",
+    "file": "jcl/TRANIDX.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [],
+    "steps": [
+      {
+        "step": "STEP20",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE ALTERNATEINDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX)-",
+          "RELATE(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS)                    -",
+          "KEYS(26 304)                                                  -",
+          "NONUNIQUEKEY                                                  -",
+          "UPGRADE                                                       -",
+          "RECORDSIZE(350,350)                                           -",
+          "VOLUMES(AWSHJ1)                                               -",
+          "CYLINDERS(5,1))                                               -",
+          "DATA (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.DATA))           -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.INDEX))"
+        ]
+      },
+      {
+        "step": "STEP25",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE PATH                                           -",
+          "(NAME(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX.PATH)        -",
+          "PATHENTRY(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX))"
+        ]
+      },
+      {
+        "step": "STEP30",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "BLDINDEX                                                      -",
+          "INDATASET(AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS)                 -",
+          "OUTDATASET(AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TRANREPT",
+    "file": "jcl/TRANREPT.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "CBTRN03C",
+      "SORT"
+    ],
+    "procs": [
+      "REPROC"
+    ],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.DATEPARM",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.TRANREPT(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+      "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+      "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05R",
+        "pgm": null,
+        "proc": "REPROC",
+        "dds": [],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP05R",
+        "pgm": "SORT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SORTIN",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYMNAMES",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SORTOUT",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": [
+          "SORT FIELDS=(TRAN-CARD-NUM,A)",
+          "INCLUDE COND=(TRAN-PROC-DT,GE,PARM-START-DATE,AND,",
+          "TRAN-PROC-DT,LE,PARM-END-DATE)"
+        ]
+      },
+      {
+        "step": "STEP10R",
+        "pgm": "CBTRN03C",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRANFILE",
+            "dsn": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "CARDXREF",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANTYPE",
+            "dsn": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANCATG",
+            "dsn": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DATEPARM",
+            "dsn": "AWS.M2.CARDDEMO.DATEPARM",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TRANREPT",
+            "dsn": "AWS.M2.CARDDEMO.TRANREPT(+1)",
+            "disp": "(NEW"
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "TRANTYPE",
+    "file": "jcl/TRANTYPE.jcl",
+    "module": "core",
+    "steps_count": 3,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.TRANTYPE.PS",
+      "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS -",
+          "CLUSTER",
+          "SET    MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(2 0) -",
+          "RECORDSIZE(60 60) -",
+          "SHAREOPTIONS(1 4) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "TRANTYPE",
+            "dsn": "AWS.M2.CARDDEMO.TRANTYPE.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "TTYPVSAM",
+            "dsn": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+            "disp": "OLD"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(TRANTYPE) OUTFILE(TTYPVSAM)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "TXT2PDF1",
+    "file": "jcl/TXT2PDF1.JCL",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "IKJEFT1B"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.STATEMNT.PS",
+      "AWS.M2.LBD.TXT2PDF.EXEC",
+      "AWS.M2.LBD.TXT2PDF.LOAD"
+    ],
+    "steps": [
+      {
+        "step": "TXT2PDF",
+        "pgm": "IKJEFT1B",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.LBD.TXT2PDF.LOAD",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSEXEC",
+            "dsn": "AWS.M2.LBD.TXT2PDF.EXEC",
+            "disp": "SHR"
+          },
+          {
+            "dd": "INDD",
+            "dsn": "AWS.M2.CARDDEMO.STATEMNT.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSPRT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSTSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "%TXT2PDF BROWSE Y IN DD:INDD +",
+          "OUT 'AWS.M2.CARDDEMO.STATEMNT.PS.PDF'"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "WAITSTEP",
+    "file": "jcl/WAITSTEP.jcl",
+    "module": "core",
+    "steps_count": 1,
+    "programs": [
+      "COBSWAIT"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.LOADLIB"
+    ],
+    "steps": [
+      {
+        "step": "WAIT",
+        "pgm": "COBSWAIT",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "AWS.M2.CARDDEMO.LOADLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "00003600      VALUE IN CENTISECONDS                                     00080000"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "XREFFILE",
+    "file": "jcl/XREFFILE.jcl",
+    "module": "core",
+    "steps_count": 6,
+    "programs": [
+      "IDCAMS"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.CARDXREF.PS",
+      "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS"
+    ],
+    "steps": [
+      {
+        "step": "STEP05",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DELETE AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS -",
+          "CLUSTER",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0",
+          "DELETE  AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX  -",
+          "ALTERNATEINDEX",
+          "IF MAXCC LE 08 THEN SET MAXCC = 0"
+        ]
+      },
+      {
+        "step": "STEP10",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS) -",
+          "CYLINDERS(1 5) -",
+          "VOLUMES(AWSHJ1 -",
+          ") -",
+          "KEYS(16 0) -",
+          "RECORDSIZE(50 50) -",
+          "SHAREOPTIONS(2 3) -",
+          "ERASE -",
+          "INDEXED -",
+          ") -",
+          "DATA (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS.DATA) -",
+          ") -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS.INDEX) -",
+          ")"
+        ]
+      },
+      {
+        "step": "STEP15",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "XREFDATA",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.PS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "XREFVSAM",
+            "dsn": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "REPRO INFILE(XREFDATA) OUTFILE(XREFVSAM)"
+        ]
+      },
+      {
+        "step": "STEP20",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE ALTERNATEINDEX (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX)-",
+          "RELATE(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS)                    -",
+          "KEYS(11,25)                                                   -",
+          "NONUNIQUEKEY                                                  -",
+          "UPGRADE                                                       -",
+          "RECORDSIZE(50,50)                                             -",
+          "FREESPACE(10,20)                                              -",
+          "VOLUMES(AWSHJ1)                                               -",
+          "CYLINDERS(5,1))                                               -",
+          "DATA (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.DATA))           -",
+          "INDEX (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.INDEX))"
+        ]
+      },
+      {
+        "step": "STEP25",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "DEFINE PATH                                           -",
+          "(NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH)        -",
+          "PATHENTRY(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX))"
+        ]
+      },
+      {
+        "step": "STEP30",
+        "pgm": "IDCAMS",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "BLDINDEX                                                      -",
+          "INDATASET(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS)                 -",
+          "OUTDATASET(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX)"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "CBPAUP0J",
+    "file": "app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+    "module": "app-authorization-ims-db2-mq",
+    "steps_count": 1,
+    "programs": [
+      "DFSRRC00"
+    ],
+    "procs": [],
+    "datasets": [
+      "IMS.DBDLIB",
+      "IMS.PROCLIB",
+      "IMS.PSBLIB",
+      "IMS.SDFSRESL",
+      "XXXXXXXX.PROD.LOADLIB"
+    ],
+    "steps": [
+      {
+        "step": "STEP01",
+        "pgm": "DFSRRC00",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "IMS.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSRESLB",
+            "dsn": "IMS.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "PROCLIB",
+            "dsn": "IMS.PROCLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSSEL",
+            "dsn": "IMS.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMS",
+            "dsn": "IMS.PSBLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSIN",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUX",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSABOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "ABENDAID",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IEFRDER",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IMSLOGR",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IMSERR",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "00,00001,00001,Y"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "DBPAUTP0",
+    "file": "app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl",
+    "module": "app-authorization-ims-db2-mq",
+    "steps_count": 2,
+    "programs": [
+      "DFSRRC00",
+      "IEFBR14"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0",
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "OEM.IMS.IMSP.DBDLIB",
+      "OEM.IMS.IMSP.PAUTHDB",
+      "OEM.IMS.IMSP.PAUTHDBX",
+      "OEM.IMS.IMSP.PSBLIB",
+      "OEM.IMS.IMSP.RECON1",
+      "OEM.IMS.IMSP.RECON2",
+      "OEM.IMS.IMSP.RECON3",
+      "OEMA.IMS.IMSP.SDFSRESL",
+      "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)"
+    ],
+    "steps": [
+      {
+        "step": "STEPDEL",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUT1",
+            "dsn": "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "UNLOAD",
+        "pgm": "DFSRRC00",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSRESLB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMS",
+            "dsn": "OEM.IMS.IMSP.PSBLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "DFSURGU1",
+            "dsn": "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0",
+            "disp": null
+          },
+          {
+            "dd": "DDPAUTP0",
+            "dsn": "OEM.IMS.IMSP.PAUTHDB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DDPAUTX0",
+            "dsn": "OEM.IMS.IMSP.PAUTHDBX",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSVSAMP",
+            "dsn": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSCTL",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "RECON1",
+            "dsn": "OEM.IMS.IMSP.RECON1",
+            "disp": "SHR"
+          },
+          {
+            "dd": "RECON2",
+            "dsn": "OEM.IMS.IMSP.RECON2",
+            "disp": "SHR"
+          },
+          {
+            "dd": "RECON3",
+            "dsn": "OEM.IMS.IMSP.RECON3",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSWRK01",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "DFSSRT01",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": [
+          "SBPARM ACTIV=COND"
+        ]
+      }
+    ]
+  },
+  {
+    "job_name": "LOADPADB",
+    "file": "app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+    "module": "app-authorization-ims-db2-mq",
+    "steps_count": 1,
+    "programs": [
+      "DFSRRC00"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+      "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+      "OEM.IMS.IMSP.DBDLIB",
+      "OEM.IMS.IMSP.PSBLIB",
+      "OEMA.IMS.IMSP.SDFSRESL",
+      "OEMA.IMS.IMSP.SDFSRESL.V151",
+      "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)"
+    ],
+    "steps": [
+      {
+        "step": "STEP01",
+        "pgm": "DFSRRC00",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSRESLB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMS",
+            "dsn": "OEM.IMS.IMSP.PSBLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "INFILE1",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+            "disp": "SHR"
+          },
+          {
+            "dd": "INFILE2",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSVSAMP",
+            "dsn": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMSLOGR",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IEFRDER",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IMSERR",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "UNLDGSAM",
+    "file": "app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+    "module": "app-authorization-ims-db2-mq",
+    "steps_count": 1,
+    "programs": [
+      "DFSRRC00"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.PAUTDB.CHILD.GSAM",
+      "AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM",
+      "OEM.IMS.IMSP.DBDLIB",
+      "OEM.IMS.IMSP.PAUTHDB",
+      "OEM.IMS.IMSP.PAUTHDBX",
+      "OEM.IMS.IMSP.PSBLIB",
+      "OEMA.IMS.IMSP.SDFSRESL",
+      "OEMA.IMS.IMSP.SDFSRESL.V151",
+      "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)"
+    ],
+    "steps": [
+      {
+        "step": "STEP01",
+        "pgm": "DFSRRC00",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSRESLB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMS",
+            "dsn": "OEM.IMS.IMSP.PSBLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "PASFILOP",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM",
+            "disp": null
+          },
+          {
+            "dd": "PADFILOP",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.CHILD.GSAM",
+            "disp": null
+          },
+          {
+            "dd": "DDPAUTP0",
+            "dsn": "OEM.IMS.IMSP.PAUTHDB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DDPAUTX0",
+            "dsn": "OEM.IMS.IMSP.PAUTHDBX",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSVSAMP",
+            "dsn": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMSLOGR",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IEFRDER",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IMSERR",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  },
+  {
+    "job_name": "UNLDPADB",
+    "file": "app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL",
+    "module": "app-authorization-ims-db2-mq",
+    "steps_count": 2,
+    "programs": [
+      "DFSRRC00",
+      "IEFBR14"
+    ],
+    "procs": [],
+    "datasets": [
+      "AWS.M2.CARDDEMO.LOADLIB",
+      "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+      "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+      "OEM.IMS.IMSP.DBDLIB",
+      "OEM.IMS.IMSP.PAUTHDB",
+      "OEM.IMS.IMSP.PAUTHDBX",
+      "OEM.IMS.IMSP.PSBLIB",
+      "OEMA.IMS.IMSP.SDFSRESL",
+      "OEMA.IMS.IMSP.SDFSRESL.V151",
+      "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)"
+    ],
+    "steps": [
+      {
+        "step": "STEP0",
+        "pgm": "IEFBR14",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSOUT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "DD1",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+            "disp": null
+          },
+          {
+            "dd": "DD2",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      },
+      {
+        "step": "STEP01",
+        "pgm": "DFSRRC00",
+        "proc": null,
+        "dds": [
+          {
+            "dd": "STEPLIB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSRESLB",
+            "dsn": "OEMA.IMS.IMSP.SDFSRESL",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMS",
+            "dsn": "OEM.IMS.IMSP.PSBLIB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "OUTFIL1",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+            "disp": null
+          },
+          {
+            "dd": "OUTFIL2",
+            "dsn": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+            "disp": null
+          },
+          {
+            "dd": "DDPAUTP0",
+            "dsn": "OEM.IMS.IMSP.PAUTHDB",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DDPAUTX0",
+            "dsn": "OEM.IMS.IMSP.PAUTHDBX",
+            "disp": "SHR"
+          },
+          {
+            "dd": "DFSVSAMP",
+            "dsn": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "disp": "SHR"
+          },
+          {
+            "dd": "IMSLOGR",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IEFRDER",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSPRINT",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "SYSUDUMP",
+            "dsn": null,
+            "disp": null
+          },
+          {
+            "dd": "IMSERR",
+            "dsn": null,
+            "disp": null
+          }
+        ],
+        "sysin_preview": []
+      }
+    ]
+  }
+]

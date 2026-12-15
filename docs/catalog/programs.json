@@ -1,0 +1,5667 @@
+[
+  {
+    "program_id": "CBACT01C",
+    "file": "cbl/CBACT01C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 430,
+      "code_lines": 358,
+      "comment_lines": 51,
+      "blank_lines": 21,
+      "paragraphs_count": 16,
+      "sections_count": 0,
+      "data_01_count": 21,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 2,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP-3": 2,
+        "BINARY": 5,
+        "COMP": 1
+      }
+    },
+    "copybooks": [
+      "CVACT01Y",
+      "CODATECN"
+    ],
+    "files": [
+      {
+        "select": "ACCTFILE-FILE",
+        "assign_to": "ACCTFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "FD-ACCT-ID",
+        "alternate_keys": [],
+        "file_status": "ACCTFILE-STATUS"
+      },
+      {
+        "select": "OUT-FILE",
+        "assign_to": "OUTFILE",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "OUTFILE-STATUS"
+      },
+      {
+        "select": "ARRY-FILE",
+        "assign_to": "ARRYFILE",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "ARRYFILE-STATUS"
+      },
+      {
+        "select": "VBRC-FILE",
+        "assign_to": "VBRCFILE",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "VBRCFILE-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "1000-ACCTFILE-GET-NEXT",
+      "1100-DISPLAY-ACCT-RECORD",
+      "1300-POPUL-ACCT-RECORD",
+      "1350-WRITE-ACCT-RECORD",
+      "1400-POPUL-ARRAY-RECORD",
+      "1450-WRITE-ARRY-RECORD",
+      "1500-POPUL-VBRC-RECORD",
+      "1550-WRITE-VB1-RECORD",
+      "1575-WRITE-VB2-RECORD",
+      "0000-ACCTFILE-OPEN",
+      "2000-OUTFILE-OPEN",
+      "3000-ARRFILE-OPEN",
+      "4000-VBRFILE-OPEN",
+      "9000-ACCTFILE-CLOSE",
+      "9999-ABEND-PROGRAM",
+      "9910-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 2,
+      "CALL": 2,
+      "CLOSE": 1,
+      "CONTINUE": 6,
+      "DISPLAY": 30,
+      "EXIT": 15,
+      "GOBACK": 1,
+      "IF": 22,
+      "INITIALIZE": 2,
+      "MOVE": 64,
+      "OPEN": 4,
+      "PERFORM": 35,
+      "READ": 1,
+      "SUBTRACT": 1,
+      "WRITE": 4
+    },
+    "calls": [
+      {
+        "target": "COBDATFT",
+        "type": "STATIC"
+      },
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBACT02C",
+    "file": "cbl/CBACT02C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 178,
+      "code_lines": 129,
+      "comment_lines": 34,
+      "blank_lines": 15,
+      "paragraphs_count": 5,
+      "sections_count": 0,
+      "data_01_count": 10,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 1,
+      "occurs_count": 0,
+      "comp_usages": {
+        "BINARY": 5,
+        "COMP": 1
+      }
+    },
+    "copybooks": [
+      "CVACT02Y"
+    ],
+    "files": [
+      {
+        "select": "CARDFILE-FILE",
+        "assign_to": "CARDFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "FD-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "CARDFILE-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "1000-CARDFILE-GET-NEXT",
+      "0000-CARDFILE-OPEN",
+      "9000-CARDFILE-CLOSE",
+      "9999-ABEND-PROGRAM",
+      "9910-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 2,
+      "CALL": 1,
+      "CLOSE": 1,
+      "CONTINUE": 3,
+      "DISPLAY": 9,
+      "EXIT": 4,
+      "GOBACK": 1,
+      "IF": 11,
+      "MOVE": 18,
+      "OPEN": 1,
+      "PERFORM": 10,
+      "READ": 1,
+      "SUBTRACT": 1
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBACT03C",
+    "file": "cbl/CBACT03C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 178,
+      "code_lines": 130,
+      "comment_lines": 33,
+      "blank_lines": 15,
+      "paragraphs_count": 5,
+      "sections_count": 0,
+      "data_01_count": 10,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 1,
+      "occurs_count": 0,
+      "comp_usages": {
+        "BINARY": 5,
+        "COMP": 1
+      }
+    },
+    "copybooks": [
+      "CVACT03Y"
+    ],
+    "files": [
+      {
+        "select": "XREFFILE-FILE",
+        "assign_to": "XREFFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "FD-XREF-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "XREFFILE-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "1000-XREFFILE-GET-NEXT",
+      "0000-XREFFILE-OPEN",
+      "9000-XREFFILE-CLOSE",
+      "9999-ABEND-PROGRAM",
+      "9910-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 2,
+      "CALL": 1,
+      "CLOSE": 1,
+      "CONTINUE": 3,
+      "DISPLAY": 10,
+      "EXIT": 4,
+      "GOBACK": 1,
+      "IF": 11,
+      "MOVE": 18,
+      "OPEN": 1,
+      "PERFORM": 10,
+      "READ": 1,
+      "SUBTRACT": 1
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBACT04C",
+    "file": "cbl/CBACT04C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 652,
+      "code_lines": 552,
+      "comment_lines": 53,
+      "blank_lines": 47,
+      "paragraphs_count": 22,
+      "sections_count": 0,
+      "data_01_count": 23,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 2,
+      "occurs_count": 0,
+      "comp_usages": {
+        "BINARY": 5,
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "CVTRA01Y",
+      "CVACT03Y",
+      "CVTRA02Y",
+      "CVACT01Y",
+      "CVTRA05Y"
+    ],
+    "files": [
+      {
+        "select": "TCATBAL-FILE",
+        "assign_to": "TCATBALF",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "FD-TRAN-CAT-KEY",
+        "alternate_keys": [],
+        "file_status": "TCATBALF-STATUS"
+      },
+      {
+        "select": "XREF-FILE",
+        "assign_to": "XREFFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-XREF-CARD-NUM",
+        "alternate_keys": [
+          "FD-XREF-ACCT-ID"
+        ],
+        "file_status": "XREFFILE-STATUS"
+      },
+      {
+        "select": "ACCOUNT-FILE",
+        "assign_to": "ACCTFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-ACCT-ID",
+        "alternate_keys": [],
+        "file_status": "ACCTFILE-STATUS"
+      },
+      {
+        "select": "DISCGRP-FILE",
+        "assign_to": "DISCGRP",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-DISCGRP-KEY",
+        "alternate_keys": [],
+        "file_status": "DISCGRP-STATUS"
+      },
+      {
+        "select": "TRANSACT-FILE",
+        "assign_to": "TRANSACT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "TRANFILE-STATUS"
+      }
+    ],
+    "linkage_items": [
+      "EXTERNAL-PARMS"
+    ],
+    "procedure_using": [
+      "EXTERNAL-PARMS"
+    ],
+    "sections": [],
+    "paragraphs": [
+      "0000-TCATBALF-OPEN",
+      "0100-XREFFILE-OPEN",
+      "0200-DISCGRP-OPEN",
+      "0300-ACCTFILE-OPEN",
+      "0400-TRANFILE-OPEN",
+      "1000-TCATBALF-GET-NEXT",
+      "1050-UPDATE-ACCOUNT",
+      "1100-GET-ACCT-DATA",
+      "1110-GET-XREF-DATA",
+      "1200-GET-INTEREST-RATE",
+      "1200-A-GET-DEFAULT-INT-RATE",
+      "1300-COMPUTE-INTEREST",
+      "1300-B-WRITE-TX",
+      "1400-COMPUTE-FEES",
+      "9000-TCATBALF-CLOSE",
+      "9100-XREFFILE-CLOSE",
+      "9200-DISCGRP-CLOSE",
+      "9300-ACCTFILE-CLOSE",
+      "9400-TRANFILE-CLOSE",
+      "Z-GET-DB2-FORMAT-TIMESTAMP",
+      "9999-ABEND-PROGRAM",
+      "9910-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 4,
+      "CALL": 1,
+      "CLOSE": 5,
+      "COMPUTE": 1,
+      "CONTINUE": 17,
+      "DISPLAY": 27,
+      "EXIT": 21,
+      "GOBACK": 1,
+      "IF": 43,
+      "MOVE": 104,
+      "OPEN": 5,
+      "PERFORM": 56,
+      "READ": 5,
+      "REWRITE": 1,
+      "STRING": 2,
+      "WRITE": 1
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBCUS01C",
+    "file": "cbl/CBCUS01C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 178,
+      "code_lines": 130,
+      "comment_lines": 33,
+      "blank_lines": 15,
+      "paragraphs_count": 5,
+      "sections_count": 0,
+      "data_01_count": 10,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 1,
+      "occurs_count": 0,
+      "comp_usages": {
+        "BINARY": 5,
+        "COMP": 1
+      }
+    },
+    "copybooks": [
+      "CVCUS01Y"
+    ],
+    "files": [
+      {
+        "select": "CUSTFILE-FILE",
+        "assign_to": "CUSTFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "FD-CUST-ID",
+        "alternate_keys": [],
+        "file_status": "CUSTFILE-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "1000-CUSTFILE-GET-NEXT",
+      "0000-CUSTFILE-OPEN",
+      "9000-CUSTFILE-CLOSE",
+      "Z-ABEND-PROGRAM",
+      "Z-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 2,
+      "CALL": 1,
+      "CLOSE": 1,
+      "CONTINUE": 3,
+      "DISPLAY": 10,
+      "EXIT": 4,
+      "GOBACK": 1,
+      "IF": 11,
+      "MOVE": 18,
+      "OPEN": 1,
+      "PERFORM": 10,
+      "READ": 1,
+      "SUBTRACT": 1
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBEXPORT",
+    "file": "cbl/CBEXPORT.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 582,
+      "code_lines": 396,
+      "comment_lines": 91,
+      "blank_lines": 95,
+      "paragraphs_count": 21,
+      "sections_count": 0,
+      "data_01_count": 5,
+      "data_77_count": 0,
+      "cond_88_count": 11,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {}
+    },
+    "copybooks": [
+      "CVCUS01Y",
+      "CVACT01Y",
+      "CVACT03Y",
+      "CVTRA05Y",
+      "CVACT02Y",
+      "CVEXPORT"
+    ],
+    "files": [
+      {
+        "select": "CUSTOMER-INPUT",
+        "assign_to": "CUSTFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "CUST-ID",
+        "alternate_keys": [],
+        "file_status": "WS-CUSTOMER-STATUS"
+      },
+      {
+        "select": "ACCOUNT-INPUT",
+        "assign_to": "ACCTFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "ACCT-ID",
+        "alternate_keys": [],
+        "file_status": "WS-ACCOUNT-STATUS"
+      },
+      {
+        "select": "XREF-INPUT",
+        "assign_to": "XREFFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "XREF-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "WS-XREF-STATUS"
+      },
+      {
+        "select": "TRANSACTION-INPUT",
+        "assign_to": "TRANSACT",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "TRAN-ID",
+        "alternate_keys": [],
+        "file_status": "WS-TRANSACTION-STATUS"
+      },
+      {
+        "select": "CARD-INPUT",
+        "assign_to": "CARDFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "WS-CARD-STATUS"
+      },
+      {
+        "select": "EXPORT-OUTPUT",
+        "assign_to": "EXPFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "EXPORT-SEQUENCE-NUM",
+        "alternate_keys": [],
+        "file_status": "WS-EXPORT-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN-PROCESSING",
+      "1000-INITIALIZE",
+      "1050-GENERATE-TIMESTAMP",
+      "1100-OPEN-FILES",
+      "2000-EXPORT-CUSTOMERS",
+      "2100-READ-CUSTOMER-RECORD",
+      "2200-CREATE-CUSTOMER-EXP-REC",
+      "3000-EXPORT-ACCOUNTS",
+      "3100-READ-ACCOUNT-RECORD",
+      "3200-CREATE-ACCOUNT-EXP-REC",
+      "4000-EXPORT-XREFS",
+      "4100-READ-XREF-RECORD",
+      "4200-CREATE-XREF-EXPORT-RECORD",
+      "5000-EXPORT-TRANSACTIONS",
+      "5100-READ-TRANSACTION-RECORD",
+      "5200-CREATE-TRAN-EXP-REC",
+      "5500-EXPORT-CARDS",
+      "5600-READ-CARD-RECORD",
+      "5700-CREATE-CARD-EXPORT-RECORD",
+      "6000-FINALIZE",
+      "9999-ABEND-PROGRAM"
+    ],
+    "cobol_verbs": {
+      "ACCEPT": 2,
+      "ADD": 15,
+      "CALL": 1,
+      "CLOSE": 6,
+      "DISPLAY": 37,
+      "GOBACK": 1,
+      "IF": 16,
+      "INITIALIZE": 5,
+      "MOVE": 77,
+      "OPEN": 6,
+      "PERFORM": 45,
+      "READ": 5,
+      "STRING": 3,
+      "WRITE": 5
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBIMPORT",
+    "file": "cbl/CBIMPORT.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 487,
+      "code_lines": 337,
+      "comment_lines": 74,
+      "blank_lines": 76,
+      "paragraphs_count": 16,
+      "sections_count": 0,
+      "data_01_count": 6,
+      "data_77_count": 0,
+      "cond_88_count": 8,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {}
+    },
+    "copybooks": [
+      "CVCUS01Y",
+      "CVACT01Y",
+      "CVACT03Y",
+      "CVTRA05Y",
+      "CVACT02Y",
+      "CVEXPORT"
+    ],
+    "files": [
+      {
+        "select": "EXPORT-INPUT",
+        "assign_to": "EXPFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "EXPORT-SEQUENCE-NUM",
+        "alternate_keys": [],
+        "file_status": "WS-EXPORT-STATUS"
+      },
+      {
+        "select": "CUSTOMER-OUTPUT",
+        "assign_to": "CUSTOUT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-CUSTOMER-STATUS"
+      },
+      {
+        "select": "ACCOUNT-OUTPUT",
+        "assign_to": "ACCTOUT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-ACCOUNT-STATUS"
+      },
+      {
+        "select": "XREF-OUTPUT",
+        "assign_to": "XREFOUT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-XREF-STATUS"
+      },
+      {
+        "select": "TRANSACTION-OUTPUT",
+        "assign_to": "TRNXOUT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-TRANSACTION-STATUS"
+      },
+      {
+        "select": "CARD-OUTPUT",
+        "assign_to": "CARDOUT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-CARD-STATUS"
+      },
+      {
+        "select": "ERROR-OUTPUT",
+        "assign_to": "ERROUT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-ERROR-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN-PROCESSING",
+      "1000-INITIALIZE",
+      "1100-OPEN-FILES",
+      "2000-PROCESS-EXPORT-FILE",
+      "2100-READ-EXPORT-RECORD",
+      "2200-PROCESS-RECORD-BY-TYPE",
+      "2300-PROCESS-CUSTOMER-RECORD",
+      "2400-PROCESS-ACCOUNT-RECORD",
+      "2500-PROCESS-XREF-RECORD",
+      "2600-PROCESS-TRAN-RECORD",
+      "2650-PROCESS-CARD-RECORD",
+      "2700-PROCESS-UNKNOWN-RECORD",
+      "2750-WRITE-ERROR",
+      "3000-VALIDATE-IMPORT",
+      "4000-FINALIZE",
+      "9999-ABEND-PROGRAM"
+    ],
+    "cobol_verbs": {
+      "ADD": 8,
+      "CALL": 1,
+      "CLOSE": 7,
+      "DISPLAY": 29,
+      "EVALUATE": 1,
+      "GOBACK": 1,
+      "IF": 14,
+      "INITIALIZE": 5,
+      "MOVE": 66,
+      "OPEN": 7,
+      "PERFORM": 29,
+      "READ": 1,
+      "WRITE": 6
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBSTM03A",
+    "file": "cbl/CBSTM03A.CBL",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 924,
+      "code_lines": 784,
+      "comment_lines": 50,
+      "blank_lines": 90,
+      "paragraphs_count": 25,
+      "sections_count": 0,
+      "data_01_count": 18,
+      "data_77_count": 0,
+      "cond_88_count": 42,
+      "redefines_count": 1,
+      "occurs_count": 3,
+      "comp_usages": {
+        "COMP": 3,
+        "COMP-3": 1,
+        "BINARY": 2
+      }
+    },
+    "copybooks": [
+      "COSTM01",
+      "CVACT03Y",
+      "CUSTREC",
+      "CVACT01Y"
+    ],
+    "files": [
+      {
+        "select": "STMT-FILE",
+        "assign_to": "STMTFILE",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": null
+      },
+      {
+        "select": "HTML-FILE",
+        "assign_to": "HTMLFILE",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": null
+      }
+    ],
+    "linkage_items": [
+      "ALIGN-PSA",
+      "PSA-BLOCK",
+      "TCB-BLOCK",
+      "TIOT-BLOCK",
+      "TIOT-ENTRY"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-START",
+      "1000-MAINLINE",
+      "9999-GOBACK",
+      "1000-XREFFILE-GET-NEXT",
+      "2000-CUSTFILE-GET",
+      "3000-ACCTFILE-GET",
+      "4000-TRNXFILE-GET",
+      "5000-CREATE-STATEMENT",
+      "5100-WRITE-HTML-HEADER",
+      "5100-EXIT",
+      "5200-WRITE-HTML-NMADBS",
+      "5200-EXIT",
+      "6000-WRITE-TRANS",
+      "8100-FILE-OPEN",
+      "8100-TRNXFILE-OPEN",
+      "8200-XREFFILE-OPEN",
+      "8300-CUSTFILE-OPEN",
+      "8400-ACCTFILE-OPEN",
+      "8500-READTRNX-READ",
+      "8599-EXIT",
+      "9100-TRNXFILE-CLOSE",
+      "9200-XREFFILE-CLOSE",
+      "9300-CUSTFILE-CLOSE",
+      "9400-ACCTFILE-CLOSE",
+      "9999-ABEND-PROGRAM"
+    ],
+    "cobol_verbs": {
+      "ADD": 3,
+      "ALTER": 4,
+      "CALL": 14,
+      "CLOSE": 1,
+      "COMPUTE": 4,
+      "CONTINUE": 12,
+      "DISPLAY": 33,
+      "EVALUATE": 5,
+      "EXIT": 17,
+      "GOBACK": 1,
+      "GO TO": 14,
+      "IF": 15,
+      "INITIALIZE": 2,
+      "MOVE": 79,
+      "OPEN": 1,
+      "PERFORM": 29,
+      "SET": 83,
+      "STRING": 12,
+      "WRITE": 95
+    },
+    "calls": [
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBSTM03B",
+        "type": "STATIC"
+      },
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBSTM03B",
+    "file": "cbl/CBSTM03B.CBL",
+    "module": "core",
+    "type": "SUBROUTINE",
+    "metrics": {
+      "total_lines": 230,
+      "code_lines": 162,
+      "comment_lines": 26,
+      "blank_lines": 42,
+      "paragraphs_count": 14,
+      "sections_count": 0,
+      "data_01_count": 9,
+      "data_77_count": 0,
+      "cond_88_count": 6,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {}
+    },
+    "copybooks": [],
+    "files": [
+      {
+        "select": "TRNX-FILE",
+        "assign_to": "TRNXFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "FD-TRNXS-ID",
+        "alternate_keys": [],
+        "file_status": "TRNXFILE-STATUS"
+      },
+      {
+        "select": "XREF-FILE",
+        "assign_to": "XREFFILE",
+        "organization": "INDEXED",
+        "access_mode": "SEQUENTIAL",
+        "record_key": "FD-XREF-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "XREFFILE-STATUS"
+      },
+      {
+        "select": "CUST-FILE",
+        "assign_to": "CUSTFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-CUST-ID",
+        "alternate_keys": [],
+        "file_status": "CUSTFILE-STATUS"
+      },
+      {
+        "select": "ACCT-FILE",
+        "assign_to": "ACCTFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-ACCT-ID",
+        "alternate_keys": [],
+        "file_status": "ACCTFILE-STATUS"
+      }
+    ],
+    "linkage_items": [
+      "LK-M03B-AREA"
+    ],
+    "procedure_using": [
+      "LK-M03B-AREA"
+    ],
+    "sections": [],
+    "paragraphs": [
+      "0000-START",
+      "9999-GOBACK",
+      "1000-TRNXFILE-PROC",
+      "1900-EXIT",
+      "1999-EXIT",
+      "2000-XREFFILE-PROC",
+      "2900-EXIT",
+      "2999-EXIT",
+      "3000-CUSTFILE-PROC",
+      "3900-EXIT",
+      "3999-EXIT",
+      "4000-ACCTFILE-PROC",
+      "4900-EXIT",
+      "4999-EXIT"
+    ],
+    "cobol_verbs": {
+      "CLOSE": 4,
+      "EVALUATE": 1,
+      "EXIT": 4,
+      "GOBACK": 1,
+      "GO TO": 13,
+      "IF": 12,
+      "MOVE": 6,
+      "OPEN": 4,
+      "PERFORM": 4,
+      "READ": 4
+    },
+    "calls": [],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBTRN01C",
+    "file": "cbl/CBTRN01C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 494,
+      "code_lines": 415,
+      "comment_lines": 45,
+      "blank_lines": 34,
+      "paragraphs_count": 18,
+      "sections_count": 0,
+      "data_01_count": 21,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 1,
+      "occurs_count": 0,
+      "comp_usages": {
+        "BINARY": 5,
+        "COMP": 1
+      }
+    },
+    "copybooks": [
+      "CVTRA06Y",
+      "CVCUS01Y",
+      "CVACT03Y",
+      "CVACT02Y",
+      "CVACT01Y",
+      "CVTRA05Y"
+    ],
+    "files": [
+      {
+        "select": "DALYTRAN-FILE",
+        "assign_to": "DALYTRAN",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "DALYTRAN-STATUS"
+      },
+      {
+        "select": "CUSTOMER-FILE",
+        "assign_to": "CUSTFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-CUST-ID",
+        "alternate_keys": [],
+        "file_status": "CUSTFILE-STATUS"
+      },
+      {
+        "select": "XREF-FILE",
+        "assign_to": "XREFFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-XREF-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "XREFFILE-STATUS"
+      },
+      {
+        "select": "CARD-FILE",
+        "assign_to": "CARDFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "CARDFILE-STATUS"
+      },
+      {
+        "select": "ACCOUNT-FILE",
+        "assign_to": "ACCTFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-ACCT-ID",
+        "alternate_keys": [],
+        "file_status": "ACCTFILE-STATUS"
+      },
+      {
+        "select": "TRANSACT-FILE",
+        "assign_to": "TRANFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-TRANS-ID",
+        "alternate_keys": [],
+        "file_status": "TRANFILE-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "1000-DALYTRAN-GET-NEXT",
+      "2000-LOOKUP-XREF",
+      "3000-READ-ACCOUNT",
+      "0000-DALYTRAN-OPEN",
+      "0100-CUSTFILE-OPEN",
+      "0200-XREFFILE-OPEN",
+      "0300-CARDFILE-OPEN",
+      "0400-ACCTFILE-OPEN",
+      "0500-TRANFILE-OPEN",
+      "9000-DALYTRAN-CLOSE",
+      "9100-CUSTFILE-CLOSE",
+      "9200-XREFFILE-CLOSE",
+      "9300-CARDFILE-CLOSE",
+      "9400-ACCTFILE-CLOSE",
+      "9500-TRANFILE-CLOSE",
+      "Z-ABEND-PROGRAM",
+      "Z-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 6,
+      "CALL": 1,
+      "CLOSE": 6,
+      "CONTINUE": 13,
+      "DISPLAY": 28,
+      "EXIT": 14,
+      "GOBACK": 1,
+      "IF": 33,
+      "MOVE": 63,
+      "OPEN": 6,
+      "PERFORM": 42,
+      "READ": 3
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBTRN02C",
+    "file": "cbl/CBTRN02C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 731,
+      "code_lines": 619,
+      "comment_lines": 59,
+      "blank_lines": 53,
+      "paragraphs_count": 26,
+      "sections_count": 0,
+      "data_01_count": 26,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 2,
+      "occurs_count": 0,
+      "comp_usages": {
+        "BINARY": 5,
+        "COMP": 1
+      }
+    },
+    "copybooks": [
+      "CVTRA06Y",
+      "CVTRA05Y",
+      "CVACT03Y",
+      "CVACT01Y",
+      "CVTRA01Y"
+    ],
+    "files": [
+      {
+        "select": "DALYTRAN-FILE",
+        "assign_to": "DALYTRAN",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "DALYTRAN-STATUS"
+      },
+      {
+        "select": "TRANSACT-FILE",
+        "assign_to": "TRANFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-TRANS-ID",
+        "alternate_keys": [],
+        "file_status": "TRANFILE-STATUS"
+      },
+      {
+        "select": "XREF-FILE",
+        "assign_to": "XREFFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-XREF-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "XREFFILE-STATUS"
+      },
+      {
+        "select": "DALYREJS-FILE",
+        "assign_to": "DALYREJS",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "DALYREJS-STATUS"
+      },
+      {
+        "select": "ACCOUNT-FILE",
+        "assign_to": "ACCTFILE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-ACCT-ID",
+        "alternate_keys": [],
+        "file_status": "ACCTFILE-STATUS"
+      },
+      {
+        "select": "TCATBAL-FILE",
+        "assign_to": "TCATBALF",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-TRAN-CAT-KEY",
+        "alternate_keys": [],
+        "file_status": "TCATBALF-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-DALYTRAN-OPEN",
+      "0100-TRANFILE-OPEN",
+      "0200-XREFFILE-OPEN",
+      "0300-DALYREJS-OPEN",
+      "0400-ACCTFILE-OPEN",
+      "0500-TCATBALF-OPEN",
+      "1000-DALYTRAN-GET-NEXT",
+      "1500-VALIDATE-TRAN",
+      "1500-A-LOOKUP-XREF",
+      "1500-B-LOOKUP-ACCT",
+      "2000-POST-TRANSACTION",
+      "2500-WRITE-REJECT-REC",
+      "2700-UPDATE-TCATBAL",
+      "2700-A-CREATE-TCATBAL-REC",
+      "2700-B-UPDATE-TCATBAL-REC",
+      "2800-UPDATE-ACCOUNT-REC",
+      "2900-WRITE-TRANSACTION-FILE",
+      "9000-DALYTRAN-CLOSE",
+      "9100-TRANFILE-CLOSE",
+      "9200-XREFFILE-CLOSE",
+      "9300-DALYREJS-CLOSE",
+      "9400-ACCTFILE-CLOSE",
+      "9500-TCATBALF-CLOSE",
+      "Z-GET-DB2-FORMAT-TIMESTAMP",
+      "9999-ABEND-PROGRAM",
+      "9910-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 7,
+      "CALL": 1,
+      "CLOSE": 6,
+      "COMPUTE": 1,
+      "CONTINUE": 22,
+      "DISPLAY": 26,
+      "EXIT": 23,
+      "GOBACK": 1,
+      "IF": 48,
+      "INITIALIZE": 1,
+      "MOVE": 127,
+      "OPEN": 6,
+      "PERFORM": 61,
+      "READ": 4,
+      "REWRITE": 2,
+      "WRITE": 3
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CBTRN03C",
+    "file": "cbl/CBTRN03C.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 649,
+      "code_lines": 545,
+      "comment_lines": 53,
+      "blank_lines": 51,
+      "paragraphs_count": 26,
+      "sections_count": 0,
+      "data_01_count": 22,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 1,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP-3": 2,
+        "BINARY": 5,
+        "COMP": 1
+      }
+    },
+    "copybooks": [
+      "CVTRA05Y",
+      "CVACT03Y",
+      "CVTRA03Y",
+      "CVTRA04Y",
+      "CVTRA07Y"
+    ],
+    "files": [
+      {
+        "select": "TRANSACT-FILE",
+        "assign_to": "TRANFILE",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "TRANFILE-STATUS"
+      },
+      {
+        "select": "XREF-FILE",
+        "assign_to": "CARDXREF",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-XREF-CARD-NUM",
+        "alternate_keys": [],
+        "file_status": "CARDXREF-STATUS"
+      },
+      {
+        "select": "TRANTYPE-FILE",
+        "assign_to": "TRANTYPE",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-TRAN-TYPE",
+        "alternate_keys": [],
+        "file_status": "TRANTYPE-STATUS"
+      },
+      {
+        "select": "TRANCATG-FILE",
+        "assign_to": "TRANCATG",
+        "organization": "INDEXED",
+        "access_mode": "RANDOM",
+        "record_key": "FD-TRAN-CAT-KEY",
+        "alternate_keys": [],
+        "file_status": "TRANCATG-STATUS"
+      },
+      {
+        "select": "REPORT-FILE",
+        "assign_to": "TRANREPT",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "TRANREPT-STATUS"
+      },
+      {
+        "select": "DATE-PARMS-FILE",
+        "assign_to": "DATEPARM",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "DATEPARM-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0550-DATEPARM-READ",
+      "1000-TRANFILE-GET-NEXT",
+      "1100-WRITE-TRANSACTION-REPORT",
+      "1110-WRITE-PAGE-TOTALS",
+      "1120-WRITE-ACCOUNT-TOTALS",
+      "1110-WRITE-GRAND-TOTALS",
+      "1120-WRITE-HEADERS",
+      "1111-WRITE-REPORT-REC",
+      "1120-WRITE-DETAIL",
+      "0000-TRANFILE-OPEN",
+      "0100-REPTFILE-OPEN",
+      "0200-CARDXREF-OPEN",
+      "0300-TRANTYPE-OPEN",
+      "0400-TRANCATG-OPEN",
+      "0500-DATEPARM-OPEN",
+      "1500-A-LOOKUP-XREF",
+      "1500-B-LOOKUP-TRANTYPE",
+      "1500-C-LOOKUP-TRANCATG",
+      "9000-TRANFILE-CLOSE",
+      "9100-REPTFILE-CLOSE",
+      "9200-CARDXREF-CLOSE",
+      "9300-TRANTYPE-CLOSE",
+      "9400-TRANCATG-CLOSE",
+      "9500-DATEPARM-CLOSE",
+      "9999-ABEND-PROGRAM",
+      "9910-DISPLAY-IO-STATUS"
+    ],
+    "cobol_verbs": {
+      "ADD": 16,
+      "CALL": 1,
+      "CLOSE": 6,
+      "CONTINUE": 15,
+      "DISPLAY": 27,
+      "EVALUATE": 2,
+      "EXIT": 24,
+      "GOBACK": 1,
+      "IF": 38,
+      "INITIALIZE": 1,
+      "MOVE": 97,
+      "OPEN": 6,
+      "PERFORM": 72,
+      "READ": 5,
+      "SUBTRACT": 2,
+      "WRITE": 1
+    },
+    "calls": [
+      {
+        "target": "CEE3ABD",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COACTUPC",
+    "file": "cbl/COACTUPC.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 4236,
+      "code_lines": 3368,
+      "comment_lines": 492,
+      "blank_lines": 376,
+      "paragraphs_count": 85,
+      "sections_count": 0,
+      "data_01_count": 8,
+      "data_77_count": 3,
+      "cond_88_count": 212,
+      "redefines_count": 43,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2,
+        "COMP-3": 4
+      }
+    },
+    "copybooks": [
+      "CSUTLDWY",
+      "CVCRD01Y",
+      "CSLKPCDY",
+      "DFHBMSCA",
+      "DFHAID",
+      "COTTL01Y",
+      "COACTUP",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSMSG02Y",
+      "CSUSR01Y",
+      "CVACT01Y",
+      "CVACT03Y",
+      "CVCUS01Y",
+      "COCOM01Y",
+      "CSSETATY",
+      "CSSTRPFY",
+      "CSUTLDPY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN",
+      "COMMON-RETURN",
+      "0000-MAIN-EXIT",
+      "1000-PROCESS-INPUTS",
+      "1000-PROCESS-INPUTS-EXIT",
+      "1100-RECEIVE-MAP",
+      "1100-RECEIVE-MAP-EXIT",
+      "1200-EDIT-MAP-INPUTS",
+      "1200-EDIT-MAP-INPUTS-EXIT",
+      "1205-COMPARE-OLD-NEW",
+      "1205-COMPARE-OLD-NEW-EXIT",
+      "1210-EDIT-ACCOUNT",
+      "1210-EDIT-ACCOUNT-EXIT",
+      "1215-EDIT-MANDATORY",
+      "1215-EDIT-MANDATORY-EXIT",
+      "1220-EDIT-YESNO",
+      "1220-EDIT-YESNO-EXIT",
+      "1225-EDIT-ALPHA-REQD",
+      "1225-EDIT-ALPHA-REQD-EXIT",
+      "1230-EDIT-ALPHANUM-REQD",
+      "1230-EDIT-ALPHANUM-REQD-EXIT",
+      "1235-EDIT-ALPHA-OPT",
+      "1235-EDIT-ALPHA-OPT-EXIT",
+      "1240-EDIT-ALPHANUM-OPT",
+      "1240-EDIT-ALPHANUM-OPT-EXIT",
+      "1245-EDIT-NUM-REQD",
+      "1245-EDIT-NUM-REQD-EXIT",
+      "1250-EDIT-SIGNED-9V2",
+      "1250-EDIT-SIGNED-9V2-EXIT",
+      "1260-EDIT-US-PHONE-NUM",
+      "EDIT-AREA-CODE",
+      "EDIT-US-PHONE-PREFIX",
+      "EDIT-US-PHONE-LINENUM",
+      "EDIT-US-PHONE-EXIT",
+      "1260-EDIT-US-PHONE-NUM-EXIT",
+      "1265-EDIT-US-SSN",
+      "1265-EDIT-US-SSN-EXIT",
+      "1270-EDIT-US-STATE-CD",
+      "1270-EDIT-US-STATE-CD-EXIT",
+      "1275-EDIT-FICO-SCORE",
+      "1275-EDIT-FICO-SCORE-EXIT",
+      "1280-EDIT-US-STATE-ZIP-CD",
+      "1280-EDIT-US-STATE-ZIP-CD-EXIT",
+      "2000-DECIDE-ACTION",
+      "2000-DECIDE-ACTION-EXIT",
+      "3000-SEND-MAP",
+      "3000-SEND-MAP-EXIT",
+      "3100-SCREEN-INIT",
+      "3100-SCREEN-INIT-EXIT",
+      "3200-SETUP-SCREEN-VARS",
+      "3200-SETUP-SCREEN-VARS-EXIT",
+      "3201-SHOW-INITIAL-VALUES",
+      "3201-SHOW-INITIAL-VALUES-EXIT",
+      "3202-SHOW-ORIGINAL-VALUES",
+      "3202-SHOW-ORIGINAL-VALUES-EXIT",
+      "3203-SHOW-UPDATED-VALUES",
+      "3203-SHOW-UPDATED-VALUES-EXIT",
+      "3250-SETUP-INFOMSG",
+      "3250-SETUP-INFOMSG-EXIT",
+      "3300-SETUP-SCREEN-ATTRS",
+      "3300-SETUP-SCREEN-ATTRS-EXIT",
+      "3310-PROTECT-ALL-ATTRS",
+      "3310-PROTECT-ALL-ATTRS-EXIT",
+      "3320-UNPROTECT-FEW-ATTRS",
+      "3320-UNPROTECT-FEW-ATTRS-EXIT",
+      "3390-SETUP-INFOMSG-ATTRS",
+      "3390-SETUP-INFOMSG-ATTRS-EXIT",
+      "3400-SEND-SCREEN",
+      "3400-SEND-SCREEN-EXIT",
+      "9000-READ-ACCT",
+      "9000-READ-ACCT-EXIT",
+      "9200-GETCARDXREF-BYACCT",
+      "9200-GETCARDXREF-BYACCT-EXIT",
+      "9300-GETACCTDATA-BYACCT",
+      "9300-GETACCTDATA-BYACCT-EXIT",
+      "9400-GETCUSTDATA-BYCUST",
+      "9400-GETCUSTDATA-BYCUST-EXIT",
+      "9500-STORE-FETCHED-DATA",
+      "9500-STORE-FETCHED-DATA-EXIT",
+      "9600-WRITE-PROCESSING",
+      "9600-WRITE-PROCESSING-EXIT",
+      "9700-CHECK-CHANGE-IN-REC",
+      "9700-CHECK-CHANGE-IN-REC-EXIT",
+      "ABEND-ROUTINE",
+      "ABEND-ROUTINE-EXIT"
+    ],
+    "cobol_verbs": {
+      "COMPUTE": 5,
+      "CONTINUE": 46,
+      "EVALUATE": 10,
+      "EXIT": 41,
+      "GO TO": 51,
+      "IF": 164,
+      "INITIALIZE": 9,
+      "INSPECT": 4,
+      "MOVE": 495,
+      "PERFORM": 61,
+      "SET": 152,
+      "STRING": 39
+    },
+    "calls": [],
+    "cics": {
+      "count": 17,
+      "summary": {
+        "HANDLE ABEND": 2,
+        "SYNCPOINT": 1,
+        "XCTL PROGRAM": 1,
+        "RETURN TRANSID": 1,
+        "RECEIVE MAP": 1,
+        "SEND MAP": 1,
+        "READ DATASET": 3,
+        "READ FILE": 2,
+        "REWRITE FILE": 2,
+        "SYNCPOINT ROLLBACK": 1,
+        "SEND": 1,
+        "ABEND": 1
+      },
+      "files": [
+        "LIT-ACCTFILENAME",
+        "LIT-CARDXREFNAME-ACCT-PATH",
+        "LIT-CUSTFILENAME"
+      ],
+      "maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "LIT-THISTRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COACTVWC",
+    "file": "cbl/COACTVWC.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 941,
+      "code_lines": 703,
+      "comment_lines": 130,
+      "blank_lines": 108,
+      "paragraphs_count": 35,
+      "sections_count": 0,
+      "data_01_count": 5,
+      "data_77_count": 0,
+      "cond_88_count": 28,
+      "redefines_count": 2,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "CVCRD01Y",
+      "COCOM01Y",
+      "DFHBMSCA",
+      "DFHAID",
+      "COTTL01Y",
+      "COACTVW",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSMSG02Y",
+      "CSUSR01Y",
+      "CVACT01Y",
+      "CVACT02Y",
+      "CVACT03Y",
+      "CVCUS01Y",
+      "CSSTRPFY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN",
+      "COMMON-RETURN",
+      "0000-MAIN-EXIT",
+      "0000-MAIN-EXIT",
+      "1000-SEND-MAP",
+      "1000-SEND-MAP-EXIT",
+      "1100-SCREEN-INIT",
+      "1100-SCREEN-INIT-EXIT",
+      "1200-SETUP-SCREEN-VARS",
+      "1200-SETUP-SCREEN-VARS-EXIT",
+      "1300-SETUP-SCREEN-ATTRS",
+      "1300-SETUP-SCREEN-ATTRS-EXIT",
+      "1400-SEND-SCREEN",
+      "1400-SEND-SCREEN-EXIT",
+      "2000-PROCESS-INPUTS",
+      "2000-PROCESS-INPUTS-EXIT",
+      "2100-RECEIVE-MAP",
+      "2100-RECEIVE-MAP-EXIT",
+      "2200-EDIT-MAP-INPUTS",
+      "2200-EDIT-MAP-INPUTS-EXIT",
+      "2210-EDIT-ACCOUNT",
+      "2210-EDIT-ACCOUNT-EXIT",
+      "9000-READ-ACCT",
+      "9000-READ-ACCT-EXIT",
+      "9200-GETCARDXREF-BYACCT",
+      "9200-GETCARDXREF-BYACCT-EXIT",
+      "9300-GETACCTDATA-BYACCT",
+      "9300-GETACCTDATA-BYACCT-EXIT",
+      "9400-GETCUSTDATA-BYCUST",
+      "9400-GETCUSTDATA-BYCUST-EXIT",
+      "SEND-PLAIN-TEXT",
+      "SEND-PLAIN-TEXT-EXIT",
+      "SEND-LONG-TEXT",
+      "SEND-LONG-TEXT-EXIT",
+      "ABEND-ROUTINE"
+    ],
+    "cobol_verbs": {
+      "EVALUATE": 5,
+      "EXIT": 17,
+      "GO TO": 9,
+      "IF": 28,
+      "INITIALIZE": 2,
+      "MOVE": 113,
+      "PERFORM": 18,
+      "SET": 34,
+      "STRING": 4
+    },
+    "calls": [],
+    "cics": {
+      "count": 15,
+      "summary": {
+        "HANDLE ABEND": 2,
+        "XCTL PROGRAM": 1,
+        "RETURN TRANSID": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "READ DATASET": 3,
+        "SEND TEXT": 2,
+        "RETURN": 2,
+        "SEND": 1,
+        "ABEND": 1
+      },
+      "files": [
+        "LIT-ACCTFILENAME",
+        "LIT-CARDXREFNAME-ACCT-PATH",
+        "LIT-CUSTFILENAME"
+      ],
+      "maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "LIT-THISTRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COADM01C",
+    "file": "cbl/COADM01C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 288,
+      "code_lines": 189,
+      "comment_lines": 58,
+      "blank_lines": 41,
+      "paragraphs_count": 8,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 3
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COADM02Y",
+      "COADM01",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "RETURN-TO-SIGNON-SCREEN",
+      "SEND-MENU-SCREEN",
+      "RECEIVE-MENU-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "BUILD-MENU-OPTIONS",
+      "PGMIDERR-ERR-PARA"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 1,
+      "EVALUATE": 2,
+      "IF": 6,
+      "INSPECT": 1,
+      "MOVE": 45,
+      "PERFORM": 13,
+      "SET": 2,
+      "STRING": 3
+    },
+    "calls": [],
+    "cics": {
+      "count": 7,
+      "summary": {
+        "HANDLE CONDITION": 1,
+        "RETURN TRANSID": 2,
+        "XCTL PROGRAM": 2,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1
+      },
+      "files": [],
+      "maps": [
+        "COADM1A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COBIL00C",
+    "file": "cbl/COBIL00C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 572,
+      "code_lines": 420,
+      "comment_lines": 79,
+      "blank_lines": 73,
+      "paragraphs_count": 16,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 8,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2,
+        "COMP-3": 1
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COBIL00",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CVACT01Y",
+      "CVACT03Y",
+      "CVTRA05Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "GET-CURRENT-TIMESTAMP",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-BILLPAY-SCREEN",
+      "RECEIVE-BILLPAY-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "READ-ACCTDAT-FILE",
+      "UPDATE-ACCTDAT-FILE",
+      "READ-CXACAIX-FILE",
+      "STARTBR-TRANSACT-FILE",
+      "READPREV-TRANSACT-FILE",
+      "ENDBR-TRANSACT-FILE",
+      "WRITE-TRANSACT-FILE",
+      "CLEAR-CURRENT-SCREEN",
+      "INITIALIZE-ALL-FIELDS"
+    ],
+    "cobol_verbs": {
+      "ADD": 1,
+      "COMPUTE": 1,
+      "CONTINUE": 6,
+      "DISPLAY": 6,
+      "EVALUATE": 9,
+      "IF": 10,
+      "INITIALIZE": 2,
+      "MOVE": 98,
+      "PERFORM": 38,
+      "SET": 5,
+      "STRING": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 13,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "ASKTIME": 1,
+        "FORMATTIME": 1,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "READ DATASET": 2,
+        "REWRITE DATASET": 1,
+        "STARTBR DATASET": 1,
+        "READPREV DATASET": 1,
+        "ENDBR DATASET": 1,
+        "WRITE DATASET": 1
+      },
+      "files": [
+        "WS-ACCTDAT-FILE",
+        "WS-CXACAIX-FILE",
+        "WS-TRANSACT-FILE"
+      ],
+      "maps": [
+        "COBIL0A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COBSWAIT",
+    "file": "cbl/COBSWAIT.cbl",
+    "module": "core",
+    "type": "BATCH",
+    "metrics": {
+      "total_lines": 41,
+      "code_lines": 13,
+      "comment_lines": 22,
+      "blank_lines": 6,
+      "paragraphs_count": 0,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 0,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP": 1
+      }
+    },
+    "copybooks": [],
+    "files": [],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [],
+    "cobol_verbs": {
+      "ACCEPT": 1,
+      "CALL": 1,
+      "MOVE": 1,
+      "STOP RUN": 1
+    },
+    "calls": [
+      {
+        "target": "MVSWAIT",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COCRDLIC",
+    "file": "cbl/COCRDLIC.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 1459,
+      "code_lines": 1093,
+      "comment_lines": 203,
+      "blank_lines": 163,
+      "paragraphs_count": 39,
+      "sections_count": 0,
+      "data_01_count": 5,
+      "data_77_count": 0,
+      "cond_88_count": 38,
+      "redefines_count": 6,
+      "occurs_count": 4,
+      "comp_usages": {
+        "COMP": 6,
+        "COMP-3": 1
+      }
+    },
+    "copybooks": [
+      "CVCRD01Y",
+      "COCOM01Y",
+      "DFHBMSCA",
+      "DFHAID",
+      "COTTL01Y",
+      "COCRDLI",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "CVACT02Y",
+      "CSSTRPFY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN",
+      "COMMON-RETURN",
+      "0000-MAIN-EXIT",
+      "1000-SEND-MAP",
+      "1000-SEND-MAP-EXIT",
+      "1100-SCREEN-INIT",
+      "1100-SCREEN-INIT-EXIT",
+      "1200-SCREEN-ARRAY-INIT",
+      "1200-SCREEN-ARRAY-INIT-EXIT",
+      "1250-SETUP-ARRAY-ATTRIBS",
+      "1250-SETUP-ARRAY-ATTRIBS-EXIT",
+      "1300-SETUP-SCREEN-ATTRS",
+      "1300-SETUP-SCREEN-ATTRS-EXIT",
+      "1400-SETUP-MESSAGE",
+      "1400-SETUP-MESSAGE-EXIT",
+      "1500-SEND-SCREEN",
+      "1500-SEND-SCREEN-EXIT",
+      "2000-RECEIVE-MAP",
+      "2000-RECEIVE-MAP-EXIT",
+      "2100-RECEIVE-SCREEN",
+      "2100-RECEIVE-SCREEN-EXIT",
+      "2200-EDIT-INPUTS",
+      "2200-EDIT-INPUTS-EXIT",
+      "2210-EDIT-ACCOUNT",
+      "2210-EDIT-ACCOUNT-EXIT",
+      "2220-EDIT-CARD",
+      "2220-EDIT-CARD-EXIT",
+      "2250-EDIT-ARRAY",
+      "2250-EDIT-ARRAY-EXIT",
+      "9000-READ-FORWARD",
+      "9000-READ-FORWARD-EXIT",
+      "9100-READ-BACKWARDS",
+      "9100-READ-BACKWARDS-EXIT",
+      "9500-FILTER-RECORDS",
+      "9500-FILTER-RECORDS-EXIT",
+      "SEND-PLAIN-TEXT",
+      "SEND-PLAIN-TEXT-EXIT",
+      "SEND-LONG-TEXT",
+      "SEND-LONG-TEXT-EXIT"
+    ],
+    "cobol_verbs": {
+      "ADD": 3,
+      "COMPUTE": 1,
+      "CONTINUE": 20,
+      "EVALUATE": 9,
+      "EXIT": 19,
+      "GO TO": 16,
+      "IF": 59,
+      "INITIALIZE": 4,
+      "INSPECT": 2,
+      "MOVE": 221,
+      "PERFORM": 30,
+      "SET": 65,
+      "SUBTRACT": 3
+    },
+    "calls": [],
+    "cics": {
+      "count": 18,
+      "summary": {
+        "XCTL PROGRAM": 3,
+        "RETURN TRANSID": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "STARTBR DATASET": 2,
+        "READNEXT DATASET": 2,
+        "ENDBR FILE": 2,
+        "READPREV DATASET": 2,
+        "SEND TEXT": 2,
+        "RETURN": 2
+      },
+      "files": [
+        "LIT-CARD-FILE"
+      ],
+      "maps": [
+        "LIT-THISMAP"
+      ],
+      "xctl_targets": [
+        "CCARD-NEXT-PROG",
+        "LIT-MENUPGM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "LIT-THISTRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COCRDSLC",
+    "file": "cbl/COCRDSLC.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 887,
+      "code_lines": 642,
+      "comment_lines": 130,
+      "blank_lines": 115,
+      "paragraphs_count": 34,
+      "sections_count": 0,
+      "data_01_count": 5,
+      "data_77_count": 0,
+      "cond_88_count": 28,
+      "redefines_count": 6,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "CVCRD01Y",
+      "COCOM01Y",
+      "DFHBMSCA",
+      "DFHAID",
+      "COTTL01Y",
+      "COCRDSL",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSMSG02Y",
+      "CSUSR01Y",
+      "CVACT02Y",
+      "CVCUS01Y",
+      "CSSTRPFY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN",
+      "COMMON-RETURN",
+      "0000-MAIN-EXIT",
+      "1000-SEND-MAP",
+      "1000-SEND-MAP-EXIT",
+      "1100-SCREEN-INIT",
+      "1100-SCREEN-INIT-EXIT",
+      "1200-SETUP-SCREEN-VARS",
+      "1200-SETUP-SCREEN-VARS-EXIT",
+      "1300-SETUP-SCREEN-ATTRS",
+      "1300-SETUP-SCREEN-ATTRS-EXIT",
+      "1400-SEND-SCREEN",
+      "1400-SEND-SCREEN-EXIT",
+      "2000-PROCESS-INPUTS",
+      "2000-PROCESS-INPUTS-EXIT",
+      "2100-RECEIVE-MAP",
+      "2100-RECEIVE-MAP-EXIT",
+      "2200-EDIT-MAP-INPUTS",
+      "2200-EDIT-MAP-INPUTS-EXIT",
+      "2210-EDIT-ACCOUNT",
+      "2210-EDIT-ACCOUNT-EXIT",
+      "2220-EDIT-CARD",
+      "2220-EDIT-CARD-EXIT",
+      "9000-READ-DATA",
+      "9000-READ-DATA-EXIT",
+      "9100-GETCARD-BYACCTCARD",
+      "9100-GETCARD-BYACCTCARD-EXIT",
+      "9150-GETCARD-BYACCT",
+      "9150-GETCARD-BYACCT-EXIT",
+      "SEND-LONG-TEXT",
+      "SEND-LONG-TEXT-EXIT",
+      "SEND-PLAIN-TEXT",
+      "SEND-PLAIN-TEXT-EXIT",
+      "ABEND-ROUTINE"
+    ],
+    "cobol_verbs": {
+      "EVALUATE": 4,
+      "EXIT": 16,
+      "GO TO": 9,
+      "IF": 33,
+      "INITIALIZE": 2,
+      "MOVE": 95,
+      "PERFORM": 19,
+      "SET": 41
+    },
+    "calls": [],
+    "cics": {
+      "count": 14,
+      "summary": {
+        "HANDLE ABEND": 2,
+        "XCTL PROGRAM": 1,
+        "RETURN TRANSID": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "READ FILE": 2,
+        "SEND TEXT": 2,
+        "RETURN": 2,
+        "SEND": 1,
+        "ABEND": 1
+      },
+      "files": [
+        "LIT-CARDFILENAME",
+        "LIT-CARDFILENAME-ACCT-PATH"
+      ],
+      "maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "LIT-THISTRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COCRDUPC",
+    "file": "cbl/COCRDUPC.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 1560,
+      "code_lines": 1194,
+      "comment_lines": 195,
+      "blank_lines": 171,
+      "paragraphs_count": 45,
+      "sections_count": 0,
+      "data_01_count": 5,
+      "data_77_count": 0,
+      "cond_88_count": 65,
+      "redefines_count": 8,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "CVCRD01Y",
+      "COCOM01Y",
+      "DFHBMSCA",
+      "DFHAID",
+      "COTTL01Y",
+      "COCRDUP",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSMSG02Y",
+      "CSUSR01Y",
+      "CVACT02Y",
+      "CVCUS01Y",
+      "CSSTRPFY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN",
+      "COMMON-RETURN",
+      "0000-MAIN-EXIT",
+      "1000-PROCESS-INPUTS",
+      "1000-PROCESS-INPUTS-EXIT",
+      "1100-RECEIVE-MAP",
+      "1100-RECEIVE-MAP-EXIT",
+      "1200-EDIT-MAP-INPUTS",
+      "1200-EDIT-MAP-INPUTS-EXIT",
+      "1210-EDIT-ACCOUNT",
+      "1210-EDIT-ACCOUNT-EXIT",
+      "1220-EDIT-CARD",
+      "1220-EDIT-CARD-EXIT",
+      "1230-EDIT-NAME",
+      "1230-EDIT-NAME-EXIT",
+      "1240-EDIT-CARDSTATUS",
+      "1240-EDIT-CARDSTATUS-EXIT",
+      "1250-EDIT-EXPIRY-MON",
+      "1250-EDIT-EXPIRY-MON-EXIT",
+      "1260-EDIT-EXPIRY-YEAR",
+      "1260-EDIT-EXPIRY-YEAR-EXIT",
+      "2000-DECIDE-ACTION",
+      "2000-DECIDE-ACTION-EXIT",
+      "3000-SEND-MAP",
+      "3000-SEND-MAP-EXIT",
+      "3100-SCREEN-INIT",
+      "3100-SCREEN-INIT-EXIT",
+      "3200-SETUP-SCREEN-VARS",
+      "3200-SETUP-SCREEN-VARS-EXIT",
+      "3250-SETUP-INFOMSG",
+      "3250-SETUP-INFOMSG-EXIT",
+      "3300-SETUP-SCREEN-ATTRS",
+      "3300-SETUP-SCREEN-ATTRS-EXIT",
+      "3400-SEND-SCREEN",
+      "3400-SEND-SCREEN-EXIT",
+      "9000-READ-DATA",
+      "9000-READ-DATA-EXIT",
+      "9100-GETCARD-BYACCTCARD",
+      "9100-GETCARD-BYACCTCARD-EXIT",
+      "9200-WRITE-PROCESSING",
+      "9200-WRITE-PROCESSING-EXIT",
+      "9300-CHECK-CHANGE-IN-REC",
+      "9300-CHECK-CHANGE-IN-REC-EXIT",
+      "ABEND-ROUTINE",
+      "ABEND-ROUTINE-EXIT"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 10,
+      "EVALUATE": 8,
+      "EXIT": 23,
+      "GO TO": 21,
+      "IF": 72,
+      "INITIALIZE": 7,
+      "INSPECT": 3,
+      "MOVE": 171,
+      "PERFORM": 26,
+      "SET": 104,
+      "STRING": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 12,
+      "summary": {
+        "HANDLE ABEND": 2,
+        "SYNCPOINT": 1,
+        "XCTL PROGRAM": 1,
+        "RETURN TRANSID": 1,
+        "RECEIVE MAP": 1,
+        "SEND MAP": 1,
+        "READ FILE": 2,
+        "REWRITE FILE": 1,
+        "SEND": 1,
+        "ABEND": 1
+      },
+      "files": [
+        "LIT-CARDFILENAME"
+      ],
+      "maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "LIT-THISTRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COMEN01C",
+    "file": "cbl/COMEN01C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 308,
+      "code_lines": 213,
+      "comment_lines": 53,
+      "blank_lines": 42,
+      "paragraphs_count": 7,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 3
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COMEN02Y",
+      "COMEN01",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "RETURN-TO-SIGNON-SCREEN",
+      "SEND-MENU-SCREEN",
+      "RECEIVE-MENU-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "BUILD-MENU-OPTIONS"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 1,
+      "EVALUATE": 3,
+      "IF": 7,
+      "INSPECT": 1,
+      "MOVE": 53,
+      "PERFORM": 13,
+      "SET": 3,
+      "STRING": 3
+    },
+    "calls": [],
+    "cics": {
+      "count": 7,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "INQUIRE PROGRAM": 1,
+        "XCTL PROGRAM": 3,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1
+      },
+      "files": [],
+      "maps": [
+        "COMEN1A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CORPT00C",
+    "file": "cbl/CORPT00C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 649,
+      "code_lines": 498,
+      "comment_lines": 63,
+      "blank_lines": 88,
+      "paragraphs_count": 10,
+      "sections_count": 0,
+      "data_01_count": 4,
+      "data_77_count": 0,
+      "cond_88_count": 8,
+      "redefines_count": 1,
+      "occurs_count": 2,
+      "comp_usages": {
+        "COMP": 4
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "CORPT00",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CVTRA05Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "SUBMIT-JOB-TO-INTRDR",
+      "WIRTE-JOBSUB-TDQ",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-TRNRPT-SCREEN",
+      "RETURN-TO-CICS",
+      "RECEIVE-TRNRPT-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "INITIALIZE-ALL-FIELDS"
+    ],
+    "cobol_verbs": {
+      "ADD": 2,
+      "CALL": 2,
+      "COMPUTE": 7,
+      "CONTINUE": 5,
+      "DISPLAY": 2,
+      "EVALUATE": 5,
+      "GO TO": 1,
+      "IF": 20,
+      "INITIALIZE": 1,
+      "MOVE": 125,
+      "PERFORM": 34,
+      "SET": 6,
+      "STRING": 3
+    },
+    "calls": [
+      {
+        "target": "CSUTLDTC",
+        "type": "STATIC"
+      },
+      {
+        "target": "CSUTLDTC",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 7,
+      "summary": {
+        "RETURN TRANSID": 2,
+        "WRITEQ TD": 1,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 2,
+        "RECEIVE MAP": 1
+      },
+      "files": [],
+      "maps": [
+        "CORPT0A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": [
+        "JOBS"
+      ]
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COSGN00C",
+    "file": "cbl/COSGN00C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 260,
+      "code_lines": 172,
+      "comment_lines": 49,
+      "blank_lines": 39,
+      "paragraphs_count": 6,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COSGN00",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "SEND-SIGNON-SCREEN",
+      "SEND-PLAIN-TEXT",
+      "POPULATE-HEADER-INFO",
+      "READ-USER-SEC-FILE"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 1,
+      "EVALUATE": 3,
+      "IF": 4,
+      "MOVE": 41,
+      "PERFORM": 11,
+      "SET": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 10,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "RECEIVE MAP": 1,
+        "SEND MAP": 1,
+        "SEND TEXT": 1,
+        "RETURN": 1,
+        "ASSIGN": 2,
+        "READ DATASET": 1,
+        "XCTL PROGRAM": 2
+      },
+      "files": [
+        "WS-USRSEC-FILE"
+      ],
+      "maps": [
+        "COSGN0A"
+      ],
+      "xctl_targets": [
+        "COADM01C",
+        "COMEN01C"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COTRN00C",
+    "file": "cbl/COTRN00C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 699,
+      "code_lines": 529,
+      "comment_lines": 82,
+      "blank_lines": 88,
+      "paragraphs_count": 16,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 8,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 5
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COTRN00",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CVTRA05Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "PROCESS-PF7-KEY",
+      "PROCESS-PF8-KEY",
+      "PROCESS-PAGE-FORWARD",
+      "PROCESS-PAGE-BACKWARD",
+      "POPULATE-TRAN-DATA",
+      "INITIALIZE-TRAN-DATA",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-TRNLST-SCREEN",
+      "RECEIVE-TRNLST-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "STARTBR-TRANSACT-FILE",
+      "READNEXT-TRANSACT-FILE",
+      "READPREV-TRANSACT-FILE",
+      "ENDBR-TRANSACT-FILE"
+    ],
+    "cobol_verbs": {
+      "COMPUTE": 4,
+      "CONTINUE": 8,
+      "DISPLAY": 3,
+      "EVALUATE": 8,
+      "IF": 26,
+      "MOVE": 178,
+      "PERFORM": 42,
+      "SET": 14,
+      "SUBTRACT": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 10,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "XCTL PROGRAM": 2,
+        "SEND MAP": 2,
+        "RECEIVE MAP": 1,
+        "STARTBR DATASET": 1,
+        "READNEXT DATASET": 1,
+        "READPREV DATASET": 1,
+        "ENDBR DATASET": 1
+      },
+      "files": [
+        "WS-TRANSACT-FILE"
+      ],
+      "maps": [
+        "COTRN0A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COTRN01C",
+    "file": "cbl/COTRN01C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 330,
+      "code_lines": 231,
+      "comment_lines": 57,
+      "blank_lines": 42,
+      "paragraphs_count": 9,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 6,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COTRN01",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CVTRA05Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-TRNVIEW-SCREEN",
+      "RECEIVE-TRNVIEW-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "READ-TRANSACT-FILE",
+      "CLEAR-CURRENT-SCREEN",
+      "INITIALIZE-ALL-FIELDS"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 2,
+      "DISPLAY": 1,
+      "EVALUATE": 3,
+      "IF": 7,
+      "MOVE": 57,
+      "PERFORM": 17,
+      "SET": 3
+    },
+    "calls": [],
+    "cics": {
+      "count": 5,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "READ DATASET": 1
+      },
+      "files": [
+        "WS-TRANSACT-FILE"
+      ],
+      "maps": [
+        "COTRN1A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COTRN02C",
+    "file": "cbl/COTRN02C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 783,
+      "code_lines": 614,
+      "comment_lines": 85,
+      "blank_lines": 84,
+      "paragraphs_count": 18,
+      "sections_count": 0,
+      "data_01_count": 3,
+      "data_77_count": 0,
+      "cond_88_count": 6,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COTRN02",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CVTRA05Y",
+      "CVACT01Y",
+      "CVACT03Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "VALIDATE-INPUT-KEY-FIELDS",
+      "VALIDATE-INPUT-DATA-FIELDS",
+      "ADD-TRANSACTION",
+      "COPY-LAST-TRAN-DATA",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-TRNADD-SCREEN",
+      "RECEIVE-TRNADD-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "READ-CXACAIX-FILE",
+      "READ-CCXREF-FILE",
+      "STARTBR-TRANSACT-FILE",
+      "READPREV-TRANSACT-FILE",
+      "ENDBR-TRANSACT-FILE",
+      "WRITE-TRANSACT-FILE",
+      "CLEAR-CURRENT-SCREEN",
+      "INITIALIZE-ALL-FIELDS"
+    ],
+    "cobol_verbs": {
+      "ADD": 1,
+      "CALL": 2,
+      "COMPUTE": 4,
+      "CONTINUE": 11,
+      "DISPLAY": 5,
+      "EVALUATE": 13,
+      "IF": 14,
+      "INITIALIZE": 1,
+      "MOVE": 173,
+      "PERFORM": 61,
+      "SET": 3,
+      "STRING": 1
+    },
+    "calls": [
+      {
+        "target": "CSUTLDTC",
+        "type": "STATIC"
+      },
+      {
+        "target": "CSUTLDTC",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 11,
+      "summary": {
+        "RETURN TRANSID": 2,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "READ DATASET": 2,
+        "STARTBR DATASET": 1,
+        "READPREV DATASET": 1,
+        "ENDBR DATASET": 1,
+        "WRITE DATASET": 1
+      },
+      "files": [
+        "WS-CCXREF-FILE",
+        "WS-CXACAIX-FILE",
+        "WS-TRANSACT-FILE"
+      ],
+      "maps": [
+        "COTRN2A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COUSR00C",
+    "file": "cbl/COUSR00C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 695,
+      "code_lines": 531,
+      "comment_lines": 80,
+      "blank_lines": 84,
+      "paragraphs_count": 16,
+      "sections_count": 0,
+      "data_01_count": 3,
+      "data_77_count": 0,
+      "cond_88_count": 8,
+      "redefines_count": 0,
+      "occurs_count": 2,
+      "comp_usages": {
+        "COMP": 5
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COUSR00",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "PROCESS-PF7-KEY",
+      "PROCESS-PF8-KEY",
+      "PROCESS-PAGE-FORWARD",
+      "PROCESS-PAGE-BACKWARD",
+      "POPULATE-USER-DATA",
+      "INITIALIZE-USER-DATA",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-USRLST-SCREEN",
+      "RECEIVE-USRLST-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "STARTBR-USER-SEC-FILE",
+      "READNEXT-USER-SEC-FILE",
+      "READPREV-USER-SEC-FILE",
+      "ENDBR-USER-SEC-FILE"
+    ],
+    "cobol_verbs": {
+      "COMPUTE": 4,
+      "CONTINUE": 8,
+      "DISPLAY": 3,
+      "EVALUATE": 8,
+      "IF": 25,
+      "MOVE": 173,
+      "PERFORM": 41,
+      "SET": 14,
+      "SUBTRACT": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 11,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "XCTL PROGRAM": 3,
+        "SEND MAP": 2,
+        "RECEIVE MAP": 1,
+        "STARTBR DATASET": 1,
+        "READNEXT DATASET": 1,
+        "READPREV DATASET": 1,
+        "ENDBR DATASET": 1
+      },
+      "files": [
+        "WS-USRSEC-FILE"
+      ],
+      "maps": [
+        "COUSR0A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COUSR01C",
+    "file": "cbl/COUSR01C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 299,
+      "code_lines": 198,
+      "comment_lines": 61,
+      "blank_lines": 40,
+      "paragraphs_count": 9,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 2,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COUSR01",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-USRADD-SCREEN",
+      "RECEIVE-USRADD-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "WRITE-USER-SEC-FILE",
+      "CLEAR-CURRENT-SCREEN",
+      "INITIALIZE-ALL-FIELDS"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 1,
+      "EVALUATE": 3,
+      "IF": 4,
+      "MOVE": 58,
+      "PERFORM": 20,
+      "SET": 2,
+      "STRING": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 5,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "WRITE DATASET": 1
+      },
+      "files": [
+        "WS-USRSEC-FILE"
+      ],
+      "maps": [
+        "COUSR1A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COUSR02C",
+    "file": "cbl/COUSR02C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 414,
+      "code_lines": 303,
+      "comment_lines": 63,
+      "blank_lines": 48,
+      "paragraphs_count": 11,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 6,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COUSR02",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "UPDATE-USER-INFO",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-USRUPD-SCREEN",
+      "RECEIVE-USRUPD-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "READ-USER-SEC-FILE",
+      "UPDATE-USER-SEC-FILE",
+      "CLEAR-CURRENT-SCREEN",
+      "INITIALIZE-ALL-FIELDS"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 3,
+      "DISPLAY": 2,
+      "EVALUATE": 5,
+      "IF": 13,
+      "MOVE": 80,
+      "PERFORM": 31,
+      "SET": 7,
+      "STRING": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 6,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "READ DATASET": 1,
+        "REWRITE DATASET": 1
+      },
+      "files": [
+        "WS-USRSEC-FILE"
+      ],
+      "maps": [
+        "COUSR2A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COUSR03C",
+    "file": "cbl/COUSR03C.cbl",
+    "module": "core",
+    "type": "ONLINE_CICS",
+    "metrics": {
+      "total_lines": 359,
+      "code_lines": 251,
+      "comment_lines": 63,
+      "blank_lines": 45,
+      "paragraphs_count": 11,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 6,
+      "redefines_count": 0,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COUSR03",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "DELETE-USER-INFO",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-USRDEL-SCREEN",
+      "RECEIVE-USRDEL-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "READ-USER-SEC-FILE",
+      "DELETE-USER-SEC-FILE",
+      "CLEAR-CURRENT-SCREEN",
+      "INITIALIZE-ALL-FIELDS"
+    ],
+    "cobol_verbs": {
+      "CONTINUE": 3,
+      "DISPLAY": 2,
+      "EVALUATE": 5,
+      "IF": 8,
+      "MOVE": 61,
+      "PERFORM": 26,
+      "SET": 3,
+      "STRING": 1
+    },
+    "calls": [],
+    "cics": {
+      "count": 6,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 1,
+        "RECEIVE MAP": 1,
+        "READ DATASET": 1,
+        "DELETE DATASET": 1
+      },
+      "files": [
+        "WS-USRSEC-FILE"
+      ],
+      "maps": [
+        "COUSR3A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "CSUTLDTC",
+    "file": "cbl/CSUTLDTC.cbl",
+    "module": "core",
+    "type": "SUBROUTINE",
+    "metrics": {
+      "total_lines": 157,
+      "code_lines": 114,
+      "comment_lines": 29,
+      "blank_lines": 14,
+      "paragraphs_count": 2,
+      "sections_count": 0,
+      "data_01_count": 8,
+      "data_77_count": 0,
+      "cond_88_count": 9,
+      "redefines_count": 3,
+      "occurs_count": 2,
+      "comp_usages": {
+        "BINARY": 8
+      }
+    },
+    "copybooks": [],
+    "files": [],
+    "linkage_items": [
+      "LS-DATE",
+      "LS-DATE-FORMAT",
+      "LS-RESULT"
+    ],
+    "procedure_using": [
+      "LS-DATE",
+      "LS-DATE-FORMAT",
+      "LS-RESULT"
+    ],
+    "sections": [],
+    "paragraphs": [
+      "A000-MAIN",
+      "A000-MAIN-EXIT"
+    ],
+    "cobol_verbs": {
+      "CALL": 1,
+      "EVALUATE": 1,
+      "EXIT": 2,
+      "INITIALIZE": 1,
+      "MOVE": 21,
+      "PERFORM": 1
+    },
+    "calls": [
+      {
+        "target": "CEEDAYS",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COBTUPDT",
+    "file": "app-transaction-type-db2/cbl/COBTUPDT.cbl",
+    "module": "app-transaction-type-db2",
+    "type": "BATCH_DB2",
+    "metrics": {
+      "total_lines": 237,
+      "code_lines": 177,
+      "comment_lines": 32,
+      "blank_lines": 28,
+      "paragraphs_count": 9,
+      "sections_count": 0,
+      "data_01_count": 6,
+      "data_77_count": 0,
+      "cond_88_count": 0,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {}
+    },
+    "copybooks": [],
+    "files": [
+      {
+        "select": "TR-RECORD",
+        "assign_to": "INPFILE",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-INF-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0001-OPEN-FILES",
+      "1001-READ-NEXT-RECORDS",
+      "1002-READ-RECORDS",
+      "1003-TREAT-RECORD",
+      "10031-INSERT-DB",
+      "10032-UPDATE-DB",
+      "10033-DELETE-DB",
+      "9999-ABEND",
+      "2001-CLOSE-STOP"
+    ],
+    "cobol_verbs": {
+      "CLOSE": 1,
+      "DISPLAY": 11,
+      "EVALUATE": 4,
+      "EXIT": 9,
+      "IF": 2,
+      "MOVE": 5,
+      "OPEN": 1,
+      "PERFORM": 14,
+      "READ": 1,
+      "STOP RUN": 1,
+      "STRING": 6
+    },
+    "calls": [],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 5,
+      "summary": {
+        "INCLUDE": 2,
+        "INSERT": 1,
+        "UPDATE": 1,
+        "DELETE": 1
+      },
+      "tables": [
+        "CARDDEMO.TRANSACTION_TYPE"
+      ],
+      "includes": [
+        "DCLTRTYP",
+        "SQLCA"
+      ]
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COTRTLIC",
+    "file": "app-transaction-type-db2/cbl/COTRTLIC.cbl",
+    "module": "app-transaction-type-db2",
+    "type": "ONLINE_CICS_DB2",
+    "metrics": {
+      "total_lines": 2098,
+      "code_lines": 1861,
+      "comment_lines": 237,
+      "blank_lines": 0,
+      "paragraphs_count": 56,
+      "sections_count": 0,
+      "data_01_count": 8,
+      "data_77_count": 3,
+      "cond_88_count": 68,
+      "redefines_count": 12,
+      "occurs_count": 9,
+      "comp_usages": {
+        "COMP": 10,
+        "COMP-3": 8
+      }
+    },
+    "copybooks": [
+      "CVCRD01Y",
+      "COCOM01Y",
+      "DFHBMSCA",
+      "DFHAID",
+      "COTTL01Y",
+      "COTRTLI",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSUSR01Y",
+      "CVACT02Y",
+      "CSSTRPFY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN",
+      "COMMON-RETURN",
+      "0000-MAIN-EXIT",
+      "1000-RECEIVE-MAP",
+      "1000-RECEIVE-MAP-EXIT",
+      "1100-RECEIVE-SCREEN",
+      "1100-RECEIVE-SCREEN-EXIT",
+      "1200-EDIT-INPUTS",
+      "1200-EDIT-INPUTS-EXIT",
+      "1210-EDIT-ARRAY",
+      "1210-EDIT-ARRAY-EXIT",
+      "1211-EDIT-ARRAY-DESC",
+      "1211-EDIT-ARRAY-DESC-EXIT",
+      "1220-EDIT-TYPECD",
+      "1220-EDIT-TYPECD-EXIT",
+      "1230-EDIT-DESC",
+      "1230-EDIT-DESC-EXIT",
+      "1240-EDIT-ALPHANUM-REQD",
+      "1240-EDIT-ALPHANUM-REQD-EXIT",
+      "1290-CROSS-EDITS",
+      "1290-CROSS-EDITS-EXIT",
+      "2000-SEND-MAP-EXIT",
+      "2100-SCREEN-INIT",
+      "2100-SCREEN-INIT-EXIT",
+      "2200-SETUP-ARRAY-ATTRIBS",
+      "2200-SETUP-ARRAY-ATTRIBS-EXIT",
+      "2300-SCREEN-ARRAY-INIT",
+      "2300-SCREEN-ARRAY-INIT-EXIT",
+      "2400-SETUP-SCREEN-ATTRS",
+      "2400-SETUP-SCREEN-ATTRS-EXIT",
+      "2500-SETUP-MESSAGE",
+      "2500-SETUP-MESSAGE-EXIT",
+      "2600-SEND-SCREEN",
+      "2600-SEND-SCREEN-EXIT",
+      "8000-READ-FORWARD",
+      "8000-READ-FORWARD-EXIT",
+      "8100-READ-BACKWARDS",
+      "8100-READ-BACKWARDS-EXIT",
+      "9100-CHECK-FILTERS",
+      "9100-CHECK-FILTERS-EXIT",
+      "9200-UPDATE-RECORD",
+      "9200-UPDATE-RECORD-EXIT",
+      "9300-DELETE-RECORD",
+      "9300-DELETE-RECORD-EXIT",
+      "9400-OPEN-FORWARD-CURSOR",
+      "9400-OPEN-FORWARD-CURSOR-EXIT",
+      "9450-CLOSE-FORWARD-CURSOR",
+      "9450-CLOSE-FORWARD-CURSOR-EXIT",
+      "9500-OPEN-BACKWARD-CURSOR",
+      "9500-OPEN-BACKWARD-CURSOR-EXIT",
+      "9550-CLOSE-BACK-CURSOR",
+      "9550-CLOSE-BACK-CURSOR-EXIT",
+      "SEND-PLAIN-TEXT",
+      "SEND-PLAIN-TEXT-EXIT",
+      "SEND-LONG-TEXT",
+      "SEND-LONG-TEXT-EXIT"
+    ],
+    "cobol_verbs": {
+      "ADD": 3,
+      "COMPUTE": 6,
+      "CONTINUE": 19,
+      "EVALUATE": 16,
+      "EXIT": 28,
+      "GO TO": 28,
+      "IF": 86,
+      "INITIALIZE": 12,
+      "INSPECT": 2,
+      "MOVE": 181,
+      "PERFORM": 63,
+      "SET": 113,
+      "STRING": 3,
+      "SUBTRACT": 2
+    },
+    "calls": [],
+    "cics": {
+      "count": 12,
+      "summary": {
+        "SYNCPOINT": 3,
+        "XCTL PROGRAM": 2,
+        "RETURN TRANSID": 1,
+        "RECEIVE MAP": 1,
+        "SEND MAP": 1,
+        "SEND TEXT": 2,
+        "RETURN": 2
+      },
+      "files": [],
+      "maps": [
+        "LIT-THISMAP"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM",
+        "LIT-ADDTPGM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "LIT-THISTRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 16,
+      "summary": {
+        "INCLUDE": 4,
+        "DECLARE": 2,
+        "FETCH": 3,
+        "SELECT": 1,
+        "UPDATE": 1,
+        "DELETE": 1,
+        "OPEN": 2,
+        "CLOSE": 2
+      },
+      "tables": [
+        "CARDDEMO.TRANSACTION_TYPE"
+      ],
+      "includes": [
+        "CSDB2RPY",
+        "CSDB2RWY",
+        "DCLTRTYP",
+        "SQLCA"
+      ]
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COTRTUPC",
+    "file": "app-transaction-type-db2/cbl/COTRTUPC.cbl",
+    "module": "app-transaction-type-db2",
+    "type": "ONLINE_CICS_DB2",
+    "metrics": {
+      "total_lines": 1702,
+      "code_lines": 1241,
+      "comment_lines": 273,
+      "blank_lines": 188,
+      "paragraphs_count": 63,
+      "sections_count": 0,
+      "data_01_count": 8,
+      "data_77_count": 3,
+      "cond_88_count": 64,
+      "redefines_count": 2,
+      "occurs_count": 1,
+      "comp_usages": {
+        "COMP": 2,
+        "COMP-3": 1
+      }
+    },
+    "copybooks": [
+      "CSUTLDWY",
+      "CVCRD01Y",
+      "DFHBMSCA",
+      "DFHAID",
+      "COTTL01Y",
+      "COTRTUP",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSMSG02Y",
+      "CSUSR01Y",
+      "COCOM01Y",
+      "CSSETATY",
+      "CSSTRPFY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "0000-MAIN",
+      "COMMON-RETURN",
+      "0000-MAIN-EXIT",
+      "0001-CHECK-PFKEYS",
+      "0001-CHECK-PFKEYS-EXIT",
+      "1000-PROCESS-INPUTS",
+      "1000-PROCESS-INPUTS-EXIT",
+      "1100-RECEIVE-MAP",
+      "1100-RECEIVE-MAP-EXIT",
+      "1150-STORE-MAP-IN-NEW",
+      "1150-STORE-MAP-IN-NEW-EXIT",
+      "1200-EDIT-MAP-INPUTS",
+      "1200-EDIT-MAP-INPUTS-EXIT",
+      "1205-COMPARE-OLD-NEW",
+      "1205-COMPARE-OLD-NEW-EXIT",
+      "1210-EDIT-TRANTYPE",
+      "1210-EDIT-TRANTYPE-EXIT",
+      "1230-EDIT-ALPHANUM-REQD",
+      "1230-EDIT-ALPHANUM-REQD-EXIT",
+      "1245-EDIT-NUM-REQD",
+      "1245-EDIT-NUM-REQD-EXIT",
+      "2000-DECIDE-ACTION",
+      "2000-DECIDE-ACTION-EXIT",
+      "3000-SEND-MAP",
+      "3000-SEND-MAP-EXIT",
+      "3100-SCREEN-INIT",
+      "3100-SCREEN-INIT-EXIT",
+      "3200-SETUP-SCREEN-VARS",
+      "3200-SETUP-SCREEN-VARS-EXIT",
+      "3201-SHOW-INITIAL-VALUES",
+      "3201-SHOW-INITIAL-VALUES-EXIT",
+      "3202-SHOW-ORIGINAL-VALUES",
+      "3202-SHOW-ORIGINAL-VALUES-EXIT",
+      "3203-SHOW-UPDATED-VALUES",
+      "3203-SHOW-UPDATED-VALUES-EXIT",
+      "3250-SETUP-INFOMSG",
+      "3250-SETUP-INFOMSG-EXIT",
+      "3300-SETUP-SCREEN-ATTRS",
+      "3300-SETUP-SCREEN-ATTRS-EXIT",
+      "3310-PROTECT-ALL-ATTRS",
+      "3310-PROTECT-ALL-ATTRS-EXIT",
+      "3320-UNPROTECT-FEW-ATTRS",
+      "3320-UNPROTECT-FEW-ATTRS-EXIT",
+      "3390-SETUP-INFOMSG-ATTRS",
+      "3390-SETUP-INFOMSG-ATTRS-EXIT",
+      "3391-SETUP-PFKEY-ATTRS",
+      "3391-SETUP-PFKEY-ATTRS-EXIT",
+      "3400-SEND-SCREEN",
+      "3400-SEND-SCREEN-EXIT",
+      "9000-READ-TRANTYPE",
+      "9000-READ-TRANTYPE-EXIT",
+      "9100-GET-TRANSACTION-TYPE",
+      "9100-GET-TRANSACTION-TYPE-EXIT",
+      "9500-STORE-FETCHED-DATA",
+      "9500-STORE-FETCHED-DATA-EXIT",
+      "9600-WRITE-PROCESSING",
+      "9600-WRITE-PROCESSING-EXIT",
+      "9700-INSERT-RECORD",
+      "9700-INSERT-RECORD-EXIT",
+      "9800-DELETE-PROCESSING",
+      "9800-DELETE-PROCESSING-EXIT",
+      "ABEND-ROUTINE",
+      "ABEND-ROUTINE-EXIT"
+    ],
+    "cobol_verbs": {
+      "COMPUTE": 4,
+      "CONTINUE": 17,
+      "EVALUATE": 13,
+      "EXIT": 33,
+      "GO TO": 23,
+      "IF": 49,
+      "INITIALIZE": 8,
+      "INSPECT": 2,
+      "MOVE": 96,
+      "PERFORM": 40,
+      "SET": 91,
+      "STRING": 10
+    },
+    "calls": [],
+    "cics": {
+      "count": 12,
+      "summary": {
+        "HANDLE ABEND": 2,
+        "SYNCPOINT": 4,
+        "XCTL PROGRAM": 1,
+        "RETURN TRANSID": 1,
+        "RECEIVE MAP": 1,
+        "SEND MAP": 1,
+        "SEND": 1,
+        "ABEND": 1
+      },
+      "files": [],
+      "maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "LIT-THISTRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 7,
+      "summary": {
+        "INCLUDE": 3,
+        "SELECT": 1,
+        "UPDATE": 1,
+        "INSERT": 1,
+        "DELETE": 1
+      },
+      "tables": [
+        "CARDDEMO.TRANSACTION_TYPE"
+      ],
+      "includes": [
+        "DCLTRCAT",
+        "DCLTRTYP",
+        "SQLCA"
+      ]
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COACCT01",
+    "file": "app-vsam-mq/cbl/COACCT01.cbl",
+    "module": "app-vsam-mq",
+    "type": "ONLINE_CICS_MQ",
+    "metrics": {
+      "total_lines": 620,
+      "code_lines": 500,
+      "comment_lines": 19,
+      "blank_lines": 101,
+      "paragraphs_count": 13,
+      "sections_count": 0,
+      "data_01_count": 41,
+      "data_77_count": 0,
+      "cond_88_count": 4,
+      "redefines_count": 2,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP": 4,
+        "COMP-3": 1,
+        "BINARY": 11
+      }
+    },
+    "copybooks": [
+      "CMQGMOV",
+      "CMQPMOV",
+      "CMQMDV",
+      "CMQODV",
+      "CMQV",
+      "CMQTML",
+      "CVACT01Y",
+      "REPLACING"
+    ],
+    "files": [],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "1000-CONTROL",
+      "2300-OPEN-INPUT-QUEUE",
+      "2400-OPEN-OUTPUT-QUEUE",
+      "2100-OPEN-ERROR-QUEUE",
+      "4000-MAIN-PROCESS",
+      "3000-GET-REQUEST",
+      "4000-PROCESS-REQUEST-REPLY",
+      "4100-PUT-REPLY",
+      "9000-ERROR",
+      "8000-TERMINATION",
+      "5000-CLOSE-INPUT-QUEUE",
+      "5100-CLOSE-OUTPUT-QUEUE",
+      "5200-CLOSE-ERROR-QUEUE"
+    ],
+    "cobol_verbs": {
+      "ADD": 1,
+      "CALL": 9,
+      "COMPUTE": 11,
+      "DISPLAY": 2,
+      "EVALUATE": 9,
+      "GOBACK": 1,
+      "IF": 7,
+      "INITIALIZE": 3,
+      "MOVE": 119,
+      "PERFORM": 32,
+      "SET": 4,
+      "STRING": 3
+    },
+    "calls": [
+      {
+        "target": "MQOPEN",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQOPEN",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQOPEN",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQGET",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQPUT",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQPUT",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQCLOSE",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQCLOSE",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQCLOSE",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 4,
+      "summary": {
+        "RETRIEVE": 1,
+        "SYNCPOINT": 1,
+        "READ DATASET": 1,
+        "RETURN": 1
+      },
+      "files": [
+        "LIT-ACCTFILENAME"
+      ],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {
+        "MQOPEN": 3,
+        "MQGET": 1,
+        "MQPUT": 2,
+        "MQCLOSE": 3
+      },
+      "total_calls": 9
+    }
+  },
+  {
+    "program_id": "CODATE01",
+    "file": "app-vsam-mq/cbl/CODATE01.cbl",
+    "module": "app-vsam-mq",
+    "type": "ONLINE_CICS_MQ",
+    "metrics": {
+      "total_lines": 524,
+      "code_lines": 409,
+      "comment_lines": 16,
+      "blank_lines": 99,
+      "paragraphs_count": 13,
+      "sections_count": 0,
+      "data_01_count": 40,
+      "data_77_count": 0,
+      "cond_88_count": 4,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP": 4,
+        "COMP-3": 1,
+        "BINARY": 11
+      }
+    },
+    "copybooks": [
+      "CMQGMOV",
+      "CMQPMOV",
+      "CMQMDV",
+      "CMQODV",
+      "CMQV",
+      "CMQTML",
+      "REPLACING"
+    ],
+    "files": [],
+    "linkage_items": [],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "1000-CONTROL",
+      "2300-OPEN-INPUT-QUEUE",
+      "2400-OPEN-OUTPUT-QUEUE",
+      "2100-OPEN-ERROR-QUEUE",
+      "4000-MAIN-PROCESS",
+      "3000-GET-REQUEST",
+      "4000-PROCESS-REQUEST-REPLY",
+      "4100-PUT-REPLY",
+      "9000-ERROR",
+      "8000-TERMINATION",
+      "5000-CLOSE-INPUT-QUEUE",
+      "5100-CLOSE-OUTPUT-QUEUE",
+      "5200-CLOSE-ERROR-QUEUE"
+    ],
+    "cobol_verbs": {
+      "ADD": 1,
+      "CALL": 9,
+      "COMPUTE": 11,
+      "DISPLAY": 2,
+      "EVALUATE": 8,
+      "GOBACK": 1,
+      "IF": 6,
+      "INITIALIZE": 3,
+      "MOVE": 102,
+      "PERFORM": 28,
+      "SET": 4,
+      "STRING": 2
+    },
+    "calls": [
+      {
+        "target": "MQOPEN",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQOPEN",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQOPEN",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQGET",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQPUT",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQPUT",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQCLOSE",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQCLOSE",
+        "type": "STATIC"
+      },
+      {
+        "target": "MQCLOSE",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 5,
+      "summary": {
+        "RETRIEVE": 1,
+        "SYNCPOINT": 1,
+        "ASKTIME": 1,
+        "FORMATTIME": 1,
+        "RETURN": 1
+      },
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {
+        "MQOPEN": 3,
+        "MQGET": 1,
+        "MQPUT": 2,
+        "MQCLOSE": 3
+      },
+      "total_calls": 9
+    }
+  },
+  {
+    "program_id": "CBPAUP0C",
+    "file": "app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "BATCH_IMS",
+    "metrics": {
+      "total_lines": 386,
+      "code_lines": 266,
+      "comment_lines": 90,
+      "blank_lines": 30,
+      "paragraphs_count": 17,
+      "sections_count": 0,
+      "data_01_count": 7,
+      "data_77_count": 0,
+      "cond_88_count": 22,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP": 9
+      }
+    },
+    "copybooks": [
+      "CIPAUSMY",
+      "CIPAUDTY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "IO-PCB-MASK",
+      "PGM-PCB-MASK"
+    ],
+    "procedure_using": [
+      "IO-PCB-MASK",
+      "PGM-PCB-MASK"
+    ],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "1000-INITIALIZE",
+      "1000-EXIT",
+      "2000-FIND-NEXT-AUTH-SUMMARY",
+      "2000-EXIT",
+      "3000-FIND-NEXT-AUTH-DTL",
+      "3000-EXIT",
+      "4000-CHECK-IF-EXPIRED",
+      "4000-EXIT",
+      "5000-DELETE-AUTH-DTL",
+      "5000-EXIT",
+      "6000-DELETE-AUTH-SUMMARY",
+      "6000-EXIT",
+      "9000-TAKE-CHECKPOINT",
+      "9000-EXIT",
+      "9999-ABEND",
+      "9999-EXIT"
+    ],
+    "cobol_verbs": {
+      "ACCEPT": 3,
+      "ADD": 6,
+      "COMPUTE": 2,
+      "DISPLAY": 29,
+      "EVALUATE": 2,
+      "EXIT": 8,
+      "GOBACK": 2,
+      "IF": 17,
+      "MOVE": 9,
+      "PERFORM": 17,
+      "SET": 6,
+      "SUBTRACT": 4
+    },
+    "calls": [],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 5,
+      "cbltdli_calls": 0,
+      "summary": {
+        "GN": 1,
+        "GNP": 1,
+        "DLET": 2,
+        "CHKP": 1
+      },
+      "segments": [
+        "PAUTDTL1",
+        "PAUTSUM0"
+      ]
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COPAUA0C",
+    "file": "app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "ONLINE_CICS_IMS_MQ",
+    "metrics": {
+      "total_lines": 1026,
+      "code_lines": 771,
+      "comment_lines": 152,
+      "blank_lines": 103,
+      "paragraphs_count": 43,
+      "sections_count": 0,
+      "data_01_count": 25,
+      "data_77_count": 0,
+      "cond_88_count": 35,
+      "redefines_count": 2,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP": 6,
+        "COMP-3": 3,
+        "BINARY": 11
+      }
+    },
+    "copybooks": [
+      "CMQODV",
+      "CMQMDV",
+      "CMQV",
+      "CMQTML",
+      "CMQPMOV",
+      "CMQGMOV",
+      "CCPAURQY",
+      "CCPAURLY",
+      "CCPAUERY",
+      "CIPAUSMY",
+      "CIPAUDTY",
+      "CVACT03Y",
+      "CVACT01Y",
+      "CVCUS01Y"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "1000-INITIALIZE",
+      "1000-EXIT",
+      "1100-OPEN-REQUEST-QUEUE",
+      "1100-EXIT",
+      "1200-SCHEDULE-PSB",
+      "1200-EXIT",
+      "2000-MAIN-PROCESS",
+      "2000-EXIT",
+      "2100-EXTRACT-REQUEST-MSG",
+      "2100-EXIT",
+      "3100-READ-REQUEST-MQ",
+      "3100-EXIT",
+      "5000-PROCESS-AUTH",
+      "5000-EXIT",
+      "5100-READ-XREF-RECORD",
+      "5100-EXIT",
+      "5200-READ-ACCT-RECORD",
+      "5200-EXIT",
+      "5300-READ-CUST-RECORD",
+      "5300-EXIT",
+      "5500-READ-AUTH-SUMMRY",
+      "5500-EXIT",
+      "5600-READ-PROFILE-DATA",
+      "5600-EXIT",
+      "6000-MAKE-DECISION",
+      "6000-EXIT",
+      "7100-SEND-RESPONSE",
+      "7100-EXIT",
+      "8000-WRITE-AUTH-TO-DB",
+      "8000-EXIT",
+      "8400-UPDATE-SUMMARY",
+      "8400-EXIT",
+      "8500-INSERT-AUTH",
+      "8500-EXIT",
+      "9000-TERMINATE",
+      "9000-EXIT",
+      "9100-CLOSE-REQUEST-QUEUE",
+      "9100-EXIT",
+      "9500-LOG-ERROR",
+      "9500-EXIT",
+      "9990-END-ROUTINE",
+      "9990-EXIT"
+    ],
+    "cobol_verbs": {
+      "ADD": 6,
+      "CALL": 4,
+      "COMPUTE": 9,
+      "CONTINUE": 3,
+      "EVALUATE": 5,
+      "EXIT": 21,
+      "IF": 26,
+      "INITIALIZE": 1,
+      "MOVE": 155,
+      "PERFORM": 37,
+      "SET": 55,
+      "STRING": 1,
+      "UNSTRING": 1
+    },
+    "calls": [
+      {
+        "target": "MQOPEN",
+        "type": "STATIC"
+      },
+      {
+        "target": "IF",
+        "type": "DYNAMIC"
+      },
+      {
+        "target": "MQGET",
+        "type": "STATIC"
+      },
+      {
+        "target": "IF",
+        "type": "DYNAMIC"
+      },
+      {
+        "target": "MQPUT1",
+        "type": "STATIC"
+      },
+      {
+        "target": "IF",
+        "type": "DYNAMIC"
+      },
+      {
+        "target": "MQCLOSE",
+        "type": "STATIC"
+      },
+      {
+        "target": "IF",
+        "type": "DYNAMIC"
+      }
+    ],
+    "cics": {
+      "count": 12,
+      "summary": {
+        "RETURN": 2,
+        "RETRIEVE": 1,
+        "SYNCPOINT": 1,
+        "READ DATASET": 3,
+        "ASKTIME": 2,
+        "FORMATTIME": 2,
+        "WRITEQ TD": 1
+      },
+      "files": [
+        "WS-ACCTFILENAME",
+        "WS-CCXREF-FILE",
+        "WS-CUSTFILENAME"
+      ],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": [
+        "CSSL"
+      ]
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 8,
+      "cbltdli_calls": 0,
+      "summary": {
+        "SCHD": 2,
+        "TERM": 2,
+        "GU": 1,
+        "REPL": 1,
+        "ISRT": 2
+      },
+      "segments": [
+        "PAUTDTL1",
+        "PAUTSUM0"
+      ]
+    },
+    "mq": {
+      "calls": {
+        "MQOPEN": 1,
+        "MQGET": 1,
+        "MQPUT1": 1,
+        "MQCLOSE": 1
+      },
+      "total_calls": 4
+    }
+  },
+  {
+    "program_id": "COPAUS0C",
+    "file": "app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "ONLINE_CICS_IMS",
+    "metrics": {
+      "total_lines": 1032,
+      "code_lines": 792,
+      "comment_lines": 82,
+      "blank_lines": 158,
+      "paragraphs_count": 20,
+      "sections_count": 0,
+      "data_01_count": 6,
+      "data_77_count": 0,
+      "cond_88_count": 27,
+      "redefines_count": 2,
+      "occurs_count": 3,
+      "comp_usages": {
+        "COMP": 7
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COPAU00",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSMSG02Y",
+      "CVACT01Y",
+      "CVACT02Y",
+      "CVACT03Y",
+      "CVCUS01Y",
+      "CIPAUSMY",
+      "CIPAUDTY",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "GATHER-DETAILS",
+      "PROCESS-PF7-KEY",
+      "PROCESS-PF8-KEY",
+      "PROCESS-PAGE-FORWARD",
+      "GET-AUTHORIZATIONS",
+      "REPOSITION-AUTHORIZATIONS",
+      "POPULATE-AUTH-LIST",
+      "INITIALIZE-AUTH-DATA",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-PAULST-SCREEN",
+      "RECEIVE-PAULST-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "GATHER-ACCOUNT-DETAILS",
+      "GETCARDXREF-BYACCT",
+      "GETACCTDATA-BYACCT",
+      "GETCUSTDATA-BYCUST",
+      "GET-AUTH-SUMMARY",
+      "SCHEDULE-PSB"
+    ],
+    "cobol_verbs": {
+      "COMPUTE": 3,
+      "CONTINUE": 4,
+      "EVALUATE": 11,
+      "IF": 25,
+      "INITIALIZE": 1,
+      "MOVE": 229,
+      "PERFORM": 46,
+      "SET": 22,
+      "STRING": 13
+    },
+    "calls": [],
+    "cics": {
+      "count": 10,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "XCTL PROGRAM": 2,
+        "SYNCPOINT": 1,
+        "SEND MAP": 2,
+        "RECEIVE MAP": 1,
+        "READ DATASET": 3
+      },
+      "files": [
+        "WS-ACCTFILENAME",
+        "WS-CARDXREFNAME-ACCT-PATH",
+        "WS-CUSTFILENAME"
+      ],
+      "maps": [
+        "COPAU0A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [],
+      "transids": [
+        "WS-CICS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 6,
+      "cbltdli_calls": 0,
+      "summary": {
+        "GNP": 2,
+        "GU": 1,
+        "SCHD": 2,
+        "TERM": 1
+      },
+      "segments": [
+        "PAUTDTL1",
+        "PAUTSUM0"
+      ]
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COPAUS1C",
+    "file": "app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "ONLINE_CICS_IMS",
+    "metrics": {
+      "total_lines": 604,
+      "code_lines": 461,
+      "comment_lines": 39,
+      "blank_lines": 104,
+      "paragraphs_count": 15,
+      "sections_count": 0,
+      "data_01_count": 7,
+      "data_77_count": 0,
+      "cond_88_count": 23,
+      "redefines_count": 1,
+      "occurs_count": 4,
+      "comp_usages": {
+        "COMP": 4
+      }
+    },
+    "copybooks": [
+      "COCOM01Y",
+      "COPAU01",
+      "COTTL01Y",
+      "CSDAT01Y",
+      "CSMSG01Y",
+      "CSMSG02Y",
+      "CIPAUSMY",
+      "CIPAUDTY",
+      "DFHAID",
+      "DFHBMSCA"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "PROCESS-ENTER-KEY",
+      "MARK-AUTH-FRAUD",
+      "PROCESS-PF8-KEY",
+      "POPULATE-AUTH-DETAILS",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-AUTHVIEW-SCREEN",
+      "RECEIVE-AUTHVIEW-SCREEN",
+      "POPULATE-HEADER-INFO",
+      "READ-AUTH-RECORD",
+      "READ-NEXT-AUTH-RECORD",
+      "UPDATE-AUTH-DETAILS",
+      "TAKE-SYNCPOINT",
+      "ROLL-BACK",
+      "SCHEDULE-PSB"
+    ],
+    "cobol_verbs": {
+      "DISPLAY": 1,
+      "EVALUATE": 5,
+      "IF": 17,
+      "INITIALIZE": 1,
+      "MOVE": 95,
+      "PERFORM": 34,
+      "SEARCH": 1,
+      "SET": 19,
+      "STRING": 5
+    },
+    "calls": [],
+    "cics": {
+      "count": 8,
+      "summary": {
+        "RETURN TRANSID": 1,
+        "LINK PROGRAM": 1,
+        "XCTL PROGRAM": 1,
+        "SEND MAP": 2,
+        "RECEIVE MAP": 1,
+        "SYNCPOINT": 1,
+        "SYNCPOINT ROLLBACK": 1
+      },
+      "files": [],
+      "maps": [
+        "COPAU1A"
+      ],
+      "xctl_targets": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "link_targets": [
+        "WS-PGM-AUTH-FRAUD"
+      ],
+      "transids": [
+        "WS-CICS-TRANID"
+      ],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 7,
+      "cbltdli_calls": 0,
+      "summary": {
+        "GU": 1,
+        "GNP": 2,
+        "REPL": 1,
+        "SCHD": 2,
+        "TERM": 1
+      },
+      "segments": [
+        "PAUTDTL1",
+        "PAUTSUM0"
+      ]
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "COPAUS2C",
+    "file": "app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "ONLINE_CICS_DB2",
+    "metrics": {
+      "total_lines": 244,
+      "code_lines": 201,
+      "comment_lines": 25,
+      "blank_lines": 18,
+      "paragraphs_count": 2,
+      "sections_count": 0,
+      "data_01_count": 2,
+      "data_77_count": 0,
+      "cond_88_count": 6,
+      "redefines_count": 1,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP": 1,
+        "COMP-3": 1
+      }
+    },
+    "copybooks": [
+      "CIPAUDTY"
+    ],
+    "files": [],
+    "linkage_items": [
+      "DFHCOMMAREA"
+    ],
+    "procedure_using": [],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "FRAUD-UPDATE"
+    ],
+    "cobol_verbs": {
+      "COMPUTE": 1,
+      "IF": 3,
+      "MOVE": 40,
+      "PERFORM": 1,
+      "SET": 4,
+      "STRING": 2
+    },
+    "calls": [],
+    "cics": {
+      "count": 3,
+      "summary": {
+        "ASKTIME": 1,
+        "FORMATTIME": 1,
+        "RETURN": 1
+      },
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 4,
+      "summary": {
+        "INCLUDE": 2,
+        "INSERT": 1,
+        "UPDATE": 1
+      },
+      "tables": [
+        "CARDDEMO.AUTHFRDS"
+      ],
+      "includes": [
+        "AUTHFRDS",
+        "SQLCA"
+      ]
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 0,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "DBUNLDGS",
+    "file": "app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "BATCH_IMS",
+    "metrics": {
+      "total_lines": 366,
+      "code_lines": 198,
+      "comment_lines": 155,
+      "blank_lines": 13,
+      "paragraphs_count": 15,
+      "sections_count": 0,
+      "data_01_count": 9,
+      "data_77_count": 0,
+      "cond_88_count": 20,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP-3": 1,
+        "COMP": 8
+      }
+    },
+    "copybooks": [
+      "IMSFUNCS",
+      "CIPAUSMY",
+      "CIPAUDTY",
+      "PAUTBPCB",
+      "PASFLPCB",
+      "PADFLPCB"
+    ],
+    "files": [],
+    "linkage_items": [],
+    "procedure_using": [
+      "PAUTBPCB",
+      "PASFLPCB",
+      "PADFLPCB"
+    ],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "1000-INITIALIZE",
+      "1000-EXIT",
+      "2000-FIND-NEXT-AUTH-SUMMARY",
+      "2000-EXIT",
+      "3000-FIND-NEXT-AUTH-DTL",
+      "3000-EXIT",
+      "3100-INSERT-PARENT-SEG-GSAM",
+      "3100-EXIT",
+      "3200-INSERT-CHILD-SEG-GSAM",
+      "3200-EXIT",
+      "4000-FILE-CLOSE",
+      "4000-EXIT",
+      "9999-ABEND",
+      "9999-EXIT"
+    ],
+    "cobol_verbs": {
+      "ACCEPT": 2,
+      "ADD": 4,
+      "CALL": 4,
+      "DISPLAY": 15,
+      "ENTRY": 1,
+      "EXIT": 7,
+      "GOBACK": 2,
+      "IF": 9,
+      "INITIALIZE": 5,
+      "MOVE": 6,
+      "PERFORM": 10,
+      "SET": 2
+    },
+    "calls": [
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "FAILED",
+        "type": "DYNAMIC"
+      },
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 4,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "PAUDBLOD",
+    "file": "app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "BATCH_IMS",
+    "metrics": {
+      "total_lines": 369,
+      "code_lines": 251,
+      "comment_lines": 95,
+      "blank_lines": 23,
+      "paragraphs_count": 17,
+      "sections_count": 0,
+      "data_01_count": 11,
+      "data_77_count": 0,
+      "cond_88_count": 20,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP-3": 2,
+        "COMP": 8
+      }
+    },
+    "copybooks": [
+      "IMSFUNCS",
+      "CIPAUSMY",
+      "CIPAUDTY",
+      "PAUTBPCB"
+    ],
+    "files": [
+      {
+        "select": "INFILE1",
+        "assign_to": "INFILE1",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-INFIL1-STATUS"
+      },
+      {
+        "select": "INFILE2",
+        "assign_to": "INFILE2",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-INFIL2-STATUS"
+      }
+    ],
+    "linkage_items": [
+      "IO-PCB-MASK"
+    ],
+    "procedure_using": [
+      "IO-PCB-MASK",
+      "PAUTBPCB"
+    ],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "1000-INITIALIZE",
+      "1000-EXIT",
+      "2000-READ-ROOT-SEG-FILE",
+      "2000-EXIT",
+      "2100-INSERT-ROOT-SEG",
+      "2100-EXIT",
+      "3000-READ-CHILD-SEG-FILE",
+      "3000-EXIT",
+      "3100-INSERT-CHILD-SEG",
+      "3100-EXIT",
+      "3200-INSERT-IMS-CALL",
+      "3200-EXIT",
+      "4000-FILE-CLOSE",
+      "4000-EXIT",
+      "9999-ABEND",
+      "9999-EXIT"
+    ],
+    "cobol_verbs": {
+      "ACCEPT": 2,
+      "CALL": 3,
+      "CLOSE": 2,
+      "CONTINUE": 4,
+      "DISPLAY": 26,
+      "ENTRY": 1,
+      "EXIT": 8,
+      "GOBACK": 2,
+      "IF": 17,
+      "INITIALIZE": 1,
+      "MOVE": 6,
+      "OPEN": 2,
+      "PERFORM": 12,
+      "READ": 2
+    },
+    "calls": [
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "TO",
+        "type": "DYNAMIC"
+      },
+      {
+        "target": "THRU",
+        "type": "DYNAMIC"
+      },
+      {
+        "target": "FAIL",
+        "type": "DYNAMIC"
+      },
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "FAIL",
+        "type": "DYNAMIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 3,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  },
+  {
+    "program_id": "PAUDBUNL",
+    "file": "app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+    "module": "app-authorization-ims-db2-mq",
+    "type": "BATCH_IMS",
+    "metrics": {
+      "total_lines": 317,
+      "code_lines": 207,
+      "comment_lines": 95,
+      "blank_lines": 15,
+      "paragraphs_count": 11,
+      "sections_count": 0,
+      "data_01_count": 9,
+      "data_77_count": 0,
+      "cond_88_count": 20,
+      "redefines_count": 0,
+      "occurs_count": 0,
+      "comp_usages": {
+        "COMP-3": 1,
+        "COMP": 8
+      }
+    },
+    "copybooks": [
+      "IMSFUNCS",
+      "CIPAUSMY",
+      "CIPAUDTY",
+      "PAUTBPCB"
+    ],
+    "files": [
+      {
+        "select": "OPFILE1",
+        "assign_to": "OUTFIL1",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-OUTFL1-STATUS"
+      },
+      {
+        "select": "OPFILE2",
+        "assign_to": "OUTFIL2",
+        "organization": "SEQUENTIAL",
+        "access_mode": "SEQUENTIAL",
+        "record_key": null,
+        "alternate_keys": [],
+        "file_status": "WS-OUTFL2-STATUS"
+      }
+    ],
+    "linkage_items": [],
+    "procedure_using": [
+      "PAUTBPCB"
+    ],
+    "sections": [],
+    "paragraphs": [
+      "MAIN-PARA",
+      "1000-INITIALIZE",
+      "1000-EXIT",
+      "2000-FIND-NEXT-AUTH-SUMMARY",
+      "2000-EXIT",
+      "3000-FIND-NEXT-AUTH-DTL",
+      "3000-EXIT",
+      "4000-FILE-CLOSE",
+      "4000-EXIT",
+      "9999-ABEND",
+      "9999-EXIT"
+    ],
+    "cobol_verbs": {
+      "ACCEPT": 2,
+      "ADD": 4,
+      "CALL": 2,
+      "CLOSE": 2,
+      "CONTINUE": 4,
+      "DISPLAY": 15,
+      "ENTRY": 1,
+      "EXIT": 5,
+      "GOBACK": 2,
+      "IF": 11,
+      "INITIALIZE": 5,
+      "MOVE": 6,
+      "OPEN": 2,
+      "PERFORM": 8,
+      "SET": 2,
+      "WRITE": 2
+    },
+    "calls": [
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "CBLTDLI",
+        "type": "STATIC"
+      },
+      {
+        "target": "FAILED",
+        "type": "DYNAMIC"
+      }
+    ],
+    "cics": {
+      "count": 0,
+      "summary": {},
+      "files": [],
+      "maps": [],
+      "xctl_targets": [],
+      "link_targets": [],
+      "transids": [],
+      "queues": []
+    },
+    "sql": {
+      "count": 0,
+      "summary": {},
+      "tables": [],
+      "includes": []
+    },
+    "ims": {
+      "dli_count": 0,
+      "cbltdli_calls": 2,
+      "summary": {},
+      "segments": []
+    },
+    "mq": {
+      "calls": {},
+      "total_calls": 0
+    }
+  }
+]

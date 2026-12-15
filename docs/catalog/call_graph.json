@@ -1,0 +1,317 @@
+[
+  {
+    "from": "CBACT01C",
+    "to": "COBDATFT",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBACT01C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBACT02C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBACT03C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBACT04C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBCUS01C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBEXPORT",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBIMPORT",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBSTM03A",
+    "to": "CBSTM03B",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBSTM03A",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBTRN01C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBTRN02C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CBTRN03C",
+    "to": "CEE3ABD",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COACTUPC",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COACTVWC",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COADM01C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COBIL00C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COBSWAIT",
+    "to": "MVSWAIT",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COCRDLIC",
+    "to": "CCARD-NEXT-PROG",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COCRDLIC",
+    "to": "LIT-MENUPGM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COCRDSLC",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COCRDUPC",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COMEN01C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "CORPT00C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "CORPT00C",
+    "to": "CSUTLDTC",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COSGN00C",
+    "to": "COADM01C",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COSGN00C",
+    "to": "COMEN01C",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COTRN00C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COTRN01C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COTRN02C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COTRN02C",
+    "to": "CSUTLDTC",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COUSR00C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COUSR01C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COUSR02C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COUSR03C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "CSUTLDTC",
+    "to": "CEEDAYS",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COTRTLIC",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COTRTLIC",
+    "to": "LIT-ADDTPGM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COTRTUPC",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COACCT01",
+    "to": "MQOPEN",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COACCT01",
+    "to": "MQGET",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COACCT01",
+    "to": "MQPUT",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COACCT01",
+    "to": "MQCLOSE",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CODATE01",
+    "to": "MQOPEN",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CODATE01",
+    "to": "MQGET",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CODATE01",
+    "to": "MQPUT",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "CODATE01",
+    "to": "MQCLOSE",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COPAUA0C",
+    "to": "MQOPEN",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COPAUA0C",
+    "to": "IF",
+    "mechanism": "CALL_DYNAMIC"
+  },
+  {
+    "from": "COPAUA0C",
+    "to": "MQGET",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COPAUA0C",
+    "to": "MQPUT1",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COPAUA0C",
+    "to": "MQCLOSE",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "COPAUS0C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COPAUS1C",
+    "to": "CDEMO-TO-PROGRAM",
+    "mechanism": "CICS_XCTL"
+  },
+  {
+    "from": "COPAUS1C",
+    "to": "WS-PGM-AUTH-FRAUD",
+    "mechanism": "CICS_LINK"
+  },
+  {
+    "from": "DBUNLDGS",
+    "to": "CBLTDLI",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "DBUNLDGS",
+    "to": "FAILED",
+    "mechanism": "CALL_DYNAMIC"
+  },
+  {
+    "from": "PAUDBLOD",
+    "to": "CBLTDLI",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "PAUDBLOD",
+    "to": "TO",
+    "mechanism": "CALL_DYNAMIC"
+  },
+  {
+    "from": "PAUDBLOD",
+    "to": "THRU",
+    "mechanism": "CALL_DYNAMIC"
+  },
+  {
+    "from": "PAUDBLOD",
+    "to": "FAIL",
+    "mechanism": "CALL_DYNAMIC"
+  },
+  {
+    "from": "PAUDBUNL",
+    "to": "CBLTDLI",
+    "mechanism": "CALL_STATIC"
+  },
+  {
+    "from": "PAUDBUNL",
+    "to": "FAILED",
+    "mechanism": "CALL_DYNAMIC"
+  }
+]
