@@ -68,6 +68,8 @@ def validate_backlog(backlog, schema):
     by_id = {}
     for kind, parent, item in items(backlog):
         item_id = item["id"]
+        if kind == "Epic" and item["estimate"] != sum(story["estimate"] for story in item["stories"]):
+            raise ValueError(f"{item_id}: estimativa deve ser a soma dos pontos das histórias")
         if item_id in by_id:
             raise ValueError(f"Identificador duplicado: {item_id}")
         if parent:

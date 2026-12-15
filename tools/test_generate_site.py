@@ -133,6 +133,13 @@ class SiteCatalogTest(unittest.TestCase):
                     else:
                         self.assertEqual(artifact_names[reference], 1, reference)
 
+    def test_backlog_rejects_an_epic_estimate_that_differs_from_story_points(self):
+        schema = json.loads((BACKLOG_DIR / "backlog.schema.json").read_text(encoding="utf-8"))
+        backlog = json.loads((BACKLOG_DIR / "backlog.json").read_text(encoding="utf-8"))
+        backlog["epics"][0]["stories"][0]["estimate"] += 1
+        with self.assertRaisesRegex(ValueError, "EP-01: estimativa deve ser a soma"):
+            validate_backlog(backlog, schema)
+
     def test_backlog_rejects_missing_criteria_and_circular_dependencies(self):
         schema = json.loads((BACKLOG_DIR / "backlog.schema.json").read_text(encoding="utf-8"))
         backlog = json.loads((BACKLOG_DIR / "backlog.json").read_text(encoding="utf-8"))
