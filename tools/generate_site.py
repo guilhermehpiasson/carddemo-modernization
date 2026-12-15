@@ -111,7 +111,7 @@ def markdown_rows(doc, prefix):
             yield [part.strip().replace("**", "").replace("`", "") for part in line.strip("|").split("|")]
 
 
-def cobol_evidence(lines, program):
+def cobol_evidence(lines, program, copy_records):
     code = [(n, part.strip()) for n, _, part, comment in strip_cobol_lines(lines) if not comment and part.strip()]
     sections, rules, accesses = [], [], []
     paragraphs = set(program["paragraphs"])
@@ -132,14 +132,14 @@ def cobol_evidence(lines, program):
     current = None
     records = {}
     for _, part in code:
-        found = re.match(r"(FD|SD|01)\s+([\w-]+)", part, re.I)
+        found = re.match(r"(FD|SD|01|COPY)\s+([\w-]+)", part, re.I)
         if found:
             kind, name = found.groups()
             if kind.upper() in ("FD", "SD"):
                 current = fd.get(name.upper())
             elif current:
-                records[name.upper()] = current
-                current = None
+                names = copy_records.get(name.upper(), []) if kind.upper() == "COPY" else [name.upper()]
+                records.update((record, current) for record in names)
         elif re.match(r"(?:[A-Z-]+ (?:SECTION|DIVISION)\.|SELECT\b)", part, re.I):
             current = None
 
@@ -293,15 +293,21 @@ def build():
     programs = {}
     for item in catalog("programs"):
         name, path = item["program_id"], item["file"]
-        sections, paragraphs, accesses = cobol_evidence(source(path), item)
-        programs[name] = add("programa", name, path, definition=item, target=program_targets[name],
-                             purpose=PURPOSES[name], sections=sections, paragraphs=paragraphs, accesses=accesses)
+        copy_refs = []
+        copy_records = defaultdict(list)
         for copy in item["copybooks"]:
             candidates = copies[copy]
             local = [k for k in candidates if entities[k]["definition"]["module"] == item["module"]]
             core = [k for k in candidates if entities[k]["definition"]["module"] == "core"]
             for key in local or core:
-                edge(programs[name], key, "COPY")
+                copy_refs.append(key)
+                copy_records[copy].extend(entities[key]["definition"]["top_01_fields"])
+        sections, paragraphs, accesses = cobol_evidence(source(path), item, copy_records)
+        programs[name] = add("programa", name, path, definition=item, target=program_targets[name],
+                             purpose=PURPOSES[name], sections=sections, paragraphs=paragraphs, accesses=accesses)
+        for key in copy_refs:
+            edge(programs[name], key, "COPY")
+        for copy in item["copybooks"]:
             if copy in maps:
                 edge(programs[name], maps[copy], "Mapa próprio (COPY)")
         for _, _, command, value, kind in accesses:

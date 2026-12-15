@@ -46,6 +46,12 @@ class SiteCatalogTest(unittest.TestCase):
         self.assertIn(("programa/CBTRN02C", "dataset/AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
                        "Entrada / Saída · DD ACCTFILE"), self.edges)
 
+    def test_import_writes_records_declared_by_copybooks_under_file_descriptions(self):
+        program = self.entities["programa/CBIMPORT"]
+        writes = {name for _, direction, op, name, kind in program["accesses"]
+                  if (direction, op, kind) == ("Saída", "COBOL WRITE", "DD")}
+        self.assertEqual(writes, {"CUSTOUT", "ACCTOUT", "XREFOUT", "TRNXOUT", "CARDOUT", "ERROUT"})
+
     def test_schedulings_are_kept_separate(self):
         self.assertIn(["POSTTRAN", "WAITSTEP", "030"], self.data["ca7"])
         self.assertIn(["CLOSEFIL", "TRANBKP"], self.data["controlm"]["DAILY-TransactionBackup"])
