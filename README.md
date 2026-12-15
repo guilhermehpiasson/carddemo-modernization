@@ -15,6 +15,12 @@ Repositório de documentação técnica, catálogos determinísticos extraídos 
 | DDLs DB2 / DCLGEN | **6 / 3** | `AUTHFRDS`, `TRANSACTION_TYPE`, `TRANSACTION_TYPE_CATEGORY` |
 | Definições IMS (DBD / PSB) | **4 / 4** | Base HIDAM `DBPAUTP0` / `DBPAUTX0` (`PAUTSUM0` -> `PAUTDTL1`) |
 
+## Documentação HTML offline
+
+Abra [`docs/site/index.html`](./docs/site/index.html) no navegador a partir de uma cópia local do repositório. O site funciona via `file://`, sem servidor nem conexão, e inclui fluxos, fichas técnicas, busca, grafo de dependências e a proposta de modernização em Amazon ECS sobre EC2.
+
+Para regenerar o site após atualizar o código-fonte, os catálogos ou os guias, execute `python3 tools/generate_site.py` na raiz. O gerador usa a biblioteca padrão do Python e o vis-network já incluído em `docs/site/vendor/`. Se o código legado mudar, atualize antes o catálogo com `python3 tools/extract_carddemo.py`.
+
 ## Estrutura do Repositório
 
 - [`docs/01-visao-geral-e-inventario.md`](./docs/01-visao-geral-e-inventario.md) — Visão executiva, arquitetura legada (As-Is) e principais descobertas

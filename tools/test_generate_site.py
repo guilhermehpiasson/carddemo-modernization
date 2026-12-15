@@ -1,0 +1,64 @@
+"""Verifica cobertura e rastreabilidade do catálogo usado pelo site."""
+
+import json
+import unittest
+from collections import Counter
+
+from generate_site import DOCS, SITE, TEMPLATES, build, catalog
+
+
+class SiteCatalogTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = build()
+        cls.entities = cls.data["entities"]
+        cls.edges = set(map(tuple, cls.data["edges"]))
+
+    def test_covers_inventory_and_every_cataloged_dataset(self):
+        counts = Counter(entity["kind"] for entity in self.entities.values())
+        self.assertEqual(counts["programa"], len(catalog("programs")))
+        self.assertEqual(counts["copybook"], len(catalog("copybooks")))
+        self.assertEqual(counts["bms"], len(catalog("bms_maps")))
+        self.assertEqual(counts["jcl"], len(catalog("jcl_jobs")))
+        self.assertEqual(counts["transacao"], 25)
+        expected_datasets = {ds for job in catalog("jcl_jobs") + catalog("jcl_procs") for ds in job["datasets"]}
+        expected_datasets.update(f["dsname"] for entry in catalog("csd_resources") for f in entry["resources"].get("FILE", []))
+        self.assertEqual({e["name"] for e in self.entities.values() if e["kind"] == "dataset"}, expected_datasets)
+        self.assertTrue(all(e.get("target") for e in self.entities.values()
+                            if e["kind"] in ("programa", "jcl", "proc", "dataset")))
+
+    def test_online_access_has_source_evidence_and_distinguishes_read_write(self):
+        account = self.entities["programa/COACTUPC"]
+        io = {(direction, op, value) for _, direction, op, value, _ in account["accesses"]}
+        self.assertIn(("Entrada", "CICS RECEIVE", "CACTUPA"), io)
+        self.assertIn(("Entrada", "CICS READ", "ACCTDAT"), io)
+        self.assertIn(("Saída", "CICS REWRITE", "ACCTDAT"), io)
+        self.assertIn(("Entrada", "LINKAGE", "DFHCOMMAREA"), io)
+        self.assertIsNone(self.entities["transacao/CDV1"]["program"])
+
+    def test_graph_resolves_programs_datasets_copybooks_and_utility_dispatch(self):
+        self.assertTrue(all(origin in self.entities and dest in self.entities for origin, dest, _ in self.edges))
+        self.assertIn(("transacao/CAUP", "programa/COACTUPC", "Programa no CSD"), self.edges)
+        self.assertIn(("programa/COACTUPC", "copybook/cpy/COCOM01Y.cpy", "COPY"), self.edges)
+        self.assertIn(("programa/COACTUPC", "dataset/AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS", "CICS REWRITE"), self.edges)
+        self.assertIn(("jcl/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl", "programa/CBPAUP0C",
+                       "Programa via utilitário"), self.edges)
+        self.assertIn(("programa/CBTRN02C", "dataset/AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+                       "Entrada / Saída · DD ACCTFILE"), self.edges)
+
+    def test_schedulings_are_kept_separate(self):
+        self.assertIn(["POSTTRAN", "WAITSTEP", "030"], self.data["ca7"])
+        self.assertIn(["CLOSEFIL", "TRANBKP"], self.data["controlm"]["DAILY-TransactionBackup"])
+        self.assertEqual(self.data["batch_script"][0], "jcl/jcl/CLOSEFIL.jcl")
+        self.assertEqual(self.data["batch_script"][-1], "jcl/jcl/OPENFIL.jcl")
+
+    def test_committed_site_matches_current_sources(self):
+        for name in ("index.html", "style.css", "site.js", "graph.js"):
+            self.assertEqual((SITE / name).read_bytes(), (TEMPLATES / name).read_bytes())
+        payload = (SITE / "data.js").read_text(encoding="utf-8").strip()
+        self.assertEqual(json.loads(payload.removeprefix("window.CARDDEMO = ").removesuffix(";")), self.data)
+        self.assertTrue(all((DOCS / filename).is_file() for filename in self.data["docs"].values()))
+
+
+if __name__ == "__main__":
+    unittest.main()
