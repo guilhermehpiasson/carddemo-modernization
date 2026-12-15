@@ -21,6 +21,14 @@ Abra [`docs/site/index.html`](./docs/site/index.html) no navegador a partir de u
 
 Para regenerar o site após atualizar o código-fonte, os catálogos ou os guias, execute `python3 tools/generate_site.py` na raiz. O gerador usa a biblioteca padrão do Python e o vis-network já incluído em `docs/site/vendor/`. Se o código legado mudar, atualize antes o catálogo com `python3 tools/extract_carddemo.py`.
 
+## Backlog de modernização
+
+Abra [Épicos e histórias no site offline](./docs/site/index.html#epicos) para explorar as ondas 0–4, com épicos, histórias de usuário, critérios de aceite, subtarefas e referências ao legado. A proposta usa Java 21 em Amazon ECS para serviços e jobs, e Python para migração, reconciliação e apoio operacional. O blueprint recomenda Fargate; o desenho do site usa capacidade EC2. O backlog inclui a decisão de capacidade na Onda 0.
+
+Edite o [JSON do backlog](./docs/backlog/backlog.json), fonte de verdade estruturada conforme o [esquema](./docs/backlog/backlog.schema.json). Prioridades P0, P1 e P2 representam, respectivamente, itens críticos, importantes e complementares. As estimativas são iniciais: pontos para histórias (somados nos épicos), horas para subtarefas.
+
+Na raiz, execute `python3 tools/export_backlog.py` para validar e atualizar o [CSV](./docs/backlog/backlog.csv), e `python3 tools/generate_site.py` para atualizar o site e seu download offline. O CSV contém uma linha por item e IDs estáveis de item e pai. No Jira, mapeie `ID`, `Parent`, `Title` e `Work Item Type` para os campos de ID externo, pai, resumo e tipo; no Azure DevOps, adapte os tipos ao processo e use as colunas de ID/pai como referência para vincular os itens após a importação (os IDs do backlog não são IDs internos do Azure DevOps).
+
 ## Estrutura do Repositório
 
 - [`docs/01-visao-geral-e-inventario.md`](./docs/01-visao-geral-e-inventario.md) — Visão executiva, arquitetura legada (As-Is) e principais descobertas

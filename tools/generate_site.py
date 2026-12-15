@@ -8,6 +8,7 @@ from pathlib import Path
 from shutil import copyfile
 from xml.etree import ElementTree
 
+from export_backlog import CSV_NAME, load_backlog, write_csv
 from extract_carddemo import REPO_ROOT, SRC_ROOT, strip_cobol_lines
 
 
@@ -478,6 +479,7 @@ def build():
         "summary": catalog("summary"), "entities": entities, "edges": [list(edge) for edge in sorted(edges)],
         "docs": {i: p.name for i, p in docs.items()}, "tree": tree,
         "waves": list(markdown_rows(blueprint, "| **Onda ")),
+        "backlog": load_backlog(),
         "batch_script": [jobs[name.upper()] for name in re.findall(r"^put jcl/(\w+)\.jcl", script, re.M | re.I)],
         "ca7": triggers, "controlm": controlm, "report_submission": report_submission,
     }
@@ -495,6 +497,7 @@ def main():
         return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
     content = build()
+    write_csv(content["backlog"], SITE / CSV_NAME)
     records = ",\n".join(f"{compact(k)}:{compact(v)}" for k, v in content.pop("entities").items())
     fields = ",\n".join(f"{compact(k)}:{compact(v)}" for k, v in content.items())
     (SITE / "data.js").write_text(

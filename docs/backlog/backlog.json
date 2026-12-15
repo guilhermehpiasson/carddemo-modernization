@@ -1,0 +1,1215 @@
+{
+  "version": 1,
+  "waves": [
+    {
+      "id": 0,
+      "title": "Fundação Cloud & Dados"
+    },
+    {
+      "id": 1,
+      "title": "Identidade, Catálogo e Leitura Online"
+    },
+    {
+      "id": 2,
+      "title": "Transações Online Core (Escrita)"
+    },
+    {
+      "id": 3,
+      "title": "Malha Batch (Spring Batch + Step Functions)"
+    },
+    {
+      "id": 4,
+      "title": "Autorizações Tempo Real & Fraude (IMS/DB2/MQ)"
+    }
+  ],
+  "epics": [
+    {
+      "id": "EP-01",
+      "title": "Fundação ECS e operação",
+      "description": "Preparar infraestrutura reproduzível, entrega e observabilidade para serviços e tarefas batch.",
+      "wave": 0,
+      "priority": "P0",
+      "estimate": 13,
+      "dependencies": [],
+      "legacy_artifacts": [ "POSTTRAN", "CLOSEFIL", "OPENFIL" ],
+      "target": "Plataforma AWS",
+      "tech": [ "Amazon ECS", "EC2", "AWS CloudFormation" ],
+      "labels": [ "infraestrutura", "operabilidade" ],
+      "stories": [
+        {
+          "id": "US-01.01",
+          "title": "Ambientes ECS reproduzíveis",
+          "description": "Como engenheira de plataforma, quero provisionar DEV e HML por infraestrutura como código, para implantar serviços online e tarefas batch de forma repetível.",
+          "wave": 0,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [],
+          "legacy_artifacts": [ "POSTTRAN" ],
+          "target": "Amazon ECS e ECR",
+          "tech": [ "Amazon ECS", "EC2", "AWS CloudFormation" ],
+          "labels": [ "infraestrutura", "operabilidade" ],
+          "acceptance_criteria": [ "Uma implantação limpa publica uma imagem no ECR e executa um serviço e uma tarefa de teste no ECS em DEV e HML.", "A decisão de capacidade registra ECS sobre EC2 do site e avalia ECS Fargate, opção recomendada no blueprint, sem alterar os contratos dos workloads." ],
+          "subtasks": [
+            {
+              "id": "ST-01.01.01",
+              "title": "Definir rede e capacidade",
+              "description": "Modelar VPC, sub-redes, ALB e capacidade ECS; documentar o comparativo EC2/Fargate.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "POSTTRAN" ],
+              "target": "Amazon ECS e ECR",
+              "tech": [ "Amazon ECS", "EC2", "AWS CloudFormation" ],
+              "labels": [ "infraestrutura", "operabilidade" ]
+            },
+            {
+              "id": "ST-01.01.02",
+              "title": "Automatizar implantação inicial",
+              "description": "Versionar IaC e pipeline de imagem, com papéis IAM separados para serviço e tarefa.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-01.01.01" ],
+              "legacy_artifacts": [ "POSTTRAN" ],
+              "target": "Amazon ECS e ECR",
+              "tech": [ "Amazon ECS", "EC2", "AWS CloudFormation" ],
+              "labels": [ "infraestrutura", "operabilidade" ]
+            }
+          ]
+        },
+        {
+          "id": "US-01.02",
+          "title": "Telemetria e reversão",
+          "description": "Como operadora, quero rastrear execuções e reverter uma imagem defeituosa, para restabelecer o serviço sem depender de operações manuais do mainframe.",
+          "wave": 0,
+          "priority": "P0",
+          "estimate": 5,
+          "dependencies": [ "US-01.01" ],
+          "legacy_artifacts": [ "WAITSTEP", "POSTTRAN" ],
+          "target": "CloudWatch e OpenTelemetry",
+          "tech": [ "Amazon ECS", "CloudWatch", "OpenTelemetry" ],
+          "labels": [ "infraestrutura", "operabilidade" ],
+          "acceptance_criteria": [ "Um erro de teste gera alarme com correlação entre requisição ou execução e seus logs, sem expor dados de cartão.", "A implantação anterior é restaurada em HML e o teste de saúde volta a passar." ],
+          "subtasks": [
+            {
+              "id": "ST-01.02.01",
+              "title": "Configurar telemetria e alarmes",
+              "description": "Correlacionar logs, métricas e traces das APIs e tarefas.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "WAITSTEP", "POSTTRAN" ],
+              "target": "CloudWatch e OpenTelemetry",
+              "tech": [ "Amazon ECS", "CloudWatch", "OpenTelemetry" ],
+              "labels": [ "infraestrutura", "operabilidade" ]
+            },
+            {
+              "id": "ST-01.02.02",
+              "title": "Ensaiar reversão de imagem",
+              "description": "Executar rollback em HML e registrar o procedimento.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-01.02.01" ],
+              "legacy_artifacts": [ "WAITSTEP", "POSTTRAN" ],
+              "target": "CloudWatch e OpenTelemetry",
+              "tech": [ "Amazon ECS", "CloudWatch", "OpenTelemetry" ],
+              "labels": [ "infraestrutura", "operabilidade" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-02",
+      "title": "Migração e reconciliação de dados",
+      "description": "Carregar dados do legado no Aurora com evidências de fidelidade antes de liberar consumidores.",
+      "wave": 0,
+      "priority": "P0",
+      "estimate": 13,
+      "dependencies": [ "EP-01" ],
+      "legacy_artifacts": [ "ACCTFILE", "TRANFILE", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+      "target": "Aurora, Flyway e ETL",
+      "tech": [ "Python 3", "PostgreSQL" ],
+      "labels": [ "dados", "paridade" ],
+      "stories": [
+        {
+          "id": "US-02.01",
+          "title": "Mapear e carregar dados iniciais",
+          "description": "Como engenheira de dados, quero converter registros do legado para o Aurora, para disponibilizar dados íntegros aos serviços.",
+          "wave": 0,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-01.01" ],
+          "legacy_artifacts": [ "ACCTFILE", "CUSTFILE", "TRANFILE", "XREFFILE", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+          "target": "Aurora e Flyway",
+          "tech": [ "Python 3", "PostgreSQL", "Flyway" ],
+          "labels": [ "dados", "paridade" ],
+          "acceptance_criteria": [ "DDL versionado preserva chaves de contas, clientes, vínculos e transações, assim como a relação pai/filho das autorizações.", "A carga repetida do mesmo lote não duplica registros e encaminha entradas inválidas a uma trilha de rejeição." ],
+          "subtasks": [
+            {
+              "id": "ST-02.01.01",
+              "title": "Versionar o esquema",
+              "description": "Mapear os copybooks, índices VSAM, DDL DB2 e segmentos IMS para tabelas e restrições Flyway.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "ACCTFILE", "CUSTFILE", "TRANFILE", "XREFFILE", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+              "target": "Aurora e Flyway",
+              "tech": [ "Python 3", "PostgreSQL", "Flyway" ],
+              "labels": [ "dados", "paridade" ]
+            },
+            {
+              "id": "ST-02.01.02",
+              "title": "Implementar carga repetível",
+              "description": "Converter campos de largura fixa e decimais com escala explícita; usar staging, manifestos e rejeições.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-02.01.01" ],
+              "legacy_artifacts": [ "ACCTFILE", "CUSTFILE", "TRANFILE", "XREFFILE", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+              "target": "Aurora e Flyway",
+              "tech": [ "Python 3", "PostgreSQL", "Flyway" ],
+              "labels": [ "dados", "paridade" ]
+            }
+          ]
+        },
+        {
+          "id": "US-02.02",
+          "title": "Conciliar carga inicial",
+          "description": "Como analista financeira, quero comparar registros e totais com o legado, para detectar divergências antes de liberar a migração.",
+          "wave": 0,
+          "priority": "P0",
+          "estimate": 5,
+          "dependencies": [ "US-02.01" ],
+          "legacy_artifacts": [ "ACCTFILE", "TRANFILE", "TCATBALF", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+          "target": "Reconciliação de dados",
+          "tech": [ "Python 3", "PostgreSQL" ],
+          "labels": [ "dados", "paridade" ],
+          "acceptance_criteria": [ "Contagens por origem e somatórios financeiros em centavos coincidem integralmente com os do mesmo snapshot legado.", "Uma divergência provocada mostra origem, lote e chave e impede a promoção da carga." ],
+          "subtasks": [
+            {
+              "id": "ST-02.02.01",
+              "title": "Montar fixtures de referência",
+              "description": "Gerar amostras controladas para valores assinados, inválidos e hierarquia IMS.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "ACCTFILE", "TRANFILE", "TCATBALF", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+              "target": "Reconciliação de dados",
+              "tech": [ "Python 3", "PostgreSQL" ],
+              "labels": [ "dados", "paridade" ]
+            },
+            {
+              "id": "ST-02.02.02",
+              "title": "Automatizar comparação",
+              "description": "Emitir relatório de diferenças e retornar falha se uma contagem ou total divergir.",
+              "wave": 0,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-02.02.01" ],
+              "legacy_artifacts": [ "ACCTFILE", "TRANFILE", "TCATBALF", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+              "target": "Reconciliação de dados",
+              "tech": [ "Python 3", "PostgreSQL" ],
+              "labels": [ "dados", "paridade" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-03",
+      "title": "Identidade e administração",
+      "description": "Substituir autenticação e manutenção de usuários CICS por Cognito e uma SPA com RBAC.",
+      "wave": 1,
+      "priority": "P0",
+      "estimate": 10,
+      "dependencies": [ "EP-01" ],
+      "legacy_artifacts": [ "COSGN00C", "CC00", "CU00", "CU01", "CU02", "CU03" ],
+      "target": "user-admin-service",
+      "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+      "labels": [ "identidade", "online" ],
+      "stories": [
+        {
+          "id": "US-03.01",
+          "title": "Acesso por perfil",
+          "description": "Como usuária do CardDemo, quero entrar e ver somente opções autorizadas, para acessar minhas funções com segurança.",
+          "wave": 1,
+          "priority": "P0",
+          "estimate": 5,
+          "dependencies": [ "US-01.01" ],
+          "legacy_artifacts": [ "CC00", "CM00", "CA00", "COSGN00C", "COMEN01C", "COADM01C" ],
+          "target": "user-admin-service e Cognito",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "identidade", "online" ],
+          "acceptance_criteria": [ "Usuário autenticado vê só o próprio menu; acesso direto à API administrativa sem perfil ADMIN retorna 403.", "Sem autenticação ou com token expirado, uma chamada protegida retorna 401." ],
+          "subtasks": [
+            {
+              "id": "ST-03.01.01",
+              "title": "Integrar OIDC e perfis",
+              "description": "Configurar Cognito com grupos USER e ADMIN e validar tokens no serviço.",
+              "wave": 1,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CC00", "CM00", "CA00", "COSGN00C", "COMEN01C", "COADM01C" ],
+              "target": "user-admin-service e Cognito",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "identidade", "online" ]
+            },
+            {
+              "id": "ST-03.01.02",
+              "title": "Construir navegação inicial",
+              "description": "Implementar login, saída e menus por perfil na SPA.",
+              "wave": 1,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-03.01.01" ],
+              "legacy_artifacts": [ "CC00", "CM00", "CA00", "COSGN00C", "COMEN01C", "COADM01C" ],
+              "target": "user-admin-service e Cognito",
+              "tech": [ "React", "TypeScript" ],
+              "labels": [ "identidade", "online" ]
+            }
+          ]
+        },
+        {
+          "id": "US-03.02",
+          "title": "Gerenciar usuários",
+          "description": "Como administradora, quero listar, incluir, atualizar e desativar usuários, para manter o acesso sem editar o USRSEC.",
+          "wave": 1,
+          "priority": "P1",
+          "estimate": 5,
+          "dependencies": [ "US-03.01" ],
+          "legacy_artifacts": [ "CU00", "CU01", "CU02", "CU03", "COUSR00C", "COUSR01C", "COUSR02C", "COUSR03C" ],
+          "target": "user-admin-service",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "identidade", "online" ],
+          "acceptance_criteria": [ "Administrador completa os fluxos correspondentes a CU00–CU03; usuário duplicado recebe mensagem de conflito.", "Nova autenticação de usuário desativado é negada, e alterações ficam registradas em auditoria." ],
+          "subtasks": [
+            {
+              "id": "ST-03.02.01",
+              "title": "Implementar operações administrativas",
+              "description": "Definir contratos para listagem, cadastro, manutenção e desativação no Cognito.",
+              "wave": 1,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CU00", "CU01", "CU02", "CU03", "COUSR00C", "COUSR01C", "COUSR02C", "COUSR03C" ],
+              "target": "user-admin-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "identidade", "online" ]
+            },
+            {
+              "id": "ST-03.02.02",
+              "title": "Migrar cadastro sem senhas legadas",
+              "description": "Planejar convite e redefinição de credenciais, validando grupos e auditoria.",
+              "wave": 1,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-03.02.01" ],
+              "legacy_artifacts": [ "CU00", "CU01", "CU02", "CU03", "COUSR00C", "COUSR01C", "COUSR02C", "COUSR03C" ],
+              "target": "user-admin-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "identidade", "online" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-04",
+      "title": "Catálogo de referência e consultas",
+      "description": "Entregar consultas com paridade aos mapas BMS e substituir a manutenção do catálogo DB2.",
+      "wave": 1,
+      "priority": "P1",
+      "estimate": 13,
+      "dependencies": [ "EP-02", "EP-03" ],
+      "legacy_artifacts": [ "CAVW", "CCLI", "CCDL", "CT00", "CT01", "CTLI", "CTTU" ],
+      "target": "APIs de leitura e SPA",
+      "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+      "labels": [ "consultas", "catalogo" ],
+      "stories": [
+        {
+          "id": "US-04.01",
+          "title": "Consultar conta, cartões e transações",
+          "description": "Como operadora de atendimento, quero consultar conta, listar cartões e abrir detalhes de cartões e transações, para responder ao cliente com os mesmos dados do CICS.",
+          "wave": 1,
+          "priority": "P1",
+          "estimate": 8,
+          "dependencies": [ "US-02.02", "US-03.01" ],
+          "legacy_artifacts": [ "CAVW", "CCLI", "CCDL", "CT00", "CT01", "COACTVWC", "COCRDLIC", "COCRDSLC", "COTRN00C", "COTRN01C" ],
+          "target": "account-customer-service, card-service e transaction-billing-service",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "consultas", "catalogo" ],
+          "acceptance_criteria": [ "Os cinco fluxos exibem os campos funcionais, filtros aplicáveis e resultados equivalentes às telas BMS para os mesmos dados.", "Registros inexistentes produzem estados de erro coerentes e PAN não é exibido integralmente." ],
+          "subtasks": [
+            {
+              "id": "ST-04.01.01",
+              "title": "Definir contratos de consulta",
+              "description": "Mapear campos de BMS, chaves e índices para contratos OpenAPI.",
+              "wave": 1,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CAVW", "CCLI", "CCDL", "CT00", "CT01", "COACTVWC", "COCRDLIC", "COCRDSLC", "COTRN00C", "COTRN01C" ],
+              "target": "account-customer-service, card-service e transaction-billing-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "consultas", "catalogo" ]
+            },
+            {
+              "id": "ST-04.01.02",
+              "title": "Implementar telas de leitura",
+              "description": "Criar navegação conta/cartão/transação e testar casos de busca e ausência.",
+              "wave": 1,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-04.01.01" ],
+              "legacy_artifacts": [ "CAVW", "CCLI", "CCDL", "CT00", "CT01", "COACTVWC", "COCRDLIC", "COCRDSLC", "COTRN00C", "COTRN01C" ],
+              "target": "account-customer-service, card-service e transaction-billing-service",
+              "tech": [ "React", "TypeScript" ],
+              "labels": [ "consultas", "catalogo" ]
+            }
+          ]
+        },
+        {
+          "id": "US-04.02",
+          "title": "Manter catálogo de tipos",
+          "description": "Como administradora de catálogo, quero consultar e manter tipos de transação, para preservar a classificação usada nas operações financeiras.",
+          "wave": 1,
+          "priority": "P1",
+          "estimate": 5,
+          "dependencies": [ "US-02.02", "US-03.01" ],
+          "legacy_artifacts": [ "CTLI", "CTTU", "COTRTLIC", "COTRTUPC", "CARDDEMO.TRANSACTION_TYPE", "CARDDEMO.TRANSACTION_TYPE_CATEGORY" ],
+          "target": "transaction-billing-service / reference-data",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "consultas", "catalogo" ],
+          "acceptance_criteria": [ "A listagem e a manutenção autorizada reproduzem os fluxos CTLI e CTTU para as mesmas entradas.", "A validação rejeita códigos inválidos e preserva as referências entre tipos e categorias." ],
+          "subtasks": [
+            {
+              "id": "ST-04.02.01",
+              "title": "Mapear operações DB2",
+              "description": "Traduzir SQL estático para repositórios Aurora e registrar restrições.",
+              "wave": 1,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CTLI", "CTTU", "COTRTLIC", "COTRTUPC", "CARDDEMO.TRANSACTION_TYPE", "CARDDEMO.TRANSACTION_TYPE_CATEGORY" ],
+              "target": "transaction-billing-service / reference-data",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "consultas", "catalogo" ]
+            },
+            {
+              "id": "ST-04.02.02",
+              "title": "Migrar fluxos de catálogo",
+              "description": "Implementar tela e API administrativa, com testes de contrato e integridade.",
+              "wave": 1,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-04.02.01" ],
+              "legacy_artifacts": [ "CTLI", "CTTU", "COTRTLIC", "COTRTUPC", "CARDDEMO.TRANSACTION_TYPE", "CARDDEMO.TRANSACTION_TYPE_CATEGORY" ],
+              "target": "transaction-billing-service / reference-data",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "consultas", "catalogo" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-05",
+      "title": "Alterações de contas e cartões",
+      "description": "Modernizar as operações de escrita cadastral com concorrência otimista e auditoria.",
+      "wave": 2,
+      "priority": "P0",
+      "estimate": 10,
+      "dependencies": [ "EP-04" ],
+      "legacy_artifacts": [ "CAUP", "CCUP", "COACTUPC", "COCRDUPC" ],
+      "target": "account-customer-service e card-service",
+      "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+      "labels": [ "escrita", "concorrencia" ],
+      "stories": [
+        {
+          "id": "US-05.01",
+          "title": "Atualizar conta",
+          "description": "Como agente de atendimento, quero validar e salvar alterações de uma conta, para manter o cadastro consistente quando há edições simultâneas.",
+          "wave": 2,
+          "priority": "P0",
+          "estimate": 5,
+          "dependencies": [ "US-04.01" ],
+          "legacy_artifacts": [ "CAUP", "COACTUPC" ],
+          "target": "account-customer-service",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "escrita", "concorrencia" ],
+          "acceptance_criteria": [ "Campos e validações do CAUP têm paridade para os casos de teste selecionados.", "De duas escritas com a mesma versão, apenas uma é confirmada; a outra recebe conflito sem sobrescrever dados." ],
+          "subtasks": [
+            {
+              "id": "ST-05.01.01",
+              "title": "Mapear regras de atualização",
+              "description": "Catalogar campos editáveis, validações e mensagens do fluxo CAUP.",
+              "wave": 2,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CAUP", "COACTUPC" ],
+              "target": "account-customer-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "escrita", "concorrencia" ]
+            },
+            {
+              "id": "ST-05.01.02",
+              "title": "Versionar gravação de conta",
+              "description": "Aplicar controle otimista e registrar autor, versão e resultado da atualização.",
+              "wave": 2,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-05.01.01" ],
+              "legacy_artifacts": [ "CAUP", "COACTUPC" ],
+              "target": "account-customer-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "escrita", "concorrencia" ]
+            }
+          ]
+        },
+        {
+          "id": "US-05.02",
+          "title": "Atualizar cartão",
+          "description": "Como agente de cartões, quero alterar os dados permitidos de um cartão, para refletir a manutenção sem quebrar seu vínculo com a conta.",
+          "wave": 2,
+          "priority": "P1",
+          "estimate": 5,
+          "dependencies": [ "US-04.01" ],
+          "legacy_artifacts": [ "CCUP", "COCRDUPC", "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS" ],
+          "target": "card-service",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "escrita", "concorrencia" ],
+          "acceptance_criteria": [ "Alterações aceitas em CCUP mantêm a ligação cartão–conta; entrada inválida não altera o estado.", "Edição com versão desatualizada é rejeitada, e a auditoria não registra PAN em claro." ],
+          "subtasks": [
+            {
+              "id": "ST-05.02.01",
+              "title": "Implementar comando de alteração",
+              "description": "Portar regras de CCUP e validar vínculo no armazenamento.",
+              "wave": 2,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CCUP", "COCRDUPC", "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS" ],
+              "target": "card-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "escrita", "concorrencia" ]
+            },
+            {
+              "id": "ST-05.02.02",
+              "title": "Cobrir edição concorrente",
+              "description": "Testar conflito de versão e dados sensíveis na trilha de auditoria.",
+              "wave": 2,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-05.02.01" ],
+              "legacy_artifacts": [ "CCUP", "COCRDUPC", "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS" ],
+              "target": "card-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "escrita", "concorrencia" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-06",
+      "title": "Transações e pagamento de fatura",
+      "description": "Portar os comandos financeiros online preservando valores, unicidade e atomicidade.",
+      "wave": 2,
+      "priority": "P0",
+      "estimate": 16,
+      "dependencies": [ "EP-04" ],
+      "legacy_artifacts": [ "CT02", "CB00", "COTRN02C", "COBIL00C" ],
+      "target": "transaction-billing-service",
+      "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+      "labels": [ "financeiro", "idempotencia" ],
+      "stories": [
+        {
+          "id": "US-06.01",
+          "title": "Incluir transação",
+          "description": "Como operadora financeira, quero incluir uma transação validada, para registrar o movimento sem duplicá-lo em uma nova tentativa.",
+          "wave": 2,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-04.01", "US-04.02" ],
+          "legacy_artifacts": [ "CT02", "COTRN02C", "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS" ],
+          "target": "transaction-billing-service",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "financeiro", "idempotencia" ],
+          "acceptance_criteria": [ "Os casos de inclusão válidos e inválidos têm paridade de valor, escala e resultado com CT02.", "Repetir a mesma solicitação idempotente não cria outro movimento; erro de gravação não deixa registro parcial." ],
+          "subtasks": [
+            {
+              "id": "ST-06.01.01",
+              "title": "Portar validação financeira",
+              "description": "Usar BigDecimal, tipos de referência e regras de sinais explícitas.",
+              "wave": 2,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CT02", "COTRN02C", "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS" ],
+              "target": "transaction-billing-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "financeiro", "idempotencia" ]
+            },
+            {
+              "id": "ST-06.01.02",
+              "title": "Implementar atomicidade e idempotência",
+              "description": "Persistir a chave junto ao movimento e testar repetição e rollback.",
+              "wave": 2,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-06.01.01" ],
+              "legacy_artifacts": [ "CT02", "COTRN02C", "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS" ],
+              "target": "transaction-billing-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "financeiro", "idempotencia" ]
+            }
+          ]
+        },
+        {
+          "id": "US-06.02",
+          "title": "Pagar fatura",
+          "description": "Como cliente, quero registrar o pagamento da fatura, para evitar cobrança ou abatimento em duplicidade.",
+          "wave": 2,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-06.01" ],
+          "legacy_artifacts": [ "CB00", "COBIL00C", "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS" ],
+          "target": "transaction-billing-service",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "financeiro", "idempotencia" ],
+          "acceptance_criteria": [ "Para as mesmas entradas aceitas, valor lançado e estado resultante coincidem com o observado em CB00.", "Falha injetada antes do commit não deixa efeitos parciais; repetição segura não duplica o pagamento." ],
+          "subtasks": [
+            {
+              "id": "ST-06.02.01",
+              "title": "Reproduzir contrato CB00",
+              "description": "Levantar casos de pagamento e codificar validações e lançamentos.",
+              "wave": 2,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CB00", "COBIL00C", "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS" ],
+              "target": "transaction-billing-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "financeiro", "idempotencia" ]
+            },
+            {
+              "id": "ST-06.02.02",
+              "title": "Ensaiar falhas de pagamento",
+              "description": "Testar concorrência, falha no commit e a repetição da requisição.",
+              "wave": 2,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-06.02.01" ],
+              "legacy_artifacts": [ "CB00", "COBIL00C", "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS" ],
+              "target": "transaction-billing-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "financeiro", "idempotencia" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-07",
+      "title": "Integração de consulta por mensageria",
+      "description": "Preservar o contrato de consulta de conta e utilitário de data dos consumidores do módulo VSAM/MQ.",
+      "wave": 2,
+      "priority": "P1",
+      "estimate": 8,
+      "dependencies": [ "EP-04" ],
+      "legacy_artifacts": [ "CDRA", "CDRD", "COACCT01", "CODATE01" ],
+      "target": "Adaptador Amazon MQ",
+      "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+      "labels": [ "integracao", "mensageria" ],
+      "stories": [
+        {
+          "id": "US-07.01",
+          "title": "Consultar conta por fila",
+          "description": "Como integrador, quero consultar a conta via fila com resposta correlacionada, para migrar sem quebrar os consumidores do CDRA.",
+          "wave": 2,
+          "priority": "P1",
+          "estimate": 5,
+          "dependencies": [ "US-04.01" ],
+          "legacy_artifacts": [ "CDRA", "COACCT01" ],
+          "target": "account-customer-service e Amazon MQ",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon MQ" ],
+          "labels": [ "integracao", "mensageria" ],
+          "acceptance_criteria": [ "Uma mensagem válida recebe resposta com correlação e campos equivalentes ao legado; conta inexistente preserva o resultado funcional previsto.", "Mensagem inválida é tratada sem reprocessamento indefinido." ],
+          "subtasks": [
+            {
+              "id": "ST-07.01.01",
+              "title": "Capturar fixtures de contrato",
+              "description": "Documentar formato, correlação e respostas observadas do CDRA.",
+              "wave": 2,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CDRA", "COACCT01" ],
+              "target": "account-customer-service e Amazon MQ",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon MQ" ],
+              "labels": [ "integracao", "mensageria" ]
+            },
+            {
+              "id": "ST-07.01.02",
+              "title": "Construir adaptador de conta",
+              "description": "Traduzir mensagens para consulta, configurar retentativas e fila de mensagens mortas.",
+              "wave": 2,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-07.01.01" ],
+              "legacy_artifacts": [ "CDRA", "COACCT01" ],
+              "target": "account-customer-service e Amazon MQ",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon MQ" ],
+              "labels": [ "integracao", "mensageria" ]
+            }
+          ]
+        },
+        {
+          "id": "US-07.02",
+          "title": "Consultar data por fila",
+          "description": "Como integrador, quero consultar a data usada nos fluxos legados, para preservar o comportamento do CDRD após a troca de plataforma.",
+          "wave": 2,
+          "priority": "P2",
+          "estimate": 3,
+          "dependencies": [ "US-07.01" ],
+          "legacy_artifacts": [ "CDRD", "CODATE01" ],
+          "target": "Adaptador de data",
+          "tech": [ "Java 21", "Amazon MQ", "java.time" ],
+          "labels": [ "integracao", "mensageria" ],
+          "acceptance_criteria": [ "O adaptador devolve o formato esperado e mantém correlação; testes com relógio fixo cobrem troca de dia e data inválida quando aplicável." ],
+          "subtasks": [
+            {
+              "id": "ST-07.02.01",
+              "title": "Definir relógio e formato",
+              "description": "Identificar formato e referência temporal do contrato e encapsular a data com Clock.",
+              "wave": 2,
+              "priority": "P2",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CDRD", "CODATE01" ],
+              "target": "Adaptador de data",
+              "tech": [ "Java 21", "Amazon MQ", "java.time" ],
+              "labels": [ "integracao", "mensageria" ]
+            },
+            {
+              "id": "ST-07.02.02",
+              "title": "Exercitar mensagens CDRD",
+              "description": "Testar respostas e bordas na virada de dia com fixtures da integração.",
+              "wave": 2,
+              "priority": "P2",
+              "estimate": 3,
+              "dependencies": [ "ST-07.02.01" ],
+              "legacy_artifacts": [ "CDRD", "CODATE01" ],
+              "target": "Adaptador de data",
+              "tech": [ "Java 21", "Amazon MQ", "java.time" ],
+              "labels": [ "integracao", "mensageria" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-08",
+      "title": "Postagem e juros batch",
+      "description": "Reconstruir o núcleo do processamento financeiro em tarefas reiniciáveis.",
+      "wave": 3,
+      "priority": "P0",
+      "estimate": 16,
+      "dependencies": [ "EP-06" ],
+      "legacy_artifacts": [ "POSTTRAN", "INTCALC", "CBTRN01C", "CBTRN02C", "CBACT04C" ],
+      "target": "posting-batch e interest-batch",
+      "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+      "labels": [ "batch", "financeiro" ],
+      "stories": [
+        {
+          "id": "US-08.01",
+          "title": "Postar transações do dia",
+          "description": "Como operadora de batch, quero validar e postar o movimento diário, para atualizar saldos e identificar rejeições sem duplicar lançamentos.",
+          "wave": 3,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-06.02" ],
+          "legacy_artifacts": [ "POSTTRAN", "CBTRN01C", "CBTRN02C", "DALYREJS", "AWS.M2.CARDDEMO.DALYTRAN.PS" ],
+          "target": "posting-batch",
+          "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+          "labels": [ "batch", "financeiro" ],
+          "acceptance_criteria": [ "Movimentos aceitos, rejeições e saldos coincidem com o lote legado por chave e centavo.", "Uma falha entre blocos permite retomada sem reaplicar blocos confirmados." ],
+          "subtasks": [
+            {
+              "id": "ST-08.01.01",
+              "title": "Mapear leiaute e rejeições",
+              "description": "Identificar regras de validação e registrar motivos equivalentes aos do legado.",
+              "wave": 3,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "POSTTRAN", "CBTRN01C", "CBTRN02C", "DALYREJS", "AWS.M2.CARDDEMO.DALYTRAN.PS" ],
+              "target": "posting-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "batch", "financeiro" ]
+            },
+            {
+              "id": "ST-08.01.02",
+              "title": "Implementar job retomável",
+              "description": "Persistir checkpoints e testar reinício com o mesmo identificador de lote.",
+              "wave": 3,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-08.01.01" ],
+              "legacy_artifacts": [ "POSTTRAN", "CBTRN01C", "CBTRN02C", "DALYREJS", "AWS.M2.CARDDEMO.DALYTRAN.PS" ],
+              "target": "posting-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "batch", "financeiro" ]
+            }
+          ]
+        },
+        {
+          "id": "US-08.02",
+          "title": "Calcular juros periódicos",
+          "description": "Como analista financeira, quero aplicar as regras de juros por grupo de divulgação, para preservar os valores cobrados em cada ciclo.",
+          "wave": 3,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-08.01" ],
+          "legacy_artifacts": [ "INTCALC", "CBACT04C", "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS", "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS" ],
+          "target": "interest-batch",
+          "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+          "labels": [ "batch", "financeiro" ],
+          "acceptance_criteria": [ "Valores de juros e saldos após o cálculo coincidem centavo a centavo em casos com taxa zero, arredondamento e taxas por grupo.", "Rodar novamente o ciclo não duplica lançamentos confirmados." ],
+          "subtasks": [
+            {
+              "id": "ST-08.02.01",
+              "title": "Portar regras financeiras",
+              "description": "Mapear taxas, base, escala e arredondamento com BigDecimal.",
+              "wave": 3,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "INTCALC", "CBACT04C", "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS", "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS" ],
+              "target": "interest-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "batch", "financeiro" ]
+            },
+            {
+              "id": "ST-08.02.02",
+              "title": "Criar lote de comparação",
+              "description": "Executar INTCALC e o serviço sobre snapshots equivalentes e reconciliar por conta.",
+              "wave": 3,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-08.02.01" ],
+              "legacy_artifacts": [ "INTCALC", "CBACT04C", "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS", "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS" ],
+              "target": "interest-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "batch", "financeiro" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-09",
+      "title": "Extratos e relatórios",
+      "description": "Gerar saídas comparáveis às do legado e substituir a submissão JCL online por evento.",
+      "wave": 3,
+      "priority": "P1",
+      "estimate": 16,
+      "dependencies": [ "EP-08" ],
+      "legacy_artifacts": [ "CREASTMT", "TRANREPT", "CR00", "CBSTM03A", "CBSTM03B", "CBTRN03C" ],
+      "target": "statement-batch e report-batch",
+      "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+      "labels": [ "batch", "relatorios" ],
+      "stories": [
+        {
+          "id": "US-09.01",
+          "title": "Emitir extratos",
+          "description": "Como cliente, quero obter um extrato com os movimentos e totais do ciclo, para conferir o valor da minha fatura.",
+          "wave": 3,
+          "priority": "P1",
+          "estimate": 8,
+          "dependencies": [ "US-08.02" ],
+          "legacy_artifacts": [ "CREASTMT", "CBSTM03A", "CBSTM03B", "TXT2PDF1" ],
+          "target": "statement-batch",
+          "tech": [ "Java 21", "Spring Batch 5", "Apache PDFBox", "Amazon S3" ],
+          "labels": [ "batch", "relatorios" ],
+          "acceptance_criteria": [ "O extrato preserva movimentos, ordem e totais do ciclo comparado e o PDF é acessível somente a quem tem permissão.", "O reprocessamento entrega uma saída rastreável para o mesmo ciclo." ],
+          "subtasks": [
+            {
+              "id": "ST-09.01.01",
+              "title": "Reescrever extrato sem Assembler",
+              "description": "Separar composição do demonstrativo e geração do PDF.",
+              "wave": 3,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CREASTMT", "CBSTM03A", "CBSTM03B", "TXT2PDF1" ],
+              "target": "statement-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Apache PDFBox", "Amazon S3" ],
+              "labels": [ "batch", "relatorios" ]
+            },
+            {
+              "id": "ST-09.01.02",
+              "title": "Publicar saída protegida",
+              "description": "Armazenar o PDF em S3 e verificar permissão e totais do ciclo.",
+              "wave": 3,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-09.01.01" ],
+              "legacy_artifacts": [ "CREASTMT", "CBSTM03A", "CBSTM03B", "TXT2PDF1" ],
+              "target": "statement-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Apache PDFBox", "Amazon S3" ],
+              "labels": [ "batch", "relatorios" ]
+            }
+          ]
+        },
+        {
+          "id": "US-09.02",
+          "title": "Solicitar relatório online",
+          "description": "Como operadora, quero pedir relatórios por período sem submeter JCL, para acompanhar e recuperar o resultado pelo novo fluxo.",
+          "wave": 3,
+          "priority": "P1",
+          "estimate": 8,
+          "dependencies": [ "US-08.01" ],
+          "legacy_artifacts": [ "CR00", "CORPT00C", "INTRDRJ2", "TRANREPT", "CBTRN03C" ],
+          "target": "transaction-billing-service e report-batch",
+          "tech": [ "Java 21", "Spring Boot 3", "Spring Batch 5", "AWS Step Functions", "Amazon S3" ],
+          "labels": [ "batch", "relatorios" ],
+          "acceptance_criteria": [ "Uma solicitação válida retorna um identificador e produz relatório com os mesmos movimentos e totais de TRANREPT no período.", "A saída não fica pública, e uma tentativa duplicada com a mesma chave não cria outra execução efetiva." ],
+          "subtasks": [
+            {
+              "id": "ST-09.02.01",
+              "title": "Substituir submissão ao INTRDR",
+              "description": "Implementar contrato de solicitação e evento correlacionado.",
+              "wave": 3,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CR00", "CORPT00C", "INTRDRJ2", "TRANREPT", "CBTRN03C" ],
+              "target": "transaction-billing-service e report-batch",
+              "tech": [ "Java 21", "Spring Boot 3", "Spring Batch 5", "AWS Step Functions", "Amazon S3" ],
+              "labels": [ "batch", "relatorios" ]
+            },
+            {
+              "id": "ST-09.02.02",
+              "title": "Gerar arquivo de relatório",
+              "description": "Produzir e proteger a saída em S3 e testar período, falha e repetição.",
+              "wave": 3,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-09.02.01" ],
+              "legacy_artifacts": [ "CR00", "CORPT00C", "INTRDRJ2", "TRANREPT", "CBTRN03C" ],
+              "target": "transaction-billing-service e report-batch",
+              "tech": [ "Java 21", "Spring Boot 3", "Spring Batch 5", "AWS Step Functions", "Amazon S3" ],
+              "labels": [ "batch", "relatorios" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-10",
+      "title": "Orquestração e intercâmbio batch",
+      "description": "Migrar dependências de agendamento e os contratos de arquivos; executar em paralelo antes do corte.",
+      "wave": 3,
+      "priority": "P0",
+      "estimate": 16,
+      "dependencies": [ "EP-02", "EP-08", "EP-09" ],
+      "legacy_artifacts": [ "POSTTRAN", "INTCALC", "CLOSEFIL", "OPENFIL", "CBEXPORT", "CBIMPORT", "MNTTRDB2" ],
+      "target": "AWS Step Functions, EventBridge e export-import-batch",
+      "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+      "labels": [ "batch", "operacao" ],
+      "stories": [
+        {
+          "id": "US-10.01",
+          "title": "Importar e exportar lotes",
+          "description": "Como operadora de integração, quero trocar arquivos de migração com validação, para transportar registros sem perda e rastrear rejeições.",
+          "wave": 3,
+          "priority": "P1",
+          "estimate": 8,
+          "dependencies": [ "US-02.02" ],
+          "legacy_artifacts": [ "CBEXPORT", "CBIMPORT", "MNTTRDB2", "COBTUPDT", "AWS.M2.CARDDEMO.EXPORT.DATA", "AWS.M2.CARDDEMO.IMPORT.ERRORS" ],
+          "target": "export-import-batch",
+          "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+          "labels": [ "batch", "operacao" ],
+          "acceptance_criteria": [ "Um round trip de amostra preserva layout, chaves e valores aceitos; registros inválidos aparecem com motivo em uma saída separada.", "A repetição do lote, identificada pelo manifesto, não duplica registros." ],
+          "subtasks": [
+            {
+              "id": "ST-10.01.01",
+              "title": "Inventariar contratos de intercâmbio",
+              "description": "Mapear layouts, cabeçalhos e rejeições e documentar o fluxo separado de manutenção DB2.",
+              "wave": 3,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CBEXPORT", "CBIMPORT", "MNTTRDB2", "COBTUPDT", "AWS.M2.CARDDEMO.EXPORT.DATA", "AWS.M2.CARDDEMO.IMPORT.ERRORS" ],
+              "target": "export-import-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "batch", "operacao" ]
+            },
+            {
+              "id": "ST-10.01.02",
+              "title": "Implementar jobs com manifestos",
+              "description": "Usar S3 para versionar arquivos e testar round trip e reexecução.",
+              "wave": 3,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-10.01.01" ],
+              "legacy_artifacts": [ "CBEXPORT", "CBIMPORT", "MNTTRDB2", "COBTUPDT", "AWS.M2.CARDDEMO.EXPORT.DATA", "AWS.M2.CARDDEMO.IMPORT.ERRORS" ],
+              "target": "export-import-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "batch", "operacao" ]
+            }
+          ]
+        },
+        {
+          "id": "US-10.02",
+          "title": "Orquestrar ciclos e executar shadow run",
+          "description": "Como operadora de produção, quero agendar e retomar a malha pela AWS, para substituir janelas de fechamento dos arquivos após comprovar a paridade.",
+          "wave": 3,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-08.02", "US-09.01", "US-09.02", "US-10.01" ],
+          "legacy_artifacts": [ "POSTTRAN", "INTCALC", "CREASTMT", "TRANREPT", "CLOSEFIL", "OPENFIL", "WAITSTEP" ],
+          "target": "Step Functions e EventBridge",
+          "tech": [ "AWS Step Functions", "Amazon EventBridge", "Amazon ECS", "Python 3" ],
+          "labels": [ "batch", "operacao" ],
+          "acceptance_criteria": [ "Dependências e agendas acordadas reproduzem a ordem dos ciclos do CA-7 e Control-M, sem depender de CLOSEFIL/OPENFIL para dados no Aurora.", "A execução paralela reconcilia juros, saldos e extratos centavo a centavo e a retomada não repete etapas confirmadas." ],
+          "subtasks": [
+            {
+              "id": "ST-10.02.01",
+              "title": "Modelar agendamentos",
+              "description": "Mapear gatilhos, calendários, dependências e falhas para a máquina de estados.",
+              "wave": 3,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "POSTTRAN", "INTCALC", "CREASTMT", "TRANREPT", "CLOSEFIL", "OPENFIL", "WAITSTEP" ],
+              "target": "Step Functions e EventBridge",
+              "tech": [ "AWS Step Functions", "Amazon EventBridge", "Amazon ECS", "Python 3" ],
+              "labels": [ "batch", "operacao" ]
+            },
+            {
+              "id": "ST-10.02.02",
+              "title": "Comparar ciclos paralelos",
+              "description": "Rodar processamento sombreado, registrar exceções e validar a retomada.",
+              "wave": 3,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-10.02.01" ],
+              "legacy_artifacts": [ "POSTTRAN", "INTCALC", "CREASTMT", "TRANREPT", "CLOSEFIL", "OPENFIL", "WAITSTEP" ],
+              "target": "Step Functions e EventBridge",
+              "tech": [ "AWS Step Functions", "Amazon EventBridge", "Amazon ECS", "Python 3" ],
+              "labels": [ "batch", "operacao" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-11",
+      "title": "Autorização POS e fraude",
+      "description": "Migrar autorização via MQ, consulta aos pendentes e marcação de fraude com transação local.",
+      "wave": 4,
+      "priority": "P0",
+      "estimate": 16,
+      "dependencies": [ "EP-06", "EP-07" ],
+      "legacy_artifacts": [ "CP00", "CPVS", "CPVD", "COPAUA0C", "COPAUS0C", "COPAUS1C", "COPAUS2C" ],
+      "target": "authorization-fraud-service",
+      "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+      "labels": [ "autorizacao", "fraude" ],
+      "stories": [
+        {
+          "id": "US-11.01",
+          "title": "Autorizar pedido POS",
+          "description": "Como integrador POS, quero enviar pedido de autorização e obter resposta correlacionada, para continuar processando com o contrato MQ existente.",
+          "wave": 4,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-06.02", "US-07.01" ],
+          "legacy_artifacts": [ "CP00", "COPAUA0C", "DBPAUTP0" ],
+          "target": "authorization-fraud-service e Amazon MQ",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon MQ", "PostgreSQL" ],
+          "labels": [ "autorizacao", "fraude" ],
+          "acceptance_criteria": [ "Casos de decisão acordados com o legado produzem respostas com formato e correlação equivalentes.", "Uma repetição da mesma mensagem não gera outra autorização efetiva." ],
+          "subtasks": [
+            {
+              "id": "ST-11.01.01",
+              "title": "Especificar contrato POS",
+              "description": "Catalogar mensagens, decisões e códigos de retorno de COPAUA0C.",
+              "wave": 4,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CP00", "COPAUA0C", "DBPAUTP0" ],
+              "target": "authorization-fraud-service e Amazon MQ",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon MQ", "PostgreSQL" ],
+              "labels": [ "autorizacao", "fraude" ]
+            },
+            {
+              "id": "ST-11.01.02",
+              "title": "Portar decisão e persistência",
+              "description": "Implementar consumo, resposta, idempotência e atualização de pendências no Aurora.",
+              "wave": 4,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-11.01.01" ],
+              "legacy_artifacts": [ "CP00", "COPAUA0C", "DBPAUTP0" ],
+              "target": "authorization-fraud-service e Amazon MQ",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon MQ", "PostgreSQL" ],
+              "labels": [ "autorizacao", "fraude" ]
+            }
+          ]
+        },
+        {
+          "id": "US-11.02",
+          "title": "Revisar pendências e marcar fraude",
+          "description": "Como analista de fraude, quero consultar pendências e marcar uma autorização suspeita, para manter o status e o registro de fraude consistentes.",
+          "wave": 4,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-11.01" ],
+          "legacy_artifacts": [ "CPVS", "CPVD", "COPAUS0C", "COPAUS1C", "COPAUS2C", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+          "target": "authorization-fraud-service",
+          "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+          "labels": [ "autorizacao", "fraude" ],
+          "acceptance_criteria": [ "Listagem e detalhe preservam o relacionamento entre resumo e pendências e os campos dos fluxos CPVS/CPVD.", "Se o registro de fraude falhar, a pendência permanece inalterada; no sucesso ambos persistem em uma única transação." ],
+          "subtasks": [
+            {
+              "id": "ST-11.02.01",
+              "title": "Implementar consultas de pendências",
+              "description": "Mapear resumos, detalhes e campos de tela para API e SPA.",
+              "wave": 4,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CPVS", "CPVD", "COPAUS0C", "COPAUS1C", "COPAUS2C", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+              "target": "authorization-fraud-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "autorizacao", "fraude" ]
+            },
+            {
+              "id": "ST-11.02.02",
+              "title": "Validar marcação atômica",
+              "description": "Gravar atualização e fraude no Aurora e testar rollback em falha simulada.",
+              "wave": 4,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-11.02.01" ],
+              "legacy_artifacts": [ "CPVS", "CPVD", "COPAUS0C", "COPAUS1C", "COPAUS2C", "DBPAUTP0", "CARDDEMO.AUTHFRDS" ],
+              "target": "authorization-fraud-service",
+              "tech": [ "Java 21", "Spring Boot 3", "Amazon ECS" ],
+              "labels": [ "autorizacao", "fraude" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-12",
+      "title": "Expurgo e corte final",
+      "description": "Migrar o expurgo das autorizações e definir a liberação final a partir de evidências de desempenho e paridade.",
+      "wave": 4,
+      "priority": "P0",
+      "estimate": 13,
+      "dependencies": [ "EP-10", "EP-11" ],
+      "legacy_artifacts": [ "CBPAUP0J", "CBPAUP0C", "CP00", "DBPAUTP0" ],
+      "target": "auth-purge-batch e operação de cutover",
+      "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+      "labels": [ "cutover", "autorizacao" ],
+      "stories": [
+        {
+          "id": "US-12.01",
+          "title": "Expurgar autorizações antigas",
+          "description": "Como operadora de batch, quero remover autorizações elegíveis sem excluir registros indevidos, para aplicar a retenção definida no legado.",
+          "wave": 4,
+          "priority": "P1",
+          "estimate": 5,
+          "dependencies": [ "US-11.02" ],
+          "legacy_artifacts": [ "CBPAUP0J", "CBPAUP0C", "DBPAUTP0" ],
+          "target": "auth-purge-batch",
+          "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+          "labels": [ "cutover", "autorizacao" ],
+          "acceptance_criteria": [ "Com data de referência fixa, o conjunto removido coincide com as regras do lote legado e preserva registros não elegíveis.", "A retomada após falha preserva integridade e registra contagens auditáveis." ],
+          "subtasks": [
+            {
+              "id": "ST-12.01.01",
+              "title": "Mapear regras de expurgo",
+              "description": "Confirmar condições e limites de retenção em CBPAUP0C.",
+              "wave": 4,
+              "priority": "P1",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CBPAUP0J", "CBPAUP0C", "DBPAUTP0" ],
+              "target": "auth-purge-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "cutover", "autorizacao" ]
+            },
+            {
+              "id": "ST-12.01.02",
+              "title": "Implementar expurgo reiniciável",
+              "description": "Testar exclusões com limites de data, integridade referencial e interrupção.",
+              "wave": 4,
+              "priority": "P1",
+              "estimate": 3,
+              "dependencies": [ "ST-12.01.01" ],
+              "legacy_artifacts": [ "CBPAUP0J", "CBPAUP0C", "DBPAUTP0" ],
+              "target": "auth-purge-batch",
+              "tech": [ "Java 21", "Spring Batch 5", "Amazon ECS" ],
+              "labels": [ "cutover", "autorizacao" ]
+            }
+          ]
+        },
+        {
+          "id": "US-12.02",
+          "title": "Validar desempenho e executar corte",
+          "description": "Como responsável pela migração, quero ensaiar a troca e o retorno com métricas explícitas, para liberar o tráfego apenas com autorização estável e dados reconciliados.",
+          "wave": 4,
+          "priority": "P0",
+          "estimate": 8,
+          "dependencies": [ "US-10.02", "US-11.02", "US-12.01" ],
+          "legacy_artifacts": [ "CP00", "CPVS", "CPVD", "CBPAUP0J" ],
+          "target": "Operação de cutover",
+          "tech": [ "Amazon ECS", "Amazon MQ", "CloudWatch", "Python 3" ],
+          "labels": [ "cutover", "autorizacao" ],
+          "acceptance_criteria": [ "Com carga representativa acordada e fronteira de medição documentada, o p99 das autorizações fica abaixo de 100 ms.", "O ensaio comprova roteamento, reconciliação e retorno sem perder nem duplicar pedidos em trânsito." ],
+          "subtasks": [
+            {
+              "id": "ST-12.02.01",
+              "title": "Medir autorização sob carga",
+              "description": "Definir perfil, coletar latência p99 de ponta a ponta e registrar exceções.",
+              "wave": 4,
+              "priority": "P0",
+              "estimate": 2,
+              "dependencies": [],
+              "legacy_artifacts": [ "CP00", "CPVS", "CPVD", "CBPAUP0J" ],
+              "target": "Operação de cutover",
+              "tech": [ "Amazon ECS", "Amazon MQ", "CloudWatch", "Python 3" ],
+              "labels": [ "cutover", "autorizacao" ]
+            },
+            {
+              "id": "ST-12.02.02",
+              "title": "Ensaiar cutover e rollback",
+              "description": "Definir critérios de bloqueio, drenar e reconciliar filas e documentar a reversão.",
+              "wave": 4,
+              "priority": "P0",
+              "estimate": 3,
+              "dependencies": [ "ST-12.02.01" ],
+              "legacy_artifacts": [ "CP00", "CPVS", "CPVD", "CBPAUP0J" ],
+              "target": "Operação de cutover",
+              "tech": [ "Amazon ECS", "Amazon MQ", "CloudWatch", "Python 3" ],
+              "labels": [ "cutover", "autorizacao" ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
