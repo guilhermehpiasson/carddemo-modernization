@@ -226,6 +226,27 @@ def dataset_target(name):
     return "A confirmar: nome local ou externo; validar alocação, conteúdo e consumidor"
 
 
+def proc_overrides(lines):
+    overrides = []
+    header = re.compile(r"^//([A-Z0-9@#$]+(?:\.[A-Z0-9@#$]+)+)\s+DD\b(.*)", re.I)
+    for i, line in enumerate(lines):
+        found = header.match(line)
+        if not found:
+            continue
+        parts = [found[2].strip()]
+        for continuation in lines[i + 1:]:
+            if continuation.startswith("//*"):
+                continue
+            if not parts[-1].endswith(",") or not re.match(r"^//\s+", continuation):
+                break
+            parts.append(continuation[2:].strip())
+        statement = " ".join(parts).upper()
+        dsn = re.search(r"\bDSN\s*=\s*([^\s,]+)", statement)
+        disp = re.search(r"\bDISP\s*=\s*(\([^)]*\)|[^\s,]+)", statement)
+        overrides.append({"dd": found[1].upper(), "dsn": dsn[1] if dsn else None, "disp": disp[1] if disp else None})
+    return overrides
+
+
 def build():
     docs = {p.name[:2]: p for p in sorted(DOCS.glob("0*.md"))}
     blueprint = docs["08"].read_text(encoding="utf-8")
@@ -344,6 +365,8 @@ def build():
             for step, start, end in zip(item["steps"], exec_lines, ends, strict=True):
                 step.pop("sysin_preview", None)
                 step["line"] = start
+                if step["proc"]:
+                    step["dds"].extend(proc_overrides(lines[start:end - 1]))
                 for dd in step["dds"]:
                     dsn = dd["dsn"]
                     if dsn:

@@ -75,6 +75,15 @@ class SiteCatalogTest(unittest.TestCase):
         self.assertEqual((reproc["proc"], reproc["line"]), ("REPROC", 23))
         self.assertEqual((sort["pgm"], sort["line"]), ("SORT", 37))
 
+    def test_jcl_proc_overrides_keep_qualified_dds_and_continued_datasets(self):
+        job = "jcl/jcl/TRANBKP.jcl"
+        step = next(s for s in self.entities[job]["definition"]["steps"] if s["proc"] == "REPROC")
+        self.assertEqual([(dd["dd"], dd["dsn"], dd["disp"]) for dd in step["dds"]], [
+            ("PRC001.FILEIN", "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS", "SHR"),
+            ("PRC001.FILEOUT", "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)", "(NEW,CATLG,DELETE)"),
+        ])
+        self.assertIn((job, step["dds"][1]["dataset"], "DD PRC001.FILEOUT"), self.edges)
+
     def test_committed_site_matches_current_sources(self):
         for name in ("index.html", "style.css", "site.js", "graph.js"):
             self.assertEqual((SITE / name).read_bytes(), (TEMPLATES / name).read_bytes())
