@@ -164,6 +164,7 @@ function treePage() {
 function flowPage() {
   const tr = (id, title = id) => [getKey("transacao", id), title];
   const job = name => getKey("jcl", name) ? [name, route(getKey("jcl", name))] : [name];
+  const report = data.report_submission;
   return intro("Fluxos", "Do acionamento à saída", "Navegue pelo online CICS, pelas integrações por fila e pela malha batch. As setas mostram a sequência ou dependência documentada, não uma execução observada.") +
     `<h2 id="online">Online · CICS</h2>
     <p>O sign-on <code>CC00</code> direciona o usuário ao menu regular ou administrativo. Nos fluxos de tela, o CICS envia o mapa, retorna com <code>TRANSID</code> e <code>COMMAREA</code>, e recebe a próxima interação.</p>
@@ -178,7 +179,12 @@ function flowPage() {
       [named("transacao", "CA00"), "Tipos de transação (opcional)", ["CTLI","CTTU"].map(x => named("transacao", x)).join(" · ")],
     ], false, "online-branches")}
     <h3>Submissão de relatório</h3>
-    ${miniFlow(tr("CR00", "CR00 · Selecionar período"), "TDQ JOBS", "Leitor interno (INTRDR)", [getKey("jcl", "TRANREPT"), "TRANREPT · Relatório"])}
+    ${flow([
+      ["CR00 · Selecionar período", route(getKey("transacao", "CR00"))],
+      ["TDQ JOBS"], ["Leitor interno (INTRDR)"],
+      [report.name + " · Job gerado no COBOL", fileUrl("app/" + report.source) + "#L" + report.line],
+      [entities[report.proc].name + " · PROC de relatório", route(report.proc)],
+    ])}
     <h3>Integrações opcionais</h3>
     ${miniFlow("POS / IBM MQ", tr("CP00", "CP00 · Autorizar"), "Consultar VSAM e persistir IMS", "Responder por MQ")}
     ${miniFlow(tr("CPVS", "CPVS · Resumo IMS"), tr("CPVD", "CPVD · Detalhe"), [getKey("programa", "COPAUS2C"), "LINK COPAUS2C · Fraude DB2"])}

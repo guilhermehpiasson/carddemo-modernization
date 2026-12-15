@@ -359,6 +359,15 @@ def build():
                 if not any(use[0] == key for use in entities[datasets[dsn]]["uses"]):
                     entities[datasets[dsn]]["uses"].append([key, None, None, None])
                     edge(key, datasets[dsn], "DSN no JCL")
+    report_program = programs["CORPT00C"]
+    report_path = entities[report_program]["source"]
+    report_source = source(report_path)
+    report_line = line_of(report_source, r'"//[\w#$@]+\s+JOB\b')
+    report_proc_line = line_of(report_source, r'"//[\w#$@]+\s+EXEC\s+PROC=')
+    report_name = re.search(r"//([\w#$@]+)\s+JOB", report_source[report_line - 1])[1]
+    report_proc_name = re.search(r"PROC=([\w#$@]+)", report_source[report_proc_line - 1])[1]
+    report_submission = {"name": report_name, "source": report_path, "line": report_line, "proc": procs[report_proc_name]}
+    edge(report_program, procs[report_proc_name], f"Submete {report_name} via TDQ JOBS")
     for key in [*jobs.values(), *procs.values()]:
         for step in entities[key]["definition"]["steps"]:
             if step["proc"] in procs:
@@ -436,7 +445,7 @@ def build():
         "docs": {i: p.name for i, p in docs.items()}, "tree": tree,
         "waves": list(markdown_rows(blueprint, "| **Onda ")),
         "batch_script": [jobs[name.upper()] for name in re.findall(r"^put jcl/(\w+)\.jcl", script, re.M | re.I)],
-        "ca7": triggers, "controlm": controlm,
+        "ca7": triggers, "controlm": controlm, "report_submission": report_submission,
     }
 
 

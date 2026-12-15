@@ -56,6 +56,13 @@ class SiteCatalogTest(unittest.TestCase):
         self.assertEqual(self.data["batch_script"][0], "jcl/jcl/CLOSEFIL.jcl")
         self.assertEqual(self.data["batch_script"][-1], "jcl/jcl/OPENFIL.jcl")
 
+    def test_online_report_submits_inline_job_and_calls_proc(self):
+        report = self.data["report_submission"]
+        self.assertEqual(report["name"], "TRNRPT00")
+        self.assertEqual(report["source"], "cbl/CORPT00C.cbl")
+        self.assertEqual(report["proc"], "proc/proc/TRANREPT.prc")
+        self.assertIn(("programa/CORPT00C", report["proc"], "Submete TRNRPT00 via TDQ JOBS"), self.edges)
+
     def test_committed_site_matches_current_sources(self):
         for name in ("index.html", "style.css", "site.js", "graph.js"):
             self.assertEqual((SITE / name).read_bytes(), (TEMPLATES / name).read_bytes())
