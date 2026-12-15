@@ -61,8 +61,8 @@ class SiteCatalogTest(unittest.TestCase):
     def test_schedulings_are_kept_separate(self):
         self.assertIn(["POSTTRAN", "WAITSTEP", "030"], self.data["ca7"])
         self.assertIn(["CLOSEFIL", "TRANBKP"], self.data["controlm"]["DAILY-TransactionBackup"])
-        self.assertIn(["MNTTRDB2", "TRANEXTR"], self.data["controlm"]["TransactionTypesDBRefresh"])
-        self.assertEqual(self.data["controlm"]["DisclosureGroupsRefresh"], [
+        self.assertIn(["MNTTRDB2", "TRANEXTR"], self.data["controlm"]["WEEKLY-TransactionTypesDBRefresh"])
+        self.assertEqual(self.data["controlm"]["WEEKLY-DisclosureGroupsRefresh"], [
             ["MNTTRDB2", "CLOSEFIL"], ["CLOSEFIL", "DISCGRP"], ["DISCGRP", "WAITSTEP"], ["WAITSTEP", "OPENFIL"],
         ])
         self.assertEqual(self.data["batch_script"][0], "jcl/jcl/CLOSEFIL.jcl")
