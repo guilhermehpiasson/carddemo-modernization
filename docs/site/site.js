@@ -403,7 +403,7 @@ function backlogItem(item, kind) {
     ? `<p><strong>Critérios de aceite</strong></p><ul>${item.acceptance_criteria.map(value => `<li>${esc(value)}</li>`).join("")}</ul>` : "";
   const children = (item.stories ?? item.subtasks ?? []).map(child =>
     backlogItem(child, kind === "epic" ? "story" : "task")).join("");
-  return `<details data-backlog-kind="${kind}" id="${esc(item.id)}">
+  return `<details data-backlog-kind="${kind}" data-backlog-artifacts="${esc(item.legacy_artifacts.join(" "))}" id="${esc(item.id)}">
     <summary>${type} · ${esc(item.id)} · ${esc(item.title)}</summary>
     <div class="backlog-fields">
       <p>${esc(item.description)}</p>
@@ -443,7 +443,8 @@ function filterBacklog() {
     const before = visible;
     for (const item of [...group.querySelectorAll("[data-backlog-kind]")].reverse()) {
       const own = inWave && (!kind || item.dataset.backlogKind === kind) &&
-        (!query || [...item.children].slice(0, 2).some(element => normalize(element.textContent).includes(query)));
+        (!query || normalize(item.dataset.backlogArtifacts).includes(query) ||
+          [...item.children].slice(0, 2).some(element => normalize(element.textContent).includes(query)));
       const descendant = [...item.children].some(element => element.matches("details:not([hidden])"));
       item.hidden = !own && !descendant;
       if (query || kind) item.open = descendant;
