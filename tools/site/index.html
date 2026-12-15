@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentação técnica do CardDemo: fluxos, operações, catálogo legado e modernização para Java em contêineres ECS sobre EC2.">
+  <title>CardDemo · Documentação técnica</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="vendor/vis-network.min.js"></script>
+  <script defer src="graph.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <button id="menu" class="icon-button mobile" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="brand" href="#inicio">
+      <svg class="brand-icon" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="currentColor"/><path d="M9 13a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2zm0 3h18m-14 5h5" fill="none" stroke="white" stroke-width="1.6"/></svg>
+      <span>CardDemo<small>Documentação técnica</small></span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Acesso rápido"></nav>
+    <div class="top-actions">
+      <button type="button" id="search-open" class="search-open" aria-label="Buscar na documentação">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+        <span>Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button id="theme" class="icon-button" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar"><nav id="sidebar-nav" aria-label="Menu lateral"></nav></aside>
+    <main id="conteudo" tabindex="-1"></main>
+    <aside id="sumario" class="toc" aria-label="Nesta página"></aside>
+  </div>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-title"><h2 id="search-title">Buscar na documentação</h2><button id="search-close" type="button" class="button">Fechar</button></div>
+    <input id="search" type="search" placeholder="Ex.: POSTTRAN, CAUP, copybook…" aria-label="Texto da busca" autocomplete="off">
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+  <noscript><p>Ative o JavaScript para navegar nesta documentação offline. Os documentos de origem estão na pasta <a href="../">docs</a>.</p></noscript>
+</body>
+</html>
