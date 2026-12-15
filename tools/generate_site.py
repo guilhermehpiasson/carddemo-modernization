@@ -363,8 +363,11 @@ def build():
             key = add(kind, name, path, definition=item, target=list(job_targets[name]))
             lookup[name] = key
             exec_lines = [n for n, line in enumerate(lines, 1) if re.match(r"^//[A-Z0-9@#$]*\s+EXEC\s+", line, re.I)]
+            steps = item["steps"]
+            if len(steps) != len(exec_lines):
+                raise ValueError(f"{path}: {len(steps)} cataloged steps but {len(exec_lines)} EXEC statements")
             ends = exec_lines[1:] + [len(lines) + 1]
-            for step, start, end in zip(item["steps"], exec_lines, ends, strict=True):
+            for step, start, end in zip(steps, exec_lines, ends):
                 step.pop("sysin_preview", None)
                 step["line"] = start
                 if step["proc"]:

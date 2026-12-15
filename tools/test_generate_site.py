@@ -3,6 +3,7 @@
 import json
 import unittest
 from collections import Counter
+from unittest.mock import patch
 
 from generate_site import DOCS, SITE, TEMPLATES, build, catalog
 
@@ -80,6 +81,17 @@ class SiteCatalogTest(unittest.TestCase):
         reproc, sort = [s for s in steps if s["step"] == "STEP05R"]
         self.assertEqual((reproc["proc"], reproc["line"]), ("REPROC", 23))
         self.assertEqual((sort["pgm"], sort["line"]), ("SORT", 37))
+
+    def test_jcl_step_count_mismatch_names_the_source(self):
+        def stale_catalog(name):
+            items = catalog(name)
+            if name == "jcl_jobs":
+                next(item for item in items if item["file"] == "jcl/TRANREPT.jcl")["steps"].pop()
+            return items
+
+        with patch("generate_site.catalog", side_effect=stale_catalog):
+            with self.assertRaisesRegex(ValueError, r"jcl/TRANREPT\.jcl: .* cataloged steps"):
+                build()
 
     def test_jcl_proc_overrides_keep_qualified_dds_and_continued_datasets(self):
         job = "jcl/jcl/TRANBKP.jcl"
